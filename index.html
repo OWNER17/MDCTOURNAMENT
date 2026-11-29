@@ -31,7 +31,6 @@
     .font-orbitron { font-family: 'Orbitron', sans-serif; }
     .font-rajdhani { font-family: 'Rajdhani', sans-serif; }
 
-    /* Glow & Card Styling persis tema neon cyan gelap */
     .mdc-panel {
       background: linear-gradient(180deg, rgba(7, 22, 34, 0.96) 0%, rgba(4, 14, 23, 0.98) 100%);
       border: 1px solid rgba(0, 240, 255, 0.28);
@@ -42,6 +41,12 @@
       background: linear-gradient(90deg, rgba(6, 26, 40, 0.95), rgba(10, 38, 56, 0.95));
       border: 1px solid rgba(0, 240, 255, 0.45);
       box-shadow: 0 0 14px rgba(0, 240, 255, 0.18);
+    }
+
+    .mdc-gf-pill {
+      background: linear-gradient(90deg, rgba(45, 30, 5, 0.95), rgba(75, 48, 8, 0.95));
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.25);
     }
 
     .neon-cyan-text {
@@ -55,7 +60,6 @@
       text-shadow: 0 0 14px rgba(0, 240, 255, 0.45);
     }
 
-    /* Scrollbar Horizontal untuk Banner & Bracket di HP */
     .swipe-x {
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
@@ -66,7 +70,6 @@
     .swipe-x::-webkit-scrollbar-track { background: rgba(6, 20, 32, 0.8); border-radius: 99px; }
     .swipe-x::-webkit-scrollbar-thumb { background: #00f0ff; border-radius: 99px; }
 
-    /* Tab Active */
     .nav-tab-active {
       background: linear-gradient(180deg, #00d4ff 0%, #0088cc 100%);
       color: #ffffff;
@@ -83,18 +86,25 @@
       background: rgba(0, 240, 255, 0.08);
     }
 
-    /* Banner Background Esports */
     .esports-banner-bg {
       background:
         linear-gradient(90deg, rgba(3, 12, 20, 0.94) 0%, rgba(5, 22, 36, 0.78) 50%, rgba(3, 14, 24, 0.90) 100%),
         url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
     }
 
-    /* Match Card & Neon Score Box */
     .match-card {
       background: #05111b;
       border: 1px solid rgba(0, 240, 255, 0.35);
       box-shadow: 0 0 14px rgba(0, 240, 255, 0.08);
+      position: relative;
+      z-index: 2;
+    }
+    .gf-card {
+      background: linear-gradient(180deg, #0b1926 0%, #05111b 100%);
+      border: 1.5px solid rgba(0, 240, 255, 0.75);
+      box-shadow: 0 0 26px rgba(0, 240, 255, 0.25), inset 0 0 16px rgba(0, 240, 255, 0.08);
+      position: relative;
+      z-index: 2;
     }
     .match-row {
       background: #030b12;
@@ -113,23 +123,25 @@
       box-shadow: 0 0 12px rgba(0, 240, 255, 0.75);
     }
 
-    /* Garis Penghubung Bracket Neon */
-    .connector-line {
-      border-color: #00f0ff;
-      box-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+    /* Garis Biru Bercahaya SVG */
+    .neon-connector-path {
+      fill: none;
+      stroke: #00f0ff;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 5px #00f0ff) drop-shadow(0 0 10px rgba(0, 240, 255, 0.75));
     }
 
-    /* Hide scrollbar on top nav */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
 <body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
 
-  <!-- ==================== TOP NAVBAR (PERSIS GAYA ASLI + TAB BERANDA & FMVP) ==================== -->
+  <!-- ==================== TOP NAVBAR ==================== -->
   <header class="sticky top-0 z-40 bg-[#030b12]/95 backdrop-blur-md border-b border-cyan-500/25">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-      <!-- Brand Logo + Title -->
       <div onclick="switchTab('beranda')" class="flex items-center gap-2.5 cursor-pointer shrink-0">
         <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-cyan-300 to-cyan-600 shadow-[0_0_16px_rgba(0,240,255,0.65)] flex items-center justify-center border border-cyan-200">
           <span class="font-orbitron font-black text-[10px] text-slate-950">MDC</span>
@@ -140,7 +152,6 @@
         </div>
       </div>
 
-      <!-- Navigation Tabs -->
       <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-0.5">
         <button onclick="switchTab('beranda')" id="nav-beranda"
                 class="nav-tab nav-tab-active px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
@@ -169,10 +180,8 @@
 
   <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5">
 
-    <!-- ==================== TAB 1: BERANDA (PEMBUKAAN & HALL OF FAME) ==================== -->
+    <!-- ==================== TAB 1: BERANDA ==================== -->
     <section id="view-beranda" class="view-section space-y-6">
-
-      <!-- Hero Pembukaan Website Turnamen -->
       <div class="esports-banner-bg rounded-2xl border border-cyan-400/35 p-5 sm:p-8 shadow-[0_0_30px_rgba(0,240,255,0.14)] relative overflow-hidden">
         <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div class="space-y-3 max-w-2xl">
@@ -206,7 +215,6 @@
             </div>
           </div>
 
-          <!-- Kotak Total Hadiah -->
           <div class="mdc-panel rounded-2xl p-5 lg:w-80 shrink-0 border-cyan-400/40">
             <div class="text-[11px] font-orbitron tracking-widest text-cyan-400 uppercase mb-2">🏆 PRIZE POOL & REWARD</div>
             <div id="home-prize" class="font-orbitron font-bold text-base sm:text-lg text-white leading-snug break-words">
@@ -230,7 +238,7 @@
         </div>
       </div>
 
-      <!-- HALL OF FAME: PEMENANG TURNAMEN & FMVP -->
+      <!-- HALL OF FAME -->
       <div class="mdc-panel rounded-2xl p-5 sm:p-6 space-y-5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cyan-500/20 pb-3">
           <div>
@@ -246,9 +254,7 @@
           </span>
         </div>
 
-        <!-- 3 Podium Utama: 1st Champion, 2nd Runner-Up, Overall FMVP -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <!-- 1st Champion -->
           <div class="rounded-2xl p-4 bg-gradient-to-b from-amber-500/15 to-[#040e17] border border-amber-400/50 shadow-[0_0_20px_rgba(251,191,36,0.12)]">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-orbitron font-bold text-amber-300">🥇 1ˢᵗ CHAMPION</span>
@@ -258,7 +264,6 @@
             <div id="hof-champ1-sub" class="text-xs text-amber-200/80 mt-1">Pemenang Match M9 (Grand Final)</div>
           </div>
 
-          <!-- 2nd Runner-Up -->
           <div class="rounded-2xl p-4 bg-gradient-to-b from-cyan-500/15 to-[#040e17] border border-cyan-400/45">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-orbitron font-bold text-cyan-300">🥈 2ⁿᵈ RUNNER-UP</span>
@@ -268,7 +273,6 @@
             <div id="hof-champ2-sub" class="text-xs text-cyan-200/80 mt-1">Finalis Match M9 (Grand Final)</div>
           </div>
 
-          <!-- Overall FMVP -->
           <div class="rounded-2xl p-4 bg-gradient-to-b from-emerald-500/15 to-[#040e17] border border-emerald-400/50 shadow-[0_0_20px_rgba(16,185,129,0.12)]">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-orbitron font-bold text-emerald-300">👑 OVERALL FMVP</span>
@@ -279,19 +283,17 @@
           </div>
         </div>
 
-        <!-- Top 1 FMVP Tiap Lane di Beranda -->
         <div>
           <div class="text-xs font-orbitron tracking-wider text-cyan-300 uppercase mb-3">⭐ PEMIMPIN RATING TIAP LANE (TOP 1 PER ROLE)</div>
           <div id="hof-lane-leaders" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
         </div>
       </div>
-
     </section>
 
-    <!-- ==================== TAB 2: BRACKET (DESAIN ASLI + BANNER GESER HP + ZOOM) ==================== -->
+    <!-- ==================== TAB 2: BRACKET (DENGAN GARIS BIRU BERCAHAYA & KOLOM GRAND FINAL TERPISAH) ==================== -->
     <section id="view-bracket" class="view-section hidden space-y-5">
 
-      <!-- Banner Atas Bracket (BISA DIGESER KE KANAN-KIRI DI HP BIAR HADIAH GAK KEPOTONG) -->
+      <!-- Banner Geser HP -->
       <div class="space-y-1.5">
         <div class="flex md:hidden items-center justify-between text-[11px] text-cyan-300 px-1">
           <span>👉 Geser banner ke kanan untuk lihat info hadiah</span>
@@ -299,7 +301,6 @@
         </div>
         <div class="swipe-x rounded-2xl border border-cyan-400/35 shadow-[0_0_20px_rgba(0,240,255,0.12)]">
           <div class="esports-banner-bg min-w-[680px] md:min-w-full p-5 sm:p-6 flex items-center justify-between gap-6">
-            <!-- Kiri: Tonton Live + MDC SEASON 1 -->
             <div class="shrink-0">
               <a id="bracket-live-btn" href="https://www.tiktok.com/@teamsnexty.id?_r=1&_t=ZS-9BPyJaaWbez" target="_blank" rel="noopener noreferrer"
                  class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#16e665] hover:bg-[#19ff70] text-slate-950 font-orbitron font-extrabold text-xs tracking-wider shadow-[0_0_12px_rgba(22,230,101,0.5)] mb-2.5">
@@ -313,7 +314,6 @@
               </p>
             </div>
 
-            <!-- Kanan: Info Hadiah Panjang (Aman tidak kepotong karena container bisa digeser) -->
             <div class="text-right shrink-0 pl-4">
               <div id="bracket-banner-prize" class="font-orbitron font-extrabold text-lg sm:text-2xl neon-outline-text tracking-wider whitespace-nowrap">
                 1ˢᵗ =ᴿᵖ100.000 2ⁿᵈ=50.000 FMVP=Minas/orang
@@ -326,11 +326,11 @@
         </div>
       </div>
 
-      <!-- Bar Kontrol Geser & Zoom (+ - 100%) Persis Screenshot -->
+      <!-- Bar Kontrol Geser & Zoom (+ - 100%) -->
       <div class="flex items-center justify-between gap-3 px-1">
         <div class="text-xs text-slate-300 flex items-center gap-1.5">
           <span>👉</span>
-          <span>Geser kiri/kanan untuk melihat seluruh bracket</span>
+          <span>Geser kiri/kanan untuk melihat seluruh bracket & Grand Final</span>
         </div>
         <div class="flex items-center gap-1.5 shrink-0">
           <button onclick="changeBracketZoom(0.1)" class="w-8 h-8 rounded-lg bg-[#071926] hover:bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-bold text-sm">+</button>
@@ -339,91 +339,106 @@
         </div>
       </div>
 
-      <!-- Container Bagan Bracket (Bisa Digeser Kanan-Kiri + Zoom) -->
+      <!-- Container Bagan Bracket 4 Kolom + Garis Biru Bercahaya -->
       <div class="swipe-x pb-4">
-        <div id="bracket-zoom-wrapper" class="origin-top-left transition-transform duration-200 min-w-[960px] space-y-8">
+        <div id="bracket-zoom-wrapper" class="origin-top-left transition-transform duration-200 min-w-[1260px]">
+          <div id="bracket-stage" class="mdc-panel rounded-2xl p-6 relative">
 
-          <!-- UPPER BRACKET -->
-          <div class="mdc-panel rounded-2xl p-5">
-            <div class="grid grid-cols-3 gap-8">
-              <!-- Kolom 1: Upper Quarter -->
-              <div>
-                <div class="mdc-pill-header rounded-full py-2 px-4 text-center mb-5">
-                  <span class="font-orbitron font-bold text-xs tracking-widest text-white">UPPER QUARTER</span>
-                </div>
-                <div class="space-y-5 relative">
-                  <div id="match-slot-M1"></div>
-                  <div id="match-slot-M2"></div>
-                  <div id="match-slot-M3"></div>
-                  <div id="match-slot-M4"></div>
-                </div>
-              </div>
+            <!-- Layer SVG untuk Garis Biru Bercahaya (Otomatis tergambar akurat ke setiap kotak match) -->
+            <svg id="bracket-lines-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
 
-              <!-- Kolom 2: Upper Semi Final -->
-              <div>
-                <div class="mdc-pill-header rounded-full py-2 px-4 text-center mb-5">
-                  <span class="font-orbitron font-bold text-xs tracking-widest text-white">UPPER SEMI FINAL</span>
-                </div>
-                <div class="space-y-24 pt-12">
-                  <div id="match-slot-M5"></div>
-                  <div id="match-slot-M6"></div>
-                </div>
-              </div>
+            <!-- Grid 4 Kolom: (1) Quarter/Lower R1 -> (2) Semi/Lower R2 -> (3) Upper Final & Lower Final -> (4) GRAND FINAL -->
+            <div class="grid grid-cols-4 gap-12 relative z-20">
 
-              <!-- Kolom 3: Upper Final & Grand Final -->
-              <div>
-                <div class="mdc-pill-header rounded-full py-2 px-4 text-center mb-5">
-                  <span class="font-orbitron font-bold text-xs tracking-widest text-white">UPPER FINAL & GRAND FINAL</span>
+              <!-- ==================== KOLOM 1: UPPER QUARTER & LOWER ROUND 1 ==================== -->
+              <div class="space-y-8">
+                <div>
+                  <div class="mdc-pill-header rounded-full py-2 px-4 text-center mb-5">
+                    <span class="font-orbitron font-bold text-xs tracking-widest text-white">UPPER QUARTER</span>
+                  </div>
+                  <div class="space-y-4">
+                    <div id="match-slot-M1"></div>
+                    <div id="match-slot-M2"></div>
+                    <div id="match-slot-M3"></div>
+                    <div id="match-slot-M4"></div>
+                  </div>
                 </div>
-                <div class="space-y-12 pt-10">
-                  <div id="match-slot-M7"></div>
-                  <div class="pt-4 border-t border-amber-400/30">
-                    <div class="text-center font-orbitron font-bold text-xs text-amber-300 tracking-widest mb-2">🏆 GRAND FINAL</div>
-                    <div id="match-slot-M9"></div>
+
+                <div class="pt-6 border-t border-cyan-500/20">
+                  <div class="mdc-pill-header rounded-full py-2 px-4 text-center mb-5">
+                    <span class="font-orbitron font-bold text-xs tracking-widest text-cyan-200">LOWER ROUND 1</span>
+                  </div>
+                  <div class="space-y-4">
+                    <div id="match-slot-LB1"></div>
+                    <div id="match-slot-LB2"></div>
+                    <div id="match-slot-LB3"></div>
                   </div>
                 </div>
               </div>
+
+              <!-- ==================== KOLOM 2: UPPER SEMI FINAL & LOWER ROUND 2 ==================== -->
+              <div class="space-y-8">
+                <div>
+                  <div class="mdc-pill-header rounded-full py-2 px-4 text-center mb-5">
+                    <span class="font-orbitron font-bold text-xs tracking-widest text-white">UPPER SEMI FINAL</span>
+                  </div>
+                  <div class="space-y-28 pt-14">
+                    <div id="match-slot-M5"></div>
+                    <div id="match-slot-M6"></div>
+                  </div>
+                </div>
+
+                <div class="pt-20 border-t border-cyan-500/20">
+                  <div class="mdc-pill-header rounded-full py-2 px-4 text-center mb-5">
+                    <span class="font-orbitron font-bold text-xs tracking-widest text-cyan-200">LOWER ROUND 2</span>
+                  </div>
+                  <div class="space-y-16 pt-12">
+                    <div id="match-slot-LB4"></div>
+                    <div id="match-slot-LB5"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ==================== KOLOM 3: UPPER FINAL & LOWER FINAL ==================== -->
+              <div class="space-y-8">
+                <div>
+                  <div class="mdc-pill-header rounded-full py-2 px-4 text-center mb-5">
+                    <span class="font-orbitron font-bold text-xs tracking-widest text-white">UPPER FINAL</span>
+                  </div>
+                  <div class="pt-44">
+                    <div id="match-slot-M7"></div>
+                  </div>
+                </div>
+
+                <div class="pt-52 border-t border-cyan-500/20">
+                  <div class="mdc-pill-header rounded-full py-2 px-4 text-center mb-5">
+                    <span class="font-orbitron font-bold text-xs tracking-widest text-cyan-200">LOWER FINAL</span>
+                  </div>
+                  <div class="pt-28">
+                    <div id="match-slot-LB6"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ==================== KOLOM 4: GRAND FINAL (TERPISAH DI KANAN) ==================== -->
+              <div class="flex flex-col">
+                <div class="mdc-gf-pill rounded-full py-2 px-4 text-center mb-5">
+                  <span class="font-orbitron font-extrabold text-xs tracking-widest text-amber-300">🏆 GRAND FINAL</span>
+                </div>
+
+                <!-- Posisi sejajar di tengah pertemuan jalur Upper Final (M7) & Lower Final (LB6) -->
+                <div class="my-auto pt-24 pb-12">
+                  <div class="text-center mb-2">
+                    <span class="text-[10px] font-orbitron tracking-widest px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/40">
+                      CHAMPIONSHIP MATCH
+                    </span>
+                  </div>
+                  <div id="match-slot-M9"></div>
+                </div>
+              </div>
+
             </div>
           </div>
-
-          <!-- LOWER BRACKET -->
-          <div class="mdc-panel rounded-2xl p-5">
-            <div class="grid grid-cols-3 gap-8">
-              <!-- Lower Round 1 -->
-              <div>
-                <div class="mdc-pill-header rounded-full py-2 px-4 text-center mb-5">
-                  <span class="font-orbitron font-bold text-xs tracking-widest text-cyan-200">LOWER ROUND 1</span>
-                </div>
-                <div class="space-y-5">
-                  <div id="match-slot-LB1"></div>
-                  <div id="match-slot-LB2"></div>
-                  <div id="match-slot-LB3"></div>
-                </div>
-              </div>
-
-              <!-- Lower Round 2 -->
-              <div>
-                <div class="mdc-pill-header rounded-full py-2 px-4 text-center mb-5">
-                  <span class="font-orbitron font-bold text-xs tracking-widest text-cyan-200">LOWER ROUND 2</span>
-                </div>
-                <div class="space-y-16 pt-10">
-                  <div id="match-slot-LB4"></div>
-                  <div id="match-slot-LB5"></div>
-                </div>
-              </div>
-
-              <!-- Lower Final -->
-              <div>
-                <div class="mdc-pill-header rounded-full py-2 px-4 text-center mb-5">
-                  <span class="font-orbitron font-bold text-xs tracking-widest text-cyan-200">LOWER FINAL</span>
-                </div>
-                <div class="pt-24">
-                  <div id="match-slot-LB6"></div>
-                </div>
-              </div>
-            </div>
-          </div>
-
         </div>
       </div>
     </section>
@@ -437,7 +452,7 @@
       <div id="teams-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
     </section>
 
-    <!-- ==================== TAB 4: FMVP (5 LANE TERPISAH, MAX 10 + LIHAT SELENGKAPNYA) ==================== -->
+    <!-- ==================== TAB 4: FMVP ==================== -->
     <section id="view-fmvp" class="view-section hidden space-y-5">
       <div class="mdc-panel rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
@@ -453,14 +468,11 @@
         </div>
       </div>
 
-      <!-- 5 Kotak Lane Terpisah (Jungler, Gold Laner, EXP Laner, Mid Laner, Roamer) -->
       <div id="fmvp-lanes-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
     </section>
 
     <!-- ==================== TAB 5: ADMIN PIN ==================== -->
     <section id="view-admin" class="view-section hidden space-y-5">
-
-      <!-- Lock Screen PIN -->
       <div id="admin-lock-box" class="mdc-panel rounded-2xl p-6 max-w-md mx-auto text-center space-y-4">
         <div class="w-12 h-12 rounded-full bg-cyan-500/15 border border-cyan-400/50 flex items-center justify-center mx-auto text-xl">
           🔐
@@ -477,9 +489,7 @@
         <p id="admin-pin-error" class="text-xs text-rose-400 hidden">PIN salah! Coba lagi (default: 1234).</p>
       </div>
 
-      <!-- Unlocked Admin Dashboard -->
       <div id="admin-dashboard" class="hidden space-y-5">
-        <!-- Sub-tab Admin -->
         <div class="mdc-panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
           <div class="flex flex-wrap gap-1.5">
             <button onclick="switchAdminSub('fmvp')" id="asub-fmvp" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-400 text-slate-950">
@@ -500,7 +510,6 @@
           </button>
         </div>
 
-        <!-- SUB 1: PENGATURAN RATING & SLOT FMVP PER LANE -->
         <div id="admin-panel-fmvp" class="admin-sub-panel space-y-4">
           <div class="mdc-panel rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
@@ -514,7 +523,6 @@
           <div id="admin-fmvp-lanes-editor" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
         </div>
 
-        <!-- SUB 2: SKOR BRACKET -->
         <div id="admin-panel-bracket" class="admin-sub-panel hidden">
           <div class="mdc-panel rounded-2xl p-4 sm:p-5">
             <h3 class="font-orbitron font-bold text-sm sm:text-base text-cyan-300 mb-4">EDIT SKOR & JADWAL PERTANDINGAN</h3>
@@ -522,7 +530,6 @@
           </div>
         </div>
 
-        <!-- SUB 3: EDIT TIM -->
         <div id="admin-panel-teams" class="admin-sub-panel hidden">
           <div class="mdc-panel rounded-2xl p-4 sm:p-5">
             <h3 class="font-orbitron font-bold text-sm sm:text-base text-cyan-300 mb-4">EDIT NAMA TIM, KAPTEN & ROSTER</h3>
@@ -530,10 +537,8 @@
           </div>
         </div>
 
-        <!-- SUB 4: BANNER, JUARA BERANDA & EXPORT/IMPORT JSON -->
         <div id="admin-panel-general" class="admin-sub-panel hidden">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-            <!-- Pengaturan Banner & Juara -->
             <div class="mdc-panel rounded-2xl p-5 space-y-3.5">
               <h3 class="font-orbitron font-bold text-sm sm:text-base text-cyan-300">INFO BANNER & PODIUM BERANDA</h3>
               <div>
@@ -568,7 +573,6 @@
               </div>
             </div>
 
-            <!-- Backup JSON & Ganti PIN -->
             <div class="mdc-panel rounded-2xl p-5 space-y-4">
               <h3 class="font-orbitron font-bold text-sm sm:text-base text-cyan-300">BACKUP JSON & KEAMANAN PIN</h3>
               <p class="text-xs text-slate-300">Simpan seluruh data turnamen & rating FMVP ke file <code class="text-cyan-300">MDC_Tournament_Data.json</code> atau muat ulang dari file.</p>
@@ -593,12 +597,10 @@
           </div>
         </div>
       </div>
-
     </section>
 
   </main>
 
-  <!-- Toast -->
   <div id="toast" class="fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-cyan-400 text-slate-950 font-orbitron font-bold text-xs shadow-[0_0_20px_rgba(0,240,255,0.6)]">
     Tersimpan!
   </div>
@@ -728,7 +730,6 @@
       window._t = setTimeout(() => t.classList.add('hidden'), 1800);
     }
 
-    // ==================== NAVIGATION ====================
     function switchTab(tab) {
       document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
       document.getElementById('view-' + tab).classList.remove('hidden');
@@ -742,13 +743,15 @@
       active.classList.add('nav-tab-active');
 
       if (tab === 'beranda') renderBeranda();
-      if (tab === 'bracket') renderBracket();
+      if (tab === 'bracket') {
+        renderBracket();
+        requestAnimationFrame(() => setTimeout(drawBracketLines, 40));
+      }
       if (tab === 'teams') renderTeams();
       if (tab === 'fmvp') renderFmvpTab();
       if (tab === 'admin' && adminUnlocked) renderAdminAll();
     }
 
-    // ==================== ZOOM BRACKET ====================
     function changeBracketZoom(delta) {
       bracketZoom = Math.min(1.4, Math.max(0.6, Number((bracketZoom + delta).toFixed(2))));
       applyBracketZoom();
@@ -763,7 +766,6 @@
       document.getElementById('zoom-label').textContent = Math.round(bracketZoom * 100) + '%';
     }
 
-    // ==================== RESOLVE TEAM & MATCH CARD ====================
     function resolveSlot(code) {
       if (!code) return { tag: '-', name: '-', logo: '' };
       if (code.endsWith('_WINNER') || code.endsWith('_LOSER')) {
@@ -780,7 +782,7 @@
       return t || { tag: code, name: code, logo: '' };
     }
 
-    function renderMatchBox(mKey) {
+    function renderMatchBox(mKey, isGrandFinal = false) {
       const m = state.matches[mKey];
       if (!m) return '';
       const tA = resolveSlot(m.teamA);
@@ -789,12 +791,11 @@
       const bWin = m.scoreB > m.scoreA;
 
       return `
-        <div class="match-card rounded-2xl overflow-hidden">
-          <div class="bg-[#081d2c] px-3 py-1.5 text-center border-b border-cyan-500/25">
-            <span class="font-orbitron font-bold text-[11px] tracking-wider text-cyan-300">${m.date}</span>
+        <div id="card-${mKey}" class="${isGrandFinal ? 'gf-card' : 'match-card'} rounded-2xl overflow-hidden">
+          <div class="${isGrandFinal ? 'bg-amber-500/20 border-b border-amber-400/40' : 'bg-[#081d2c] border-b border-cyan-500/25'} px-3 py-1.5 text-center">
+            <span class="font-orbitron font-bold text-[11px] tracking-wider ${isGrandFinal ? 'text-amber-300' : 'text-cyan-300'}">${m.date}</span>
           </div>
           <div class="p-2.5 space-y-2">
-            <!-- Team A -->
             <div class="match-row rounded-xl px-3 py-2 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
                 ${tA.logo
@@ -808,7 +809,6 @@
               </span>
             </div>
 
-            <!-- Team B -->
             <div class="match-row rounded-xl px-3 py-2 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
                 ${tB.logo
@@ -833,11 +833,95 @@
       document.getElementById('bracket-banner-status').textContent = state.banner.status;
       document.getElementById('bracket-live-btn').href = state.banner.liveUrl || '#';
 
-      ['M1','M2','M3','M4','M5','M6','M7','M9','LB1','LB2','LB3','LB4','LB5','LB6'].forEach(k => {
+      ['M1','M2','M3','M4','M5','M6','M7','LB1','LB2','LB3','LB4','LB5','LB6'].forEach(k => {
         const el = document.getElementById('match-slot-' + k);
-        if (el) el.innerHTML = renderMatchBox(k);
+        if (el) el.innerHTML = renderMatchBox(k, false);
       });
+      const gfEl = document.getElementById('match-slot-M9');
+      if (gfEl) gfEl.innerHTML = renderMatchBox('M9', true);
+
+      requestAnimationFrame(() => setTimeout(drawBracketLines, 40));
     }
+
+    // ==================== GAMBAR GARIS PENGHUBUNG BIRU NEON BERCAHAYA ====================
+    function drawBracketLines() {
+      const stage = document.getElementById('bracket-stage');
+      const svg = document.getElementById('bracket-lines-svg');
+      if (!stage || !svg || stage.offsetParent === null) return;
+
+      const stageRect = stage.getBoundingClientRect();
+      const scale = bracketZoom || 1;
+      const w = stage.offsetWidth;
+      const h = stage.offsetHeight;
+
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.innerHTML = '';
+
+      const getPorts = (key) => {
+        const el = document.getElementById('card-' + key);
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        const left = (r.left - stageRect.left) / scale;
+        const right = (r.right - stageRect.left) / scale;
+        const top = (r.top - stageRect.top) / scale;
+        const height = r.height / scale;
+        return {
+          left,
+          right,
+          midY: top + height * 0.56,
+          topRowY: top + height * 0.42,
+          botRowY: top + height * 0.76
+        };
+      };
+
+      const addPath = (d) => {
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('class', 'neon-connector-path');
+        svg.appendChild(path);
+      };
+
+      // Hubungkan pasangan 2 match -> 1 match (misal M1 & M2 -> M5)
+      const connectPair = (topKey, botKey, targetKey) => {
+        const a = getPorts(topKey);
+        const b = getPorts(botKey);
+        const t = getPorts(targetKey);
+        if (!a || !b || !t) return;
+
+        const midX = a.right + (t.left - a.right) * 0.5;
+        addPath(`M ${a.right} ${a.midY} L ${midX} ${a.midY} L ${midX} ${b.midY} L ${b.right} ${b.midY}`);
+        addPath(`M ${midX} ${t.midY} L ${t.left} ${t.midY}`);
+      };
+
+      // Hubungkan 1 match -> 1 match (misal LB3 -> LB5)
+      const connectSingle = (srcKey, targetKey, targetPort = 'midY') => {
+        const s = getPorts(srcKey);
+        const t = getPorts(targetKey);
+        if (!s || !t) return;
+        const ty = t[targetPort] || t.midY;
+        const midX = s.right + (t.left - s.right) * 0.5;
+        addPath(`M ${s.right} ${s.midY} L ${midX} ${s.midY} L ${midX} ${ty} L ${t.left} ${ty}`);
+      };
+
+      // Upper Bracket
+      connectPair('M1', 'M2', 'M5');
+      connectPair('M3', 'M4', 'M6');
+      connectPair('M5', 'M6', 'M7');
+
+      // Lower Bracket
+      connectPair('LB1', 'LB2', 'LB4');
+      connectSingle('LB3', 'LB5', 'botRowY');
+      connectPair('LB4', 'LB5', 'LB6');
+
+      // Upper Final (M7) & Lower Final (LB6) -> GRAND FINAL (M9)
+      connectPair('M7', 'LB6', 'M9');
+    }
+
+    window.addEventListener('resize', () => {
+      if (!document.getElementById('view-bracket').classList.contains('hidden')) {
+        drawBracketLines();
+      }
+    });
 
     // ==================== BERANDA & HALL OF FAME ====================
     function renderBeranda() {
@@ -850,7 +934,6 @@
       document.getElementById('stat-teams').textContent = state.teams.length;
       document.getElementById('stat-players').textContent = state.fmvpPlayers.length;
 
-      // Hitung Juara 1 & 2 dari Grand Final (M9) atau Override Admin
       let champ1Text = state.hallOfFame?.champ1?.trim();
       let champ2Text = state.hallOfFame?.champ2?.trim();
       const gf = state.matches.M9;
@@ -866,7 +949,6 @@
       document.getElementById('hof-champ1').textContent = champ1Text || 'Menunggu Grand Final';
       document.getElementById('hof-champ2').textContent = champ2Text || 'Menunggu Grand Final';
 
-      // Overall FMVP (Rating tertinggi seluruh pemain)
       const allSorted = [...state.fmvpPlayers].sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0));
       if (allSorted.length > 0) {
         const top = allSorted[0];
@@ -874,7 +956,6 @@
         document.getElementById('hof-fmvp-sub').textContent = `${top.lane} • Rating: ${Number(top.rating).toFixed(2)}`;
       }
 
-      // Top 1 per Lane
       const leadersHtml = LANE_CONFIG.map(lane => {
         const list = state.fmvpPlayers
           .filter(p => p.lane === lane.key)
@@ -922,7 +1003,7 @@
       `).join('');
     }
 
-    // ==================== FMVP TAB (5 LANE TERPISAH, MAX 10 + LIHAT SELENGKAPNYA) ====================
+    // ==================== FMVP TAB ====================
     function toggleLaneExpand(laneKey) {
       laneExpandedState[laneKey] = !laneExpandedState[laneKey];
       renderFmvpTab();
@@ -943,7 +1024,6 @@
         return `
           <div class="mdc-panel rounded-2xl overflow-hidden flex flex-col justify-between">
             <div>
-              <!-- Header Lane -->
               <div class="bg-[#081d2c] px-4 py-3 border-b border-cyan-500/30 flex items-center justify-between">
                 <div class="flex items-center gap-2">
                   <span class="text-base">${lane.icon}</span>
@@ -954,14 +1034,12 @@
                 </span>
               </div>
 
-              <!-- Header Kolom: Nomor | Nama Pemain | Rating -->
               <div class="grid grid-cols-12 px-4 py-2 bg-[#030b12] border-b border-cyan-500/15 text-[10px] font-orbitron uppercase tracking-wider text-slate-400">
                 <div class="col-span-2 text-center">No</div>
                 <div class="col-span-7">Nama Pemain</div>
                 <div class="col-span-3 text-right">Rating</div>
               </div>
 
-              <!-- Daftar Pemain -->
               <div class="divide-y divide-cyan-500/10">
                 ${shown.length === 0 ? `<div class="p-6 text-center text-xs text-slate-500">Belum ada pemain di lane ini.</div>` : ''}
                 ${shown.map((p, idx) => {
@@ -992,7 +1070,6 @@
               </div>
             </div>
 
-            <!-- Tombol Lihat Selengkapnya di bagian bawah (Muncul jika pemain > 10) -->
             ${playersInLane.length > 10 ? `
               <div class="p-3 bg-[#030b12] border-t border-cyan-500/20 text-center">
                 <button onclick="toggleLaneExpand('${lane.key}')"
@@ -1282,4 +1359,3 @@
   </script>
 </body>
 </html>
-
