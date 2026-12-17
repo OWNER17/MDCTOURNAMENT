@@ -494,7 +494,7 @@
             <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
               <li class="flex items-start gap-2">
                 <span class="text-amber-400 font-bold">•</span>
-                <span><strong class="text-white">Toleransi Waktu:</strong> Maksimal keterlambatan 15 menit dari jadwal, lewat dari itu dinyatakan <strong class="text-rose-400">WO (Walk Out)</strong>.</span>
+                <span><strong class="text-white">Toleransi Waktu:</strong> Maksimal keterlambatan 10 menit dari jadwal, lewat dari itu dinyatakan <strong class="text-rose-400">WO (Walk Out)</strong>.</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-amber-400 font-bold">•</span>
@@ -527,7 +527,7 @@
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-emerald-400 font-bold">•</span>
-                <span><strong class="text-white">Pencairan Hadiah:</strong> Hadiah juara & reward Minas FMVP dibagikan setelah laga Grand Final selesai.</span>
+                <span><strong class="text-white">Pencairan Hadiah:</strong> Hadiah juara & reward Minas FMVP dibagikan langsung setelah laga Grand Final selesai.</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-emerald-400 font-bold">•</span>
@@ -574,7 +574,7 @@
           </div>
         </div>
 
-        <!-- FMVP SEMUA LANE (MUNcul LENGKAP SETELAH GRAND FINAL SELESAI) -->
+        <!-- FMVP SEMUA LANE (MUNCUL LENGKAP SETELAH GRAND FINAL SELESAI) -->
         <div class="bg-[#030b12]/80 border border-cyan-500/25 rounded-2xl p-4 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="text-xs font-orbitron tracking-wider text-amber-300 uppercase font-bold">
@@ -900,11 +900,11 @@
               <h3 class="font-orbitron font-bold text-sm text-cyan-300">⏱️ ATUR COUNTDOWN & VOTING MATCH</h3>
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-[11px] text-slate-400 mb-1">Match Terdekat</label>
+                  <label class="block text-[11px] text-slate-400 mb-1">Match Terdekat (Otomatis pindah saat selesai)</label>
                   <select id="cfg-next-match" onchange="updateNextMatchConfig('matchKey', this.value)" class="w-full bg-[#030b12] border border-cyan-500/30 rounded-xl px-3 py-2 text-xs text-white"></select>
                 </div>
                 <div>
-                  <label class="block text-[11px] text-slate-400 mb-1">Waktu Target Countdown</label>
+                  <label class="block text-[11px] text-slate-400 mb-1">Override Target Countdown (Opsional)</label>
                   <input type="datetime-local" id="cfg-next-time" onchange="updateNextMatchConfig('targetTime', this.value)" class="w-full bg-[#030b12] border border-cyan-500/30 rounded-xl px-3 py-2 text-xs text-white" />
                 </div>
               </div>
@@ -1118,6 +1118,15 @@
       { key: "Roamer", label: "ROAMER", icon: "💠" }
     ];
 
+    const MATCH_SEQUENCE = [
+      'M1', 'M2', 'M3', 'M4',
+      'LB1', 'LB2', 'LB3',
+      'M5', 'M6',
+      'LB4', 'LB5',
+      'M7', 'LB6',
+      'M9'
+    ];
+
     const DEFAULT_DATA = {
       "adminPin": "1234",
       "seasonFinished": false,
@@ -1169,7 +1178,7 @@
         { "id": "T3", "tag": "TL", "name": "Team Liquid", "logo": "https://via.placeholder.com/40/00f0ff/ffffff?text=TL", "captain": "Faviannn", "players": ["AeronnShikii", "Yehezkiel", "Kabuki", "Jeytm", "Wawi"] },
         { "id": "T4", "tag": "RORA", "name": "Aurora Gaming", "logo": "https://via.placeholder.com/40/00f0ff/ffffff?text=RORA", "captain": "Renejay", "players": ["Domeng", "Demonkite", "Edward", "Light", "B2K"] },
         { "id": "T5", "tag": "SRG", "name": "Selangor Red Giants", "logo": "https://via.placeholder.com/40/00f0ff/ffffff?text=SRG", "captain": "Yoppu", "players": ["Sekys", "Stormie", "Innocent", "Yoppu", "YUMS"] },
-        { "id": "T6", "tag": "TNEX", "name": "Team Snexty", "logo": "data:image/png;base64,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", "captain": "NevTryz", "players": ["NevTryz", "Paradox", "Shadow", "Blaze", "Viper"] },
+        { "id": "T6", "tag": "TNEX", "name": "Team Snexty", "logo": "https://via.placeholder.com/40/00f0ff/ffffff?text=TNEX", "captain": "NevTryz", "players": ["NevTryz", "Paradox", "Shadow", "Blaze", "Viper"] },
         { "id": "T7", "tag": "AUR", "name": "Aura Fire", "logo": "https://via.placeholder.com/40/00f0ff/ffffff?text=AUR", "captain": "High", "players": ["Kabuki", "High", "Facehugger", "God1va", "Fluffy"] },
         { "id": "T8", "tag": "YG", "name": "Yangon Galacticos", "logo": "https://via.placeholder.com/40/00f0ff/ffffff?text=YG", "captain": "Puma", "players": ["Kual", "Puma", "Zenith", "Silent", "Slayer"] }
       ],
@@ -1222,7 +1231,7 @@
         { "id": "G3", "name": "AeronnShikii", "teamTag": "TL", "lane": "Gold Laner", "rating": 9.0 },
         { "id": "G4", "name": "Innocent", "teamTag": "SRG", "lane": "Gold Laner", "rating": 8.7 },
         { "id": "G5", "name": "Paradox", "teamTag": "TNEX", "lane": "Gold Laner", "rating": 8.6 },
-        { "id": "G6", "name": "Domeng", "teamTag": "RORA", "rating": 8.3 },
+        { "id": "G6", "name": "Domeng", "teamTag": "RORA", "lane": "Gold Laner", "rating": 8.3 },
         { "id": "G7", "name": "Kabuki (AUR)", "teamTag": "AUR", "lane": "Gold Laner", "rating": 8.0 },
         { "id": "G8", "name": "Kual", "teamTag": "YG", "lane": "Gold Laner", "rating": 7.7 },
 
@@ -1341,8 +1350,8 @@
             p.x += p.vx;
             p.y += p.vy;
             if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
-            if (p.x < -10) p.x = w + 10;
-            if (p.x > w + 10) p.x = -10;
+            if (p.x < -10) { p.x = w + 10; }
+            if (p.x > w + 10) { p.x = -10; }
 
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
@@ -1385,6 +1394,55 @@
       }
       const t = state.teams.find(item => item.id === code);
       return t || { tag: code, name: code, logo: '' };
+    }
+
+    function isMatchFinished(m) {
+      if (!m) return false;
+      const a = Number(m.scoreA) || 0;
+      const b = Number(m.scoreB) || 0;
+      // Selesai jika salah satu tim sudah mencapai minimal 2 poin dan skor tidak seri (2:0, 2:1, 3:x)
+      return (a !== b) && (a >= 2 || b >= 2);
+    }
+
+    function getActiveMatchKey() {
+      const manualKey = state.nextMatch?.matchKey;
+      if (manualKey && state.matches[manualKey] && !isMatchFinished(state.matches[manualKey])) {
+        return manualKey;
+      }
+      for (const key of MATCH_SEQUENCE) {
+        if (state.matches[key] && !isMatchFinished(state.matches[key])) {
+          return key;
+        }
+      }
+      return 'M9';
+    }
+
+    function parseMatchDateToTimestamp(dateStr) {
+      if (!dateStr) return null;
+      const isoTest = Date.parse(dateStr);
+      if (!Number.isNaN(isoTest)) return isoTest;
+
+      const monthMap = {
+        JAN: 0, FEB: 1, MAR: 2, APR: 3, MEI: 4, MAY: 4, JUN: 5,
+        JUL: 6, AGU: 7, AUG: 7, SEP: 8, OKT: 9, OCT: 9, NOV: 10, DES: 11, DEC: 11
+      };
+
+      const match = dateStr.toUpperCase().match(/(\d{1,2})\s+([A-Z]{3})\s*-\s*(\d{1,2}):(\d{2})/);
+      if (!match) return null;
+
+      const day = parseInt(match[1], 10);
+      const month = monthMap[match[2]];
+      const hour = parseInt(match[3], 10);
+      const minute = parseInt(match[4], 10);
+      if (month === undefined) return null;
+
+      const now = new Date();
+      let target = new Date(now.getFullYear(), month, day, hour, minute, 0, 0);
+
+      if (target.getTime() < now.getTime()) {
+        target = new Date(now.getFullYear() + 1, month, day, hour, minute, 0, 0);
+      }
+      return target.getTime();
     }
 
     function isGrandFinalFinished() {
@@ -1522,17 +1580,46 @@
       }
     });
 
-    function renderBracketWidgets() {
-      const nm = state.nextMatch || DEFAULT_DATA.nextMatch;
-      const m = state.matches[nm.matchKey] || state.matches.M1;
+    function syncActiveMatchAndCountdown() {
+      const activeKey = getActiveMatchKey();
+      const m = state.matches[activeKey] || state.matches.M1;
       const tA = resolveSlot(m.teamA);
       const tB = resolveSlot(m.teamB);
 
-      document.getElementById('cd-match-badge').textContent = `${nm.matchKey} • ${m.name.toUpperCase()}`;
+      document.getElementById('cd-match-badge').textContent = `${activeKey} • ${m.name.toUpperCase()}`;
       document.getElementById('cd-team-a').textContent = tA.tag;
       document.getElementById('cd-team-b').textContent = tB.tag;
       document.getElementById('cd-schedule-text').textContent = m.date;
 
+      document.getElementById('vote-label-a').textContent = tA.tag;
+      document.getElementById('vote-label-b').textContent = tB.tag;
+      document.getElementById('vote-btn-a').textContent = `👍 VOTE ${tA.tag}`;
+      document.getElementById('vote-btn-b').textContent = `👍 VOTE ${tB.tag}`;
+
+      const customTarget = state.nextMatch?.targetTime ? Date.parse(state.nextMatch.targetTime) : NaN;
+      const targetTs = !Number.isNaN(customTarget) ? customTarget : parseMatchDateToTimestamp(m.date);
+
+      if (!targetTs) {
+        ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => {
+          document.getElementById(id).textContent = '00';
+        });
+        return;
+      }
+
+      const diff = Math.max(0, targetTs - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const min = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(min).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+    }
+
+    function renderBracketWidgets() {
+      const nm = state.nextMatch || DEFAULT_DATA.nextMatch;
       const vA = Math.max(0, Number(nm.votesA) || 0);
       const vB = Math.max(0, Number(nm.votesB) || 0);
       const total = vA + vB;
@@ -1540,14 +1627,12 @@
       const pctB = total === 0 ? 50 : 100 - pctA;
 
       document.getElementById('vote-total-badge').textContent = `${total} SUARA`;
-      document.getElementById('vote-label-a').textContent = tA.tag;
-      document.getElementById('vote-label-b').textContent = tB.tag;
       document.getElementById('vote-pct-a').textContent = pctA + '%';
       document.getElementById('vote-pct-b').textContent = pctB + '%';
       document.getElementById('vote-bar-a').style.width = pctA + '%';
       document.getElementById('vote-bar-b').style.width = pctB + '%';
-      document.getElementById('vote-btn-a').textContent = `👍 VOTE ${tA.tag}`;
-      document.getElementById('vote-btn-b').textContent = `👍 VOTE ${tB.tag}`;
+
+      syncActiveMatchAndCountdown();
 
       const stats = state.funStats || DEFAULT_DATA.funStats;
       document.getElementById('fun-stats-grid').innerHTML = stats.map(st => `
@@ -1563,7 +1648,8 @@
     }
 
     function castVote(side) {
-      const key = 'mdc_voted_' + (state.nextMatch?.matchKey || 'M1');
+      const activeKey = getActiveMatchKey();
+      const key = 'mdc_voted_' + activeKey;
       if (localStorage.getItem(key)) {
         showToast('Kamu sudah voting di match ini!');
         return;
@@ -1576,29 +1662,7 @@
       showToast('Vote persenan tercatat!');
     }
 
-    setInterval(() => {
-      const targetStr = state.nextMatch?.targetTime;
-      if (!targetStr) {
-        document.getElementById('cd-days').textContent = '00';
-        document.getElementById('cd-hours').textContent = '02';
-        document.getElementById('cd-mins').textContent = '30';
-        document.getElementById('cd-secs').textContent = String(59 - (new Date().getSeconds())).padStart(2, '0');
-        return;
-      }
-      const diff = new Date(targetStr).getTime() - Date.now();
-      if (diff <= 0) {
-        ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => document.getElementById(id).textContent = '00');
-        return;
-      }
-      const d = Math.floor(diff / 86400000);
-      const h = Math.floor((diff % 86400000) / 3600000);
-      const m = Math.floor((diff % 3600000) / 60000);
-      const s = Math.floor((diff % 60000) / 1000);
-      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
-      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
-      document.getElementById('cd-mins').textContent = String(m).padStart(2, '0');
-      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
-    }, 1000);
+    setInterval(syncActiveMatchAndCountdown, 1000);
 
     function extractYouTubeId(url) {
       if (!url) return '';
@@ -1625,7 +1689,7 @@
       document.getElementById('hud-stage-label').textContent = b.hudStage || 'UPPER QUARTER • GAME 1';
       document.getElementById('broadcast-ticker-display').textContent = b.ticker || '';
 
-      const m = state.matches[state.nextMatch?.matchKey || 'M1'];
+      const m = state.matches[getActiveMatchKey()];
       if (m) {
         document.getElementById('hud-scoreA').textContent = m.scoreA;
         document.getElementById('hud-scoreB').textContent = m.scoreB;
@@ -1762,7 +1826,6 @@
         statusPill.className = 'text-[10px] font-orbitron px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/40 w-fit';
       }
 
-      // FMVP SEMUA LANE: Jungler, EXP Laner, Mid Laner, Gold Laner, Roamer
       const leadersHtml = LANE_CONFIG.map(lane => {
         const list = state.fmvpPlayers
           .filter(p => p.lane === lane.key)
@@ -2238,6 +2301,7 @@
       state.nextMatch[field] = val;
       saveState();
       renderBracketWidgets();
+      syncActiveMatchAndCountdown();
       renderBroadcastArena();
     }
 
@@ -2258,6 +2322,7 @@
       saveState();
       renderBracket();
       renderBracketWidgets();
+      syncActiveMatchAndCountdown();
       renderBeranda();
     }
 
