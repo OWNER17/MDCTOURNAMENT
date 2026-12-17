@@ -251,7 +251,7 @@
                 ⚡ DOUBLE ELIMINATION
               </span>
               <span id="home-season-badge" class="hidden inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/60 text-amber-300 text-[11px] font-orbitron font-bold">
-                🏁 SEASON SELESAI
+                🏁 GRAND FINAL SELESAI
               </span>
             </div>
 
@@ -262,7 +262,7 @@
               Mobile Legends Dormitory Champions
             </p>
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Turnamen esports <strong class="text-cyan-300">MDC Tournament</strong>. Pantau bagan pertandingan secara real-time, komposisi roster terbaik tiap tim asrama, serta perburuan gelar <strong class="text-amber-300">FMVP</strong> di setiap lane.
+              Turnamen esports <strong class="text-cyan-300">MDC Tournament</strong>. Pantau bagan pertandingan secara real-time, komposisi roster terbaik tiap tim asrama, serta perburuan gelar <strong class="text-amber-300">FMVP</strong> di semua lane.
             </p>
 
             <div class="pt-2 flex flex-wrap items-center gap-3">
@@ -307,7 +307,7 @@
         </div>
       </div>
 
-      <!-- ==================== BLOK LIVE & DRAFT (DISEMBUNYIKAN JIKA BELUM DIAKTIFKAN DI ADMIN) ==================== -->
+      <!-- ==================== BLOK LIVE & DRAFT (MUNCUL JIKA DIAKTIFKAN DI ADMIN) ==================== -->
       <div id="live-broadcast-section" class="hidden mdc-panel rounded-2xl p-4 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cyan-500/20 pb-3">
           <div class="flex items-center gap-2.5">
@@ -519,7 +519,7 @@
             <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
               <li class="flex items-start gap-2">
                 <span class="text-emerald-400 font-bold">•</span>
-                <span><strong class="text-white">Kategori FMVP:</strong> Diambil 1 pemain terbaik dari masing-masing role (Jungler, Gold, EXP, Mid, Roamer).</span>
+                <span><strong class="text-white">Kategori FMVP:</strong> Diambil 1 pemain terbaik dari masing-masing lane (Jungler, EXP Laner, Mid Laner, Gold Laner, Roamer).</span>
               </li>
               <li class="flex items-start gap-2">
                 <span class="text-emerald-400 font-bold">•</span>
@@ -543,10 +543,10 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cyan-500/20 pb-3">
           <div>
             <h2 class="font-orbitron font-extrabold text-lg sm:text-xl tracking-wider neon-cyan-text">
-              🏆 HALL OF FAME — PODIUM JUARA & TOP LANE
+              🏆 HALL OF FAME — PODIUM JUARA & FMVP SEMUA LANE
             </h2>
             <p class="text-xs text-slate-400 mt-0.5">
-              Podium juara turnamen dan pemimpin rating FMVP di setiap lane MDC Season 1.
+              Podium juara turnamen dan peraih gelar FMVP di seluruh lane (Jungler, EXP Laner, Mid Laner, Gold Laner, Roamer).
             </p>
           </div>
           <span class="text-[11px] font-rajdhani uppercase tracking-widest px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-400/30 w-fit">
@@ -554,7 +554,7 @@
           </span>
         </div>
 
-        <div id="hof-podium-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="rounded-2xl p-5 bg-gradient-to-br from-amber-500/20 via-[#071926] to-[#040e17] border border-amber-400/60 shadow-[0_0_24px_rgba(251,191,36,0.16)] relative overflow-hidden">
             <div class="flex items-center justify-between mb-2">
               <span class="text-xs font-orbitron font-bold text-amber-300">🥇 1ˢᵗ CHAMPION</span>
@@ -572,20 +572,19 @@
             <div id="hof-champ2" class="font-orbitron font-black text-xl sm:text-2xl text-white mt-1">Menunggu Grand Final</div>
             <div class="text-xs text-cyan-200/80 mt-1">Finalis Match M9 (Grand Final)</div>
           </div>
-
-          <div id="hof-overall-fmvp-card" class="hidden rounded-2xl p-5 bg-gradient-to-br from-emerald-500/20 via-[#071926] to-[#040e17] border border-emerald-400/60 shadow-[0_0_24px_rgba(22,230,101,0.18)] relative overflow-hidden">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-orbitron font-bold text-emerald-300">👑 SEASON FMVP</span>
-              <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-emerald-400/25 text-emerald-200 border border-emerald-400/40 font-orbitron font-bold">MVP TERBAIK</span>
-            </div>
-            <div id="hof-fmvp-winner" class="font-orbitron font-black text-xl sm:text-2xl text-white mt-1">-</div>
-            <div id="hof-fmvp-sub" class="text-xs text-emerald-200/80 mt-1">Peraih Rating Tertinggi Season Ini</div>
-          </div>
         </div>
 
-        <div>
-          <div class="text-xs font-orbitron tracking-wider text-cyan-300 uppercase mb-3">⭐ PEMIMPIN RATING TIAP LANE (TOP 1 PER ROLE)</div>
-          <div id="hof-lane-leaders" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3"></div>
+        <!-- FMVP SEMUA LANE (MUNcul LENGKAP SETELAH GRAND FINAL SELESAI) -->
+        <div class="bg-[#030b12]/80 border border-cyan-500/25 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="text-xs font-orbitron tracking-wider text-amber-300 uppercase font-bold">
+              👑 DAFTAR FMVP SEMUA LANE (JUNGLER • EXP • MID • GOLD • ROAMER)
+            </div>
+            <span id="hof-fmvp-status-pill" class="text-[10px] font-orbitron px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/40 w-fit">
+              MENUNGGU GRAND FINAL SELESAI
+            </span>
+          </div>
+          <div id="hof-lane-leaders" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
         </div>
       </div>
     </section>
@@ -829,7 +828,7 @@
             📚 ARSIP SEJARAH & HALL OF CHAMPIONS (MULTI-SEASON)
           </h2>
           <p class="text-xs text-slate-300 mt-1">
-            Rekam jejak juara, runner-up, peraih FMVP, dan rekap bagan dari Season 1, Season 2, Season 3, dan seterusnya.
+            Rekam jejak juara, runner-up, peraih FMVP semua lane, dan rekap bagan dari tiap season.
           </p>
         </div>
         <span class="text-xs font-orbitron px-3.5 py-1.5 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-400/40 font-bold w-fit" id="archive-count-badge">
@@ -874,7 +873,7 @@
               🛡️ Edit Tim
             </button>
             <button onclick="switchAdminSub('general')" id="asub-general" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#030b12] text-slate-300 border border-cyan-500/20">
-              🏆 Tamat Season, Arsip & JSON
+              🏆 Grand Final, Arsip & JSON
             </button>
           </div>
           <button onclick="lockAdmin()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
@@ -916,7 +915,7 @@
                 </div>
                 <div>
                   <label class="block text-[11px] text-rose-300 mb-1">Jumlah Suara Tim Bawah/Kanan</label>
-                  <input type="number" min="0" id="cfg-vote-b" onchange="updateVoteCount('votesB', parseInt(this.value) || 0)" class="w-full bg-[#030b12] border border-rose-500/30 rounded-xl px-3 py-2 text-xs font-orbitron text-white" />
+                  <input type="number" min="0" id="cfg-vote-b" onchange="updateVoteCount('votesB', parseInt(this.value) || 0)" class="w-full bg-[#030b12] border border-cyan-500/30 rounded-xl px-3 py-2 text-xs font-orbitron text-white" />
                 </div>
               </div>
             </div>
@@ -938,7 +937,6 @@
             <div class="mdc-panel rounded-2xl p-5 space-y-3.5">
               <h3 class="font-orbitron font-bold text-sm text-cyan-300">📺 TAMPILAN LIVE BERANDA & MINIMAP</h3>
 
-              <!-- SAKLAR MUNCULKAN BLOK LIVE DI BERANDA -->
               <div class="flex items-center justify-between bg-cyan-950/40 border border-cyan-400/50 rounded-xl p-3">
                 <div>
                   <div class="text-xs font-orbitron font-bold text-cyan-300">📡 TAMPILKAN BLOK LIVE DI BERANDA</div>
@@ -1026,12 +1024,12 @@
         <div id="admin-panel-general" class="admin-sub-panel hidden">
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div class="mdc-panel rounded-2xl p-5 space-y-3.5">
-              <h3 class="font-orbitron font-bold text-sm sm:text-base text-cyan-300">INFO BANNER, SAKLAR TAMAT & PODIUM</h3>
+              <h3 class="font-orbitron font-bold text-sm sm:text-base text-cyan-300">STATUS GRAND FINAL & INFO BANNER</h3>
 
               <div class="flex items-center justify-between bg-emerald-950/35 border border-emerald-400/50 rounded-xl p-3">
                 <div>
-                  <div class="text-xs font-orbitron font-bold text-emerald-300">🏁 SAKLAR SEASON TAMAT (BUKA PENGUMUMAN FMVP)</div>
-                  <div class="text-[11px] text-slate-300">Jika aktif, kartu pemenang FMVP keseluruhan muncul di Hall of Fame Beranda.</div>
+                  <div class="text-xs font-orbitron font-bold text-emerald-300">🏁 GRAND FINAL SUDAH SELESAI</div>
+                  <div class="text-[11px] text-slate-300">Jika aktif, FMVP semua lane (Jungler, EXP, Mid, Gold, Roamer) ditampilkan penuh di Beranda.</div>
                 </div>
                 <input type="checkbox" id="cfg-season-finished" onchange="toggleSeasonFinished(this.checked)" class="w-5 h-5 accent-emerald-400 cursor-pointer" />
               </div>
@@ -1056,18 +1054,14 @@
                 <label class="block text-xs text-slate-400 mb-1">Link Tonton Live</label>
                 <input type="text" id="cfg-liveUrl" onchange="updateBanner('liveUrl', this.value)" class="w-full bg-[#030b12] border border-cyan-500/30 rounded-xl px-3 py-2 text-sm text-white" />
               </div>
-              <div class="pt-2 border-t border-cyan-500/20 grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="pt-2 border-t border-cyan-500/20 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
                   <label class="block text-[11px] text-amber-300 mb-1">Override Juara 1</label>
-                  <input type="text" id="cfg-champ1" placeholder="Otomatis M9" onchange="updateHallOfFame('champ1', this.value)" class="w-full bg-[#030b12] border border-amber-400/30 rounded-xl px-3 py-2 text-xs text-white" />
+                  <input type="text" id="cfg-champ1" placeholder="Otomatis dari M9" onchange="updateHallOfFame('champ1', this.value)" class="w-full bg-[#030b12] border border-amber-400/30 rounded-xl px-3 py-2 text-xs text-white" />
                 </div>
                 <div>
                   <label class="block text-[11px] text-cyan-300 mb-1">Override Juara 2</label>
-                  <input type="text" id="cfg-champ2" placeholder="Otomatis M9" onchange="updateHallOfFame('champ2', this.value)" class="w-full bg-[#030b12] border border-cyan-400/30 rounded-xl px-3 py-2 text-xs text-white" />
-                </div>
-                <div>
-                  <label class="block text-[11px] text-emerald-300 mb-1">Override FMVP</label>
-                  <input type="text" id="cfg-fmvp-override" placeholder="Otomatis Top 1" onchange="updateHallOfFame('fmvpWinner', this.value)" class="w-full bg-[#030b12] border border-emerald-400/30 rounded-xl px-3 py-2 text-xs text-white" />
+                  <input type="text" id="cfg-champ2" placeholder="Otomatis dari M9" onchange="updateHallOfFame('champ2', this.value)" class="w-full bg-[#030b12] border border-cyan-400/30 rounded-xl px-3 py-2 text-xs text-white" />
                 </div>
               </div>
             </div>
@@ -1077,7 +1071,7 @@
 
               <div class="bg-[#030b12] border border-amber-400/40 rounded-xl p-3.5 space-y-2.5">
                 <div class="text-xs font-orbitron font-bold text-amber-300">📚 SIMPAN KE ARSIP SEASON</div>
-                <p class="text-[11px] text-slate-300">Simpan kondisi Juara, FMVP, dan seluruh skor bracket season saat ini ke halaman <strong>Arsip Season</strong>.</p>
+                <p class="text-[11px] text-slate-300">Simpan kondisi Juara, FMVP semua lane, dan seluruh skor bracket season saat ini ke halaman <strong>Arsip Season</strong>.</p>
                 <button onclick="archiveCurrentSeason()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-orbitron font-bold text-xs">
                   💾 ARSIPKAN SEASON INI SEKARANG
                 </button>
@@ -1118,16 +1112,16 @@
   <script>
     const LANE_CONFIG = [
       { key: "Jungler", label: "JUNGLER", icon: "⚔️" },
-      { key: "Gold Laner", label: "GOLD LANER", icon: "🏹" },
       { key: "EXP Laner", label: "EXP LANER", icon: "🛡️" },
       { key: "Mid Laner", label: "MID LANER", icon: "🔮" },
+      { key: "Gold Laner", label: "GOLD LANER", icon: "🏹" },
       { key: "Roamer", label: "ROAMER", icon: "💠" }
     ];
 
     const DEFAULT_DATA = {
       "adminPin": "1234",
       "seasonFinished": false,
-      "hallOfFame": { "champ1": "", "champ2": "", "fmvpWinner": "" },
+      "hallOfFame": { "champ1": "", "champ2": "" },
       "banner": {
         "season": "MDC SEASON 1",
         "sub": "Mobile Legends Dormitory Champions",
@@ -1175,7 +1169,7 @@
         { "id": "T3", "tag": "TL", "name": "Team Liquid", "logo": "https://via.placeholder.com/40/00f0ff/ffffff?text=TL", "captain": "Faviannn", "players": ["AeronnShikii", "Yehezkiel", "Kabuki", "Jeytm", "Wawi"] },
         { "id": "T4", "tag": "RORA", "name": "Aurora Gaming", "logo": "https://via.placeholder.com/40/00f0ff/ffffff?text=RORA", "captain": "Renejay", "players": ["Domeng", "Demonkite", "Edward", "Light", "B2K"] },
         { "id": "T5", "tag": "SRG", "name": "Selangor Red Giants", "logo": "https://via.placeholder.com/40/00f0ff/ffffff?text=SRG", "captain": "Yoppu", "players": ["Sekys", "Stormie", "Innocent", "Yoppu", "YUMS"] },
-        { "id": "T6", "tag": "TNEX", "name": "Team Snexty", "logo": "data:image/png;base64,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", "captain": "NevTryz", "players": ["NevTryz", "Paradox", "Shadow", "Blaze", "Viper"] },
+        { "id": "T6", "tag": "TNEX", "name": "Team Snexty", "logo": "data:image/png;base64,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", "captain": "NevTryz", "players": ["NevTryz", "Paradox", "Shadow", "Blaze", "Viper"] },
         { "id": "T7", "tag": "AUR", "name": "Aura Fire", "logo": "https://via.placeholder.com/40/00f0ff/ffffff?text=AUR", "captain": "High", "players": ["Kabuki", "High", "Facehugger", "God1va", "Fluffy"] },
         { "id": "T8", "tag": "YG", "name": "Yangon Galacticos", "logo": "https://via.placeholder.com/40/00f0ff/ffffff?text=YG", "captain": "Puma", "players": ["Kual", "Puma", "Zenith", "Silent", "Slayer"] }
       ],
@@ -1205,15 +1199,6 @@
         { "id": "J7", "name": "High", "teamTag": "AUR", "lane": "Jungler", "rating": 8.2 },
         { "id": "J8", "name": "Puma", "teamTag": "YG", "lane": "Jungler", "rating": 7.9 },
 
-        { "id": "G1", "name": "CW", "teamTag": "ONIC", "lane": "Gold Laner", "rating": 9.5 },
-        { "id": "G2", "name": "Nino", "teamTag": "AE", "lane": "Gold Laner", "rating": 9.2 },
-        { "id": "G3", "name": "AeronnShikii", "teamTag": "TL", "lane": "Gold Laner", "rating": 9.0 },
-        { "id": "G4", "name": "Innocent", "teamTag": "SRG", "lane": "Gold Laner", "rating": 8.7 },
-        { "id": "G5", "name": "Paradox", "teamTag": "TNEX", "lane": "Gold Laner", "rating": 8.6 },
-        { "id": "G6", "name": "Domeng", "teamTag": "RORA", "lane": "Gold Laner", "rating": 8.3 },
-        { "id": "G7", "name": "Kabuki (AUR)", "teamTag": "AUR", "lane": "Gold Laner", "rating": 8.0 },
-        { "id": "G8", "name": "Kual", "teamTag": "YG", "lane": "Gold Laner", "rating": 7.7 },
-
         { "id": "E1", "name": "Butsss", "teamTag": "ONIC", "lane": "EXP Laner", "rating": 9.4 },
         { "id": "E2", "name": "Pai", "teamTag": "AE", "lane": "EXP Laner", "rating": 9.1 },
         { "id": "E3", "name": "Edward", "teamTag": "RORA", "lane": "EXP Laner", "rating": 8.9 },
@@ -1231,6 +1216,15 @@
         { "id": "M6_P", "name": "B2K", "teamTag": "RORA", "lane": "Mid Laner", "rating": 8.2 },
         { "id": "M7_P", "name": "Facehugger", "teamTag": "AUR", "lane": "Mid Laner", "rating": 8.0 },
         { "id": "M8_P", "name": "Zenith", "teamTag": "YG", "lane": "Mid Laner", "rating": 7.8 },
+
+        { "id": "G1", "name": "CW", "teamTag": "ONIC", "lane": "Gold Laner", "rating": 9.5 },
+        { "id": "G2", "name": "Nino", "teamTag": "AE", "lane": "Gold Laner", "rating": 9.2 },
+        { "id": "G3", "name": "AeronnShikii", "teamTag": "TL", "lane": "Gold Laner", "rating": 9.0 },
+        { "id": "G4", "name": "Innocent", "teamTag": "SRG", "lane": "Gold Laner", "rating": 8.7 },
+        { "id": "G5", "name": "Paradox", "teamTag": "TNEX", "lane": "Gold Laner", "rating": 8.6 },
+        { "id": "G6", "name": "Domeng", "teamTag": "RORA", "rating": 8.3 },
+        { "id": "G7", "name": "Kabuki (AUR)", "teamTag": "AUR", "lane": "Gold Laner", "rating": 8.0 },
+        { "id": "G8", "name": "Kual", "teamTag": "YG", "lane": "Gold Laner", "rating": 7.7 },
 
         { "id": "R1", "name": "Kiboy", "teamTag": "ONIC", "lane": "Roamer", "rating": 9.6 },
         { "id": "R2", "name": "LeoMurphy", "teamTag": "AE", "lane": "Roamer", "rating": 9.2 },
@@ -1255,7 +1249,7 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (!parsed.fmvpPlayers) parsed.fmvpPlayers = DEFAULT_DATA.fmvpPlayers;
-          if (!parsed.hallOfFame) parsed.hallOfFame = { champ1: "", champ2: "", fmvpWinner: "" };
+          if (!parsed.hallOfFame) parsed.hallOfFame = { champ1: "", champ2: "" };
           if (!parsed.adminPin) parsed.adminPin = "1234";
           if (typeof parsed.seasonFinished === 'undefined') parsed.seasonFinished = false;
           if (!parsed.nextMatch) parsed.nextMatch = JSON.parse(JSON.stringify(DEFAULT_DATA.nextMatch));
@@ -1391,6 +1385,12 @@
       }
       const t = state.teams.find(item => item.id === code);
       return t || { tag: code, name: code, logo: '' };
+    }
+
+    function isGrandFinalFinished() {
+      if (state.seasonFinished) return true;
+      const gf = state.matches?.M9;
+      return !!(gf && (gf.scoreA > 0 || gf.scoreB > 0) && gf.scoreA !== gf.scoreB);
     }
 
     function renderMatchBox(mKey, isGrandFinal = false) {
@@ -1748,37 +1748,46 @@
       document.getElementById('hof-champ1').textContent = champ1Text || 'Menunggu Grand Final';
       document.getElementById('hof-champ2').textContent = champ2Text || 'Menunggu Grand Final';
 
+      const gfDone = isGrandFinalFinished();
       const finishedBadge = document.getElementById('home-season-badge');
-      const podiumGrid = document.getElementById('hof-podium-grid');
-      const fmvpCard = document.getElementById('hof-overall-fmvp-card');
+      const statusPill = document.getElementById('hof-fmvp-status-pill');
 
-      if (state.seasonFinished) {
+      if (gfDone) {
         finishedBadge.classList.remove('hidden');
-        podiumGrid.className = 'grid grid-cols-1 md:grid-cols-3 gap-4';
-        fmvpCard.classList.remove('hidden');
-
-        const sortedAll = [...state.fmvpPlayers].sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0));
-        const topPlayer = sortedAll[0];
-        const overrideFmvp = state.hallOfFame?.fmvpWinner?.trim();
-        document.getElementById('hof-fmvp-winner').textContent = overrideFmvp || (topPlayer ? `${topPlayer.name} (${topPlayer.teamTag})` : '-');
-        document.getElementById('hof-fmvp-sub').textContent = topPlayer ? `${topPlayer.lane} • Rating ${Number(topPlayer.rating).toFixed(2)}` : 'Peraih Rating Tertinggi Season Ini';
+        statusPill.textContent = 'RESMI DIUMUMKAN • SEMUA LANE';
+        statusPill.className = 'text-[10px] font-orbitron px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 w-fit';
       } else {
         finishedBadge.classList.add('hidden');
-        podiumGrid.className = 'grid grid-cols-1 md:grid-cols-2 gap-4';
-        fmvpCard.classList.add('hidden');
+        statusPill.textContent = 'MENUNGGU GRAND FINAL SELESAI';
+        statusPill.className = 'text-[10px] font-orbitron px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/40 w-fit';
       }
 
+      // FMVP SEMUA LANE: Jungler, EXP Laner, Mid Laner, Gold Laner, Roamer
       const leadersHtml = LANE_CONFIG.map(lane => {
         const list = state.fmvpPlayers
           .filter(p => p.lane === lane.key)
           .sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0));
         const best = list[0];
+
+        if (!gfDone) {
+          return `
+            <div class="bg-[#061420]/80 border border-cyan-500/20 rounded-xl p-3.5 flex flex-col justify-between">
+              <div class="text-[10px] font-orbitron text-cyan-400 uppercase font-bold">${lane.icon} ${lane.label}</div>
+              <div class="font-orbitron font-bold text-xs text-amber-200/90 mt-2">Menunggu Grand Final</div>
+              <div class="text-[10px] text-slate-400 mt-1">FMVP lane diumumkan setelah Grand Final usai</div>
+            </div>
+          `;
+        }
+
         return `
-          <div class="bg-[#030b12] border border-cyan-500/30 rounded-xl p-3.5 hover:border-cyan-400 transition">
-            <div class="text-[10px] font-orbitron text-cyan-400 uppercase">${lane.icon} ${lane.label}</div>
-            <div class="font-orbitron font-bold text-sm text-white truncate mt-1">${best ? best.name : '-'}</div>
+          <div class="bg-gradient-to-b from-[#082032] to-[#030b12] border border-amber-400/45 rounded-xl p-3.5 shadow-[0_0_16px_rgba(251,191,36,0.1)]">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] font-orbitron text-cyan-300 uppercase font-bold">${lane.icon} ${lane.label}</span>
+              <span class="text-[9px] font-orbitron px-1.5 py-0.2 rounded bg-amber-400/20 text-amber-300 border border-amber-400/40 font-bold">FMVP</span>
+            </div>
+            <div class="font-orbitron font-extrabold text-sm text-white truncate mt-1.5">${best ? best.name : '-'}</div>
             <div class="flex items-center justify-between text-[11px] mt-1.5 pt-1.5 border-t border-cyan-500/15">
-              <span class="text-slate-400 font-semibold">${best ? best.teamTag : '-'}</span>
+              <span class="text-cyan-300 font-orbitron font-bold text-[10px]">${best ? best.teamTag : '-'}</span>
               <span class="font-orbitron font-bold text-emerald-300">${best ? Number(best.rating).toFixed(2) : '0.00'}</span>
             </div>
           </div>
@@ -1936,8 +1945,17 @@
         const l = gf.scoreA > gf.scoreB ? resolveSlot(gf.teamB) : resolveSlot(gf.teamA);
         c2 = `${l.name} (${l.tag})`;
       }
-      const topAll = [...state.fmvpPlayers].sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0))[0];
-      const fmvpName = state.hallOfFame?.fmvpWinner?.trim() || (topAll ? `${topAll.name} (${topAll.teamTag} - ${Number(topAll.rating).toFixed(2)})` : '-');
+
+      const laneFmvps = LANE_CONFIG.map(lane => {
+        const best = state.fmvpPlayers
+          .filter(p => p.lane === lane.key)
+          .sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0))[0];
+        return {
+          lane: lane.label,
+          name: best ? `${best.name} (${best.teamTag})` : '-',
+          rating: best ? Number(best.rating).toFixed(2) : '0.00'
+        };
+      });
 
       const snapshotMatches = Object.entries(state.matches).map(([k, m]) => ({
         key: k,
@@ -1956,7 +1974,7 @@
         subTitle: state.banner.sub,
         champ1: c1 || 'Belum Ditentukan',
         champ2: c2 || 'Belum Ditentukan',
-        fmvp: fmvpName,
+        laneFmvps,
         savedAt: new Date().toLocaleDateString('id-ID'),
         matches: snapshotMatches
       });
@@ -1983,7 +2001,7 @@
           <div class="mdc-panel rounded-2xl p-8 text-center space-y-2">
             <div class="text-2xl">📂</div>
             <div class="font-orbitron font-bold text-sm text-white">BELUM ADA SEASON YANG DIARSIPKAN</div>
-            <p class="text-xs text-slate-400">Saat turnamen Season 1 selesai, klik tombol <strong>Arsipkan Season Ini</strong> di tab Admin PIN untuk menyimpan riwayat juara & skor bracket di sini.</p>
+            <p class="text-xs text-slate-400">Saat turnamen Season 1 selesai, klik tombol <strong>Arsipkan Season Ini</strong> di tab Admin PIN untuk menyimpan riwayat juara, FMVP semua lane, & skor bracket di sini.</p>
           </div>
         `;
         return;
@@ -1999,7 +2017,7 @@
             ${adminUnlocked ? `<button onclick="deleteArchive('${arc.id}')" class="px-3 py-1 rounded-lg bg-rose-950 text-rose-300 border border-rose-500/40 text-xs font-bold">Hapus Arsip</button>` : ''}
           </div>
 
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div class="bg-[#030b12] border border-amber-400/40 rounded-xl p-3.5">
               <div class="text-[10px] font-orbitron text-amber-300">🥇 JUARA 1</div>
               <div class="font-orbitron font-bold text-sm text-white mt-1">${arc.champ1}</div>
@@ -2008,11 +2026,19 @@
               <div class="text-[10px] font-orbitron text-cyan-300">🥈 JUARA 2</div>
               <div class="font-orbitron font-bold text-sm text-white mt-1">${arc.champ2}</div>
             </div>
-            <div class="bg-[#030b12] border border-emerald-400/40 rounded-xl p-3.5">
-              <div class="text-[10px] font-orbitron text-emerald-300">👑 SEASON FMVP</div>
-              <div class="font-orbitron font-bold text-sm text-white mt-1">${arc.fmvp}</div>
-            </div>
           </div>
+
+          ${Array.isArray(arc.laneFmvps) && arc.laneFmvps.length > 0 ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+              ${arc.laneFmvps.map(lf => `
+                <div class="bg-[#030b12] border border-emerald-400/35 rounded-xl p-3">
+                  <div class="text-[10px] font-orbitron text-emerald-300">👑 ${lf.lane}</div>
+                  <div class="font-orbitron font-bold text-xs text-white truncate mt-1">${lf.name}</div>
+                  <div class="text-[10px] text-amber-300 font-orbitron mt-0.5">Rating ${lf.rating}</div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
 
           <details class="bg-[#030b12] border border-cyan-500/20 rounded-xl p-3">
             <summary class="cursor-pointer font-orbitron font-bold text-xs text-cyan-300">📋 Lihat Rekap Skor Seluruh Bracket (${arc.matches.length} Match)</summary>
@@ -2325,7 +2351,6 @@
       document.getElementById('cfg-liveUrl').value = state.banner.liveUrl;
       document.getElementById('cfg-champ1').value = state.hallOfFame?.champ1 || '';
       document.getElementById('cfg-champ2').value = state.hallOfFame?.champ2 || '';
-      document.getElementById('cfg-fmvp-override').value = state.hallOfFame?.fmvpWinner || '';
       document.getElementById('current-pin-display').textContent = state.adminPin || '1234';
     }
 
@@ -2377,7 +2402,7 @@
         try {
           const data = JSON.parse(ev.target.result);
           if (!data.fmvpPlayers) data.fmvpPlayers = DEFAULT_DATA.fmvpPlayers;
-          if (!data.hallOfFame) data.hallOfFame = { champ1: "", champ2: "", fmvpWinner: "" };
+          if (!data.hallOfFame) data.hallOfFame = { champ1: "", champ2: "" };
           if (!data.adminPin) data.adminPin = "1234";
           if (!data.nextMatch) data.nextMatch = JSON.parse(JSON.stringify(DEFAULT_DATA.nextMatch));
           if (!data.funStats) data.funStats = JSON.parse(JSON.stringify(DEFAULT_DATA.funStats));
