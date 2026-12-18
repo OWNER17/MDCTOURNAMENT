@@ -1,1 +1,2524 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MDC SEASON 1 - Mobile Legends Dormitory Champions</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #030b12;
+      --card-dark: #061420;
+      --card-inner: #040e17;
+      --neon-cyan: #00f0ff;
+      --neon-cyan-dim: rgba(0, 240, 255, 0.25);
+      --neon-green: #16e665;
+    }
 
+    body {
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(0, 240, 255, 0.18) 0%, transparent 50%),
+        radial-gradient(circle at 85% 35%, rgba(0, 136, 204, 0.12) 0%, transparent 45%),
+        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 34px 34px, 34px 34px;
+      color: #e6f7ff;
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body.admin-clean-mode {
+      background-image: none !important;
+      background-color: #050d15 !important;
+    }
+
+    .font-orbitron { font-family: 'Orbitron', sans-serif; }
+    .font-rajdhani { font-family: 'Rajdhani', sans-serif; }
+
+    .mdc-panel {
+      background: linear-gradient(180deg, rgba(7, 23, 36, 0.96) 0%, rgba(4, 14, 23, 0.98) 100%);
+      border: 1px solid rgba(0, 240, 255, 0.3);
+      box-shadow: 0 0 24px rgba(0, 240, 255, 0.08), inset 0 0 18px rgba(0, 240, 255, 0.04);
+    }
+
+    .mdc-pill-header {
+      background: linear-gradient(90deg, rgba(6, 26, 40, 0.95), rgba(10, 42, 62, 0.95));
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.18);
+    }
+
+    .mdc-gf-pill {
+      background: linear-gradient(90deg, rgba(45, 30, 5, 0.95), rgba(75, 48, 8, 0.95));
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      box-shadow: 0 0 18px rgba(251, 191, 36, 0.25);
+    }
+
+    .neon-cyan-text {
+      color: #00f0ff;
+      text-shadow: 0 0 12px rgba(0, 240, 255, 0.55);
+    }
+
+    .swipe-x {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      scrollbar-color: #00f0ff rgba(6, 20, 32, 0.8);
+    }
+    .swipe-x::-webkit-scrollbar { height: 6px; }
+    .swipe-x::-webkit-scrollbar-track { background: rgba(6, 20, 32, 0.8); border-radius: 99px; }
+    .swipe-x::-webkit-scrollbar-thumb { background: #00f0ff; border-radius: 99px; }
+
+    .nav-tab-active {
+      background: linear-gradient(180deg, #00d4ff 0%, #0088cc 100%);
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.45);
+      border: 1px solid #7ef9ff;
+    }
+    .nav-tab-idle {
+      background: transparent;
+      color: #9ec5d6;
+      border: 1px solid transparent;
+    }
+    .nav-tab-idle:hover {
+      color: #00f0ff;
+      background: rgba(0, 240, 255, 0.08);
+    }
+
+    .esports-banner-bg {
+      background:
+        linear-gradient(115deg, rgba(3, 12, 20, 0.96) 0%, rgba(5, 24, 38, 0.86) 55%, rgba(3, 14, 24, 0.94) 100%),
+        url('https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1350&q=80') center/cover no-repeat;
+    }
+
+    .team-cyber-card {
+      background: linear-gradient(165deg, rgba(8, 28, 44, 0.98) 0%, rgba(4, 13, 22, 0.99) 100%);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(0, 240, 255, 0.35);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .team-cyber-card:hover {
+      transform: translateY(-4px);
+      border-color: #00f0ff;
+      box-shadow: 0 10px 30px rgba(0, 240, 255, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    }
+    .team-watermark {
+      position: absolute;
+      right: -8px;
+      top: 46px;
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 900;
+      font-size: 3.4rem;
+      line-height: 1;
+      color: rgba(0, 240, 255, 0.05);
+      pointer-events: none;
+      user-select: none;
+    }
+
+    .match-card {
+      background: #05111b;
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      box-shadow: 0 0 14px rgba(0, 240, 255, 0.08);
+      position: relative;
+      z-index: 2;
+    }
+    .gf-card {
+      background: linear-gradient(180deg, #0b1926 0%, #05111b 100%);
+      border: 1.5px solid rgba(0, 240, 255, 0.75);
+      box-shadow: 0 0 26px rgba(0, 240, 255, 0.25), inset 0 0 16px rgba(0, 240, 255, 0.08);
+      position: relative;
+      z-index: 2;
+    }
+    .match-row {
+      background: #030b12;
+      border: 1px solid rgba(0, 240, 255, 0.16);
+    }
+    .score-box {
+      background: rgba(0, 240, 255, 0.14);
+      border: 1px solid #00f0ff;
+      color: #00f0ff;
+      box-shadow: 0 0 8px rgba(0, 240, 255, 0.35);
+    }
+    .score-box-win {
+      background: #00f0ff;
+      border: 1px solid #ffffff;
+      color: #020b12;
+      box-shadow: 0 0 12px rgba(0, 240, 255, 0.75);
+    }
+
+    .neon-connector-path {
+      fill: none;
+      stroke: #00f0ff;
+      stroke-width: 2.4;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 0 5px #00f0ff) drop-shadow(0 0 10px rgba(0, 240, 255, 0.75));
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .broadcast-ticker-text {
+      display: inline-block;
+      white-space: nowrap;
+      animation: tickerMove 22s linear infinite;
+    }
+    @keyframes eventFlash {
+      0% { transform: scale(0.75); opacity: 0; letter-spacing: 0.35em; }
+      20% { transform: scale(1.06); opacity: 1; letter-spacing: 0.15em; }
+      80% { transform: scale(1); opacity: 1; letter-spacing: 0.15em; }
+      100% { transform: scale(1.1); opacity: 0; }
+    }
+    .animate-broadcast-event {
+      animation: eventFlash 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-cyan-400 selection:text-slate-950">
+
+  <canvas id="bg-particles-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+  <!-- ==================== TOP NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-[#030b12]/95 backdrop-blur-md border-b border-cyan-500/25">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+      <div onclick="switchTab('beranda')" class="flex items-center gap-2.5 cursor-pointer shrink-0">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-br from-cyan-300 to-cyan-600 shadow-[0_0_16px_rgba(0,240,255,0.65)] flex items-center justify-center border border-cyan-200">
+          <span class="font-orbitron font-black text-[10px] text-slate-950">MDC</span>
+        </div>
+        <div class="leading-tight">
+          <div class="font-orbitron font-extrabold text-xs sm:text-sm tracking-wider text-white">MDC</div>
+          <div class="font-orbitron font-bold text-[10px] sm:text-xs tracking-wider text-cyan-300">TOURNAMENT</div>
+        </div>
+      </div>
+
+      <nav class="flex items-center gap-1 sm:gap-2 overflow-x-auto no-scrollbar py-0.5">
+        <button onclick="switchTab('beranda')" id="nav-beranda"
+                class="nav-tab nav-tab-active px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
+          Beranda
+        </button>
+        <button onclick="switchTab('bracket')" id="nav-bracket"
+                class="nav-tab nav-tab-idle px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
+          Bracket
+        </button>
+        <button onclick="switchTab('teams')" id="nav-teams"
+                class="nav-tab nav-tab-idle px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
+          Tim & Roster
+        </button>
+        <button onclick="switchTab('fmvp')" id="nav-fmvp"
+                class="nav-tab nav-tab-idle px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1">
+          <span>FMVP</span>
+          <span class="text-[10px] px-1.5 py-0.2 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/40">TOP</span>
+        </button>
+        <button onclick="switchTab('arsip')" id="nav-arsip"
+                class="nav-tab nav-tab-idle px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
+          Arsip Season
+        </button>
+        <button onclick="switchTab('admin')" id="nav-admin"
+                class="nav-tab nav-tab-idle px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition">
+          Admin PIN
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 py-5 relative z-10">
+
+    <!-- ==================== TAB 1: BERANDA ==================== -->
+    <section id="view-beranda" class="view-section space-y-6">
+
+      <!-- Hero Banner Utama -->
+      <div class="esports-banner-bg rounded-2xl border border-cyan-400/40 p-5 sm:p-8 shadow-[0_0_35px_rgba(0,240,255,0.16)] relative overflow-hidden">
+        <div class="absolute top-0 left-0 w-16 h-16 border-t-2 border-l-2 border-cyan-400/70 rounded-tl-2xl pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-16 h-16 border-b-2 border-r-2 border-cyan-400/70 rounded-br-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-3.5 max-w-2xl">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-300 text-xs font-bold tracking-wide">
+                <span id="home-status">● Masih Lama Pulang Bray..!!</span>
+              </span>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 text-[11px] font-orbitron font-bold">
+                ⚡ DOUBLE ELIMINATION
+              </span>
+              <span id="home-season-badge" class="hidden inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/60 text-amber-300 text-[11px] font-orbitron font-bold">
+                🏁 GRAND FINAL SELESAI
+              </span>
+            </div>
+
+            <h1 id="home-season" class="font-orbitron font-black text-3xl sm:text-5xl tracking-wider text-white drop-shadow-[0_0_18px_rgba(0,240,255,0.5)]">
+              MDC SEASON 1
+            </h1>
+            <p id="home-sub" class="font-rajdhani text-lg sm:text-2xl font-bold text-cyan-300 tracking-wide">
+              Mobile Legends Dormitory Champions
+            </p>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Turnamen esports <strong class="text-cyan-300">MDC Tournament</strong>. Pantau bagan pertandingan secara real-time, komposisi roster terbaik tiap tim asrama, serta perburuan gelar <strong class="text-amber-300">FMVP</strong> di semua lane.
+            </p>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <a id="home-live-btn" href="https://www.tiktok.com/@teamsnexty.id?_r=1&_t=ZS-9BPyJaaWbez" target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#16e665] hover:bg-[#19ff70] text-slate-950 font-orbitron font-extrabold text-xs sm:text-sm tracking-wider shadow-[0_0_20px_rgba(22,230,101,0.55)] transition">
+                ▶ TONTON LIVE
+              </a>
+              <button onclick="switchTab('bracket')"
+                      class="px-5 py-2.5 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-400/60 font-orbitron font-bold text-xs sm:text-sm tracking-wider transition">
+                LIHAT BRACKET ➔
+              </button>
+              <button onclick="switchTab('fmvp')"
+                      class="px-5 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white border border-cyan-500/35 font-orbitron font-bold text-xs sm:text-sm tracking-wider transition">
+                👑 KLASEMEN FMVP
+              </button>
+            </div>
+          </div>
+
+          <div class="mdc-panel rounded-2xl p-5 lg:w-80 shrink-0 border-cyan-400/50 relative overflow-hidden">
+            <div class="absolute -right-6 -top-6 w-24 h-24 rounded-full bg-cyan-400/10 blur-xl pointer-events-none"></div>
+            <div class="text-[11px] font-orbitron tracking-widest text-amber-300 uppercase mb-2 flex items-center gap-1.5">
+              <span>🏆</span> <span>PRIZE POOL & REWARD</span>
+            </div>
+            <div id="home-prize" class="font-orbitron font-extrabold text-base sm:text-lg text-white leading-snug break-words">
+              1ˢᵗ =ᴿᵖ100.000 2ⁿᵈ=50.000 FMVP=Minas/orang
+            </div>
+            <div class="mt-4 pt-3.5 border-t border-cyan-500/25 grid grid-cols-3 gap-2 text-center">
+              <div class="bg-[#030b12] rounded-xl p-2.5 border border-cyan-500/25">
+                <div class="font-orbitron font-black text-cyan-300 text-base" id="stat-teams">8</div>
+                <div class="text-[10px] text-slate-400 uppercase font-semibold">Teams</div>
+              </div>
+              <div class="bg-[#030b12] rounded-xl p-2.5 border border-cyan-500/25">
+                <div class="font-orbitron font-black text-cyan-300 text-base" id="stat-players">40</div>
+                <div class="text-[10px] text-slate-400 uppercase font-semibold">Players</div>
+              </div>
+              <div class="bg-[#030b12] rounded-xl p-2.5 border border-cyan-500/25">
+                <div class="font-orbitron font-black text-amber-300 text-base">BO3/5</div>
+                <div class="text-[10px] text-slate-400 uppercase font-semibold">Format</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== BLOK LIVE & DRAFT (MUNCUL JIKA DIAKTIFKAN DI ADMIN) ==================== -->
+      <div id="live-broadcast-section" class="hidden mdc-panel rounded-2xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cyan-500/20 pb-3">
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></span>
+            <h2 class="font-orbitron font-extrabold text-base sm:text-xl tracking-wider neon-cyan-text">
+              📺 MDC LIVE & DRAFT PICK
+            </h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button onclick="setBroadcastMode('stream')" id="bmode-stream" class="px-3 py-1.5 rounded-lg font-orbitron font-bold text-[11px] bg-cyan-400 text-slate-950">
+              🎥 LIVE STREAM
+            </button>
+            <button onclick="setBroadcastMode('draft')" id="bmode-draft" class="px-3 py-1.5 rounded-lg font-orbitron font-bold text-[11px] bg-[#030b12] text-cyan-300 border border-cyan-400/40">
+              ⚔️ DRAFT PICK
+            </button>
+            <button onclick="setBroadcastMode('pause')" id="bmode-pause" class="px-3 py-1.5 rounded-lg font-orbitron font-bold text-[11px] bg-[#030b12] text-amber-300 border border-amber-400/40">
+              ⏸️ BREAK
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-[#030b12] border border-cyan-500/40 rounded-xl px-3 py-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5 min-w-0 flex-1">
+            <span class="px-2 py-0.5 rounded bg-cyan-500/20 border border-cyan-400/50 font-orbitron font-bold text-[10px] text-cyan-300 shrink-0">BLUE</span>
+            <span id="hud-teamA-name" class="font-orbitron font-extrabold text-xs sm:text-base text-white truncate">AE</span>
+          </div>
+          <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+            <span id="hud-scoreA" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-cyan-400 text-slate-950 font-orbitron font-black text-sm sm:text-base flex items-center justify-center">0</span>
+            <div class="text-center">
+              <div id="hud-stage-label" class="font-orbitron font-bold text-[10px] sm:text-xs text-amber-300 tracking-wider">UPPER QUARTER • GAME 1</div>
+              <div class="text-[9px] text-slate-400 font-orbitron">MDC OFFICIAL FEED</div>
+            </div>
+            <span id="hud-scoreB" class="w-7 h-7 sm:w-8 sm:h-8 rounded-lg bg-rose-500 text-white font-orbitron font-black text-sm sm:text-base flex items-center justify-center">0</span>
+          </div>
+          <div class="flex items-center justify-end gap-2.5 min-w-0 flex-1">
+            <span id="hud-teamB-name" class="font-orbitron font-extrabold text-xs sm:text-base text-white truncate">ONIC</span>
+            <span class="px-2 py-0.5 rounded bg-rose-500/20 border border-rose-400/50 font-orbitron font-bold text-[10px] text-rose-300 shrink-0">RED</span>
+          </div>
+        </div>
+
+        <div class="relative rounded-2xl overflow-hidden border-2 border-cyan-400/50 bg-[#02080e] shadow-[0_0_25px_rgba(0,240,255,0.16)]">
+          <div id="broadcast-event-overlay" class="hidden absolute inset-0 z-30 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center pointer-events-none p-4">
+            <div id="broadcast-event-box" class="text-center"></div>
+          </div>
+
+          <div id="broadcast-view-stream" class="relative w-full aspect-video bg-black">
+            <iframe id="yt-live-iframe" class="w-full h-full" src="" title="MDC Live Stream" frameborder="0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+
+            <div id="yt-empty-placeholder" class="absolute inset-0 flex flex-col items-center justify-center text-center p-6 bg-gradient-to-b from-[#04111d] to-[#02080e]">
+              <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-400/50 flex items-center justify-center text-2xl mb-3">📡</div>
+              <div class="font-orbitron font-extrabold text-sm sm:text-lg text-white">SIARAN LANGSUNG BELUM TERHUBUNG</div>
+              <p class="text-xs text-slate-400 max-w-md mt-1">Masukkan Link / ID Video YouTube Live di menu <strong class="text-cyan-300">Admin PIN ➔ Live & Draft</strong>.</p>
+            </div>
+
+            <div id="minimap-shield-box"
+                 style="top: 2%; left: 1%; width: 22%; height: 34%;"
+                 class="absolute z-20 rounded-xl bg-gradient-to-br from-[#061c2e] via-[#04111d] to-[#02080e] border-2 border-cyan-400 shadow-[0_0_20px_rgba(0,240,255,0.45)] flex flex-col items-center justify-center text-center p-2 select-none">
+              <div class="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-cyan-400 text-slate-950 font-orbitron font-black text-[9px] sm:text-[11px] flex items-center justify-center mb-1">MDC</div>
+              <div class="font-orbitron font-extrabold text-[9px] sm:text-[11px] text-cyan-300 tracking-wider leading-tight">MINIMAP SHIELD</div>
+              <div class="text-[8px] sm:text-[9px] text-slate-400 leading-tight mt-0.5">Anti Stream Snipe</div>
+            </div>
+
+            <div class="absolute top-3 right-3 z-20 px-2.5 py-1 rounded-lg bg-[#030b12]/85 border border-cyan-400/40 font-orbitron font-bold text-[10px] text-cyan-300 pointer-events-none">
+              MDC LIVE • SAFE MAP
+            </div>
+          </div>
+
+          <div id="broadcast-view-draft" class="hidden p-4 sm:p-6 bg-gradient-to-b from-[#041524] via-[#030d17] to-[#08101c] space-y-4">
+            <div class="rounded-2xl border border-cyan-400/50 bg-cyan-950/20 p-3.5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded bg-cyan-400 text-slate-950 font-orbitron font-black text-[10px]">BLUE SIDE (ATAS)</span>
+                  <span id="draft-blue-team" class="font-orbitron font-extrabold text-sm sm:text-base text-white">ALTER EGO</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-orbitron text-slate-400 mr-1">BANS:</span>
+                  <div id="draft-blue-bans" class="flex gap-1"></div>
+                </div>
+              </div>
+              <div id="draft-blue-picks" class="grid grid-cols-5 gap-2"></div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 px-2 py-1">
+              <div class="h-px flex-1 bg-gradient-to-r from-transparent via-cyan-400/50 to-transparent"></div>
+              <button onclick="triggerBroadcastEvent('VS')" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-cyan-400 to-amber-400 text-slate-950 font-orbitron font-black text-xs tracking-wider shadow-[0_0_16px_rgba(0,240,255,0.5)] hover:scale-105 transition">
+                ⚡ ANIMASI VS & MASUK GAME
+              </button>
+              <div class="h-px flex-1 bg-gradient-to-r from-transparent via-rose-400/50 to-transparent"></div>
+            </div>
+
+            <div class="rounded-2xl border border-rose-400/50 bg-rose-950/20 p-3.5 space-y-3">
+              <div id="draft-red-picks" class="grid grid-cols-5 gap-2"></div>
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="px-2.5 py-0.5 rounded bg-rose-500 text-white font-orbitron font-black text-[10px]">RED SIDE (BAWAH)</span>
+                  <span id="draft-red-team" class="font-orbitron font-extrabold text-sm sm:text-base text-white">ONIC ESPORTS</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[10px] font-orbitron text-slate-400 mr-1">BANS:</span>
+                  <div id="draft-red-bans" class="flex gap-1"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="broadcast-view-pause" class="hidden aspect-video bg-gradient-to-br from-[#041320] via-[#030b12] to-[#071d2e] flex flex-col items-center justify-center text-center p-6 space-y-3">
+            <span class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/50 text-amber-300 font-orbitron font-bold text-xs tracking-widest">
+              MDC TOURNAMENT BROADCAST
+            </span>
+            <h3 id="pause-screen-title" class="font-orbitron font-black text-2xl sm:text-4xl text-white tracking-wider">
+              MATCH AKAN SEGERA DIMULAI
+            </h3>
+            <p id="pause-screen-sub" class="text-xs sm:text-sm text-cyan-300 max-w-lg">
+              Para pemain sedang mempersiapkan lobby & pengecekan jaringan.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-2.5 bg-[#030b12] border border-cyan-500/30 rounded-xl p-2.5">
+          <div class="flex items-center gap-2 overflow-hidden flex-1">
+            <span class="px-2.5 py-1 rounded bg-cyan-400 text-slate-950 font-orbitron font-black text-[10px] shrink-0">INFO LIVE</span>
+            <div class="overflow-hidden flex-1">
+              <div id="broadcast-ticker-display" class="broadcast-ticker-text text-xs font-semibold text-cyan-200">
+                Selamat datang di MDC Season 1 — Mobile Legends Dormitory Champions!
+              </div>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button onclick="triggerBroadcastEvent('FIRST BLOOD!')" class="px-2.5 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/50 text-rose-200 font-orbitron font-bold text-[10px]">🩸 FIRST BLOOD</button>
+            <button onclick="triggerBroadcastEvent('MANIAC!')" class="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 border border-amber-400/50 text-amber-200 font-orbitron font-bold text-[10px]">🔥 MANIAC</button>
+            <button onclick="triggerBroadcastEvent('SAVAGE!!')" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/50 text-cyan-200 font-orbitron font-bold text-[10px]">⚡ SAVAGE</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== PERATURAN & INFO TURNAMEN ==================== -->
+      <div class="mdc-panel rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cyan-500/20 pb-3">
+          <div>
+            <h2 class="font-orbitron font-extrabold text-lg sm:text-xl tracking-wider neon-cyan-text">
+              📜 PERATURAN RESMI & FORMAT TURNAMEN
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              Wajib dipatuhi oleh seluruh kapten dan pemain yang bertanding di MDC Season 1.
+            </p>
+          </div>
+          <span class="text-[11px] font-orbitron uppercase tracking-widest px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-400/40 w-fit">
+            FAIR PLAY RULES
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-[#030b12] border border-cyan-500/25 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center gap-2 text-cyan-300 font-orbitron font-bold text-xs tracking-wider uppercase">
+              <span class="w-7 h-7 rounded-lg bg-cyan-500/15 border border-cyan-400/40 flex items-center justify-center">⚔️</span>
+              <span>Format & Sistem</span>
+            </div>
+            <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <span class="text-cyan-400 font-bold">•</span>
+                <span><strong class="text-white">Mode Game:</strong> Custom Draft Pick 5v5 (Tournament Mode).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-cyan-400 font-bold">•</span>
+                <span><strong class="text-white">Double Elimination:</strong> Tim yang kalah di Upper Bracket turun ke Lower Bracket (2x nyawa).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-cyan-400 font-bold">•</span>
+                <span><strong class="text-white">Jumlah Game:</strong> Penyisihan & Final BO3, sedangkan <strong class="text-amber-300">Grand Final BO5</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-cyan-400 font-bold">•</span>
+                <span><strong class="text-white">Skin & Emblem:</strong> Bebas (Skin On, Emblem Bebas).</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-[#030b12] border border-cyan-500/25 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center gap-2 text-amber-300 font-orbitron font-bold text-xs tracking-wider uppercase">
+              <span class="w-7 h-7 rounded-lg bg-amber-500/15 border border-amber-400/40 flex items-center justify-center">🛡️</span>
+              <span>Tata Tertib & Larangan</span>
+            </div>
+            <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <span class="text-amber-400 font-bold">•</span>
+                <span><strong class="text-white">Toleransi Waktu:</strong> Maksimal keterlambatan 10 menit dari jadwal, lewat dari itu dinyatakan <strong class="text-rose-400">WO (Walk Out)</strong>.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-amber-400 font-bold">•</span>
+                <span><strong class="text-white">Anti-Cheat & Stream Snipe:</strong> Dilarang keras memakai cheat, joki, atau mengintip siaran live saat match berlangsung.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-amber-400 font-bold">•</span>
+                <span><strong class="text-white">Pause & Lag:</strong> Maksimal 2x pause per tim (durasi 3 menit) untuk kendala teknis/jaringan.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-amber-400 font-bold">•</span>
+                <span><strong class="text-white">Sportivitas:</strong> Taunting recall/emote diperbolehkan, dilarang chat All yang mengandung SARA/toksik berat.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bg-[#030b12] border border-cyan-500/25 rounded-2xl p-4 space-y-3">
+            <div class="flex items-center gap-2 text-emerald-300 font-orbitron font-bold text-xs tracking-wider uppercase">
+              <span class="w-7 h-7 rounded-lg bg-emerald-500/15 border border-emerald-400/40 flex items-center justify-center">👑</span>
+              <span>Penilaian FMVP & Hadiah</span>
+            </div>
+            <ul class="space-y-2 text-xs text-slate-300 leading-relaxed">
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-400 font-bold">•</span>
+                <span><strong class="text-white">Kategori FMVP:</strong> Diambil 1 pemain terbaik dari masing-masing lane (Jungler, EXP Laner, Mid Laner, Gold Laner, Roamer).</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-400 font-bold">•</span>
+                <span><strong class="text-white">Perhitungan Rating:</strong> Berdasarkan akumulasi nilai KDA, objektif turret/lord, dan kontribusi teamfight.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-400 font-bold">•</span>
+                <span><strong class="text-white">Pencairan Hadiah:</strong> Hadiah juara & reward Minas FMVP dibagikan langsung setelah laga Grand Final selesai.</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-emerald-400 font-bold">•</span>
+                <span><strong class="text-white">Keputusan Panitia:</strong> Keputusan wasit/admin MDC bersifat mutlak dan tidak dapat diganggu gugat.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- HALL OF FAME -->
+      <div class="mdc-panel rounded-2xl p-5 sm:p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cyan-500/20 pb-3">
+          <div>
+            <h2 class="font-orbitron font-extrabold text-lg sm:text-xl tracking-wider neon-cyan-text">
+              🏆 HALL OF FAME — PODIUM JUARA & FMVP SEMUA LANE
+            </h2>
+            <p class="text-xs text-slate-400 mt-0.5">
+              Podium juara turnamen dan peraih gelar FMVP di seluruh lane (Jungler, EXP Laner, Mid Laner, Gold Laner, Roamer).
+            </p>
+          </div>
+          <span class="text-[11px] font-rajdhani uppercase tracking-widest px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-400/30 w-fit">
+            UPDATE OTOMATIS & ADMIN
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="rounded-2xl p-5 bg-gradient-to-br from-amber-500/20 via-[#071926] to-[#040e17] border border-amber-400/60 shadow-[0_0_24px_rgba(251,191,36,0.16)] relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-orbitron font-bold text-amber-300">🥇 1ˢᵗ CHAMPION</span>
+              <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-amber-400/25 text-amber-200 border border-amber-400/40 font-orbitron font-bold">JUARA 1</span>
+            </div>
+            <div id="hof-champ1" class="font-orbitron font-black text-xl sm:text-2xl text-white mt-1">Menunggu Grand Final</div>
+            <div class="text-xs text-amber-200/80 mt-1">Pemenang Match M9 (Grand Final)</div>
+          </div>
+
+          <div class="rounded-2xl p-5 bg-gradient-to-br from-cyan-500/20 via-[#071926] to-[#040e17] border border-cyan-400/50 shadow-[0_0_24px_rgba(0,240,255,0.12)] relative overflow-hidden">
+            <div class="flex items-center justify-between mb-2">
+              <span class="text-xs font-orbitron font-bold text-cyan-300">🥈 2ⁿᵈ RUNNER-UP</span>
+              <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-cyan-400/25 text-cyan-200 border border-cyan-400/40 font-orbitron font-bold">JUARA 2</span>
+            </div>
+            <div id="hof-champ2" class="font-orbitron font-black text-xl sm:text-2xl text-white mt-1">Menunggu Grand Final</div>
+            <div class="text-xs text-cyan-200/80 mt-1">Finalis Match M9 (Grand Final)</div>
+          </div>
+        </div>
+
+        <!-- FMVP SEMUA LANE (MUNCUL LENGKAP SETELAH GRAND FINAL SELESAI) -->
+        <div class="bg-[#030b12]/80 border border-cyan-500/25 rounded-2xl p-4 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="text-xs font-orbitron tracking-wider text-amber-300 uppercase font-bold">
+              👑 DAFTAR FMVP SEMUA LANE (JUNGLER • EXP • MID • GOLD • ROAMER)
+            </div>
+            <span id="hof-fmvp-status-pill" class="text-[10px] font-orbitron px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/40 w-fit">
+              MENUNGGU GRAND FINAL SELESAI
+            </span>
+          </div>
+          <div id="hof-lane-leaders" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: BRACKET ==================== -->
+    <section id="view-bracket" class="view-section hidden space-y-5">
+
+      <!-- PANEL ATAS BRACKET: COUNTDOWN MATCH TERDEKAT & VOTING PERSENAN -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div class="mdc-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-orbitron font-bold tracking-wider text-cyan-300 uppercase">⏱️ COUNTDOWN MATCH TERDEKAT</span>
+            <span id="cd-match-badge" class="text-[10px] font-orbitron px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/40">M1 • UPPER QUARTER</span>
+          </div>
+          <div class="flex items-center justify-between bg-[#030b12] border border-cyan-500/25 rounded-xl px-4 py-3">
+            <div class="font-orbitron font-black text-base sm:text-lg text-white" id="cd-team-a">AE</div>
+            <div class="text-center">
+              <div class="font-orbitron font-black text-xs text-amber-300">VS</div>
+              <div id="cd-schedule-text" class="text-[10px] text-slate-400 mt-0.5">18 DES 2026 - 15:00</div>
+            </div>
+            <div class="font-orbitron font-black text-base sm:text-lg text-white" id="cd-team-b">ONIC</div>
+          </div>
+          <div class="grid grid-cols-4 gap-2 text-center">
+            <div class="bg-[#030b12] border border-cyan-500/25 rounded-xl py-2">
+              <div id="cd-days" class="font-orbitron font-black text-base sm:text-lg text-cyan-300">00</div>
+              <div class="text-[9px] text-slate-400 uppercase font-bold">Hari</div>
+            </div>
+            <div class="bg-[#030b12] border border-cyan-500/25 rounded-xl py-2">
+              <div id="cd-hours" class="font-orbitron font-black text-base sm:text-lg text-cyan-300">00</div>
+              <div class="text-[9px] text-slate-400 uppercase font-bold">Jam</div>
+            </div>
+            <div class="bg-[#030b12] border border-cyan-500/25 rounded-xl py-2">
+              <div id="cd-mins" class="font-orbitron font-black text-base sm:text-lg text-cyan-300">00</div>
+              <div class="text-[9px] text-slate-400 uppercase font-bold">Menit</div>
+            </div>
+            <div class="bg-[#030b12] border border-cyan-500/25 rounded-xl py-2">
+              <div id="cd-secs" class="font-orbitron font-black text-base sm:text-lg text-amber-300">00</div>
+              <div class="text-[9px] text-slate-400 uppercase font-bold">Detik</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mdc-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-orbitron font-bold tracking-wider text-amber-300 uppercase">📊 VOTING (WIN PREDICTION)</span>
+            <span id="vote-total-badge" class="text-[10px] font-orbitron px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/40">0 SUARA</span>
+          </div>
+
+          <div class="space-y-2">
+            <div class="flex items-center justify-between font-orbitron font-extrabold text-xs sm:text-sm">
+              <span class="text-cyan-300"><span id="vote-label-a">AE</span> — <span id="vote-pct-a">50%</span></span>
+              <span class="text-rose-300"><span id="vote-pct-b">50%</span> — <span id="vote-label-b">ONIC</span></span>
+            </div>
+            <div class="w-full h-4 rounded-full bg-[#030b12] border border-cyan-500/35 overflow-hidden flex">
+              <div id="vote-bar-a" style="width: 50%;" class="h-full bg-gradient-to-r from-cyan-500 to-cyan-300 transition-all duration-300"></div>
+              <div id="vote-bar-b" style="width: 50%;" class="h-full bg-gradient-to-r from-rose-400 to-rose-600 transition-all duration-300"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <button onclick="castVote('A')" id="vote-btn-a"
+                    class="py-2.5 px-3 rounded-xl bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/60 text-cyan-200 font-orbitron font-bold text-xs transition">
+              👍 VOTE AE
+            </button>
+            <button onclick="castVote('B')" id="vote-btn-b"
+                    class="py-2.5 px-3 rounded-xl bg-rose-500/20 hover:bg-rose-500/35 border border-rose-400/60 text-rose-200 font-orbitron font-bold text-xs transition">
+              👍 VOTE ONIC
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bar Kontrol Geser & Zoom -->
+      <div class="mdc-panel rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
+        <div class="text-xs text-cyan-200 flex items-center gap-2 font-medium">
+          <span>👉</span>
+          <span>Geser kiri/kanan untuk melihat seluruh bracket & Grand Final</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button onclick="changeBracketZoom(0.1)" class="w-8 h-8 rounded-lg bg-[#030b12] hover:bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-bold text-sm">+</button>
+          <button onclick="changeBracketZoom(-0.1)" class="w-8 h-8 rounded-lg bg-[#030b12] hover:bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 font-bold text-sm">-</button>
+          <button onclick="resetBracketZoom()" id="zoom-label" class="px-3 h-8 rounded-lg bg-[#030b12] border border-cyan-400/40 text-cyan-300 font-orbitron font-bold text-xs">100%</button>
+        </div>
+      </div>
+
+      <!-- Bagan Bracket 4 Kolom -->
+      <div class="swipe-x pb-4">
+        <div id="bracket-zoom-wrapper" class="origin-top-left transition-transform duration-200 min-w-[1260px]">
+          <div id="bracket-stage" class="mdc-panel rounded-2xl p-6 relative">
+
+            <svg id="bracket-lines-svg" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+
+            <div class="grid grid-cols-4 gap-12 relative z-20">
+              <div class="space-y-8">
+                <div>
+                  <div class="mdc-pill-header rounded-full py-2 px-4 text-center mb-5">
+                    <span class="font-orbitron font-bold text-xs tracking-widest text-white">UPPER QUARTER</span>
+                  </div>
+                  <div class="space-y-4">
+                    <div id="match-slot-M1"></div>
+                    <div id="match-slot-M2"></div>
+                    <div id="match-slot-M3"></div>
+                    <div id="match-slot-M4"></div>
+                  </div>
+                </div>
+
+                <div class="pt-6 border-t border-cyan-500/20">
+                  <div class="mdc-pill-header rounded-full py-2 px-4 text-center mb-5">
+                    <span class="font-orbitron font-bold text-xs tracking-widest text-cyan-200">LOWER ROUND 1</span>
+                  </div>
+                  <div class="space-y-4">
+                    <div id="match-slot-LB1"></div>
+                    <div id="match-slot-LB2"></div>
+                    <div id="match-slot-LB3"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-8">
+                <div>
+                  <div class="mdc-pill-header rounded-full py-2 px-4 text-center mb-5">
+                    <span class="font-orbitron font-bold text-xs tracking-widest text-white">UPPER SEMI FINAL</span>
+                  </div>
+                  <div class="space-y-28 pt-14">
+                    <div id="match-slot-M5"></div>
+                    <div id="match-slot-M6"></div>
+                  </div>
+                </div>
+
+                <div class="pt-20 border-t border-cyan-500/20">
+                  <div class="mdc-pill-header rounded-full py-2 px-4 text-center mb-5">
+                    <span class="font-orbitron font-bold text-xs tracking-widest text-cyan-200">LOWER ROUND 2</span>
+                  </div>
+                  <div class="space-y-16 pt-12">
+                    <div id="match-slot-LB4"></div>
+                    <div id="match-slot-LB5"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="space-y-8">
+                <div>
+                  <div class="mdc-pill-header rounded-full py-2 px-4 text-center mb-5">
+                    <span class="font-orbitron font-bold text-xs tracking-widest text-white">UPPER FINAL</span>
+                  </div>
+                  <div class="pt-44">
+                    <div id="match-slot-M7"></div>
+                  </div>
+                </div>
+
+                <div class="pt-52 border-t border-cyan-500/20">
+                  <div class="mdc-pill-header rounded-full py-2 px-4 text-center mb-5">
+                    <span class="font-orbitron font-bold text-xs tracking-widest text-cyan-200">LOWER FINAL</span>
+                  </div>
+                  <div class="pt-28">
+                    <div id="match-slot-LB6"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex flex-col">
+                <div class="mdc-gf-pill rounded-full py-2 px-4 text-center mb-5">
+                  <span class="font-orbitron font-extrabold text-xs tracking-widest text-amber-300">🏆 GRAND FINAL</span>
+                </div>
+
+                <div class="my-auto pt-24 pb-12">
+                  <div class="text-center mb-2">
+                    <span class="text-[10px] font-orbitron tracking-widest px-2.5 py-0.5 rounded-full bg-amber-400/15 text-amber-300 border border-amber-400/40">
+                      CHAMPIONSHIP MATCH
+                    </span>
+                  </div>
+                  <div id="match-slot-M9"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PANEL BAWAH BRACKET: FUN STATS ASRAMA -->
+      <div class="mdc-panel rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cyan-500/20 pb-3">
+          <div>
+            <h3 class="font-orbitron font-extrabold text-base sm:text-lg tracking-wider neon-cyan-text">
+              🔥 FUN STATS & SOROTAN ASRAMA
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">Catatan rekor unik dan momen paling gacor sepanjang turnamen MDC.</p>
+          </div>
+          <span class="text-[10px] font-orbitron uppercase tracking-widest px-3 py-1 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-400/30 w-fit">
+            HIGHLIGHT SEASON
+          </span>
+        </div>
+
+        <div id="fun-stats-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: TIM & ROSTER ==================== -->
+    <section id="view-teams" class="view-section hidden space-y-5">
+      <div class="mdc-panel rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="font-orbitron font-extrabold text-lg sm:text-xl tracking-wider neon-cyan-text">
+            🛡️ TIM & LINEUP ROSTER RESMI
+          </h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Daftar skuad resmi beserta kapten tim dan posisi lane yang berlaga di MDC Season 1.
+          </p>
+        </div>
+        <span class="text-xs font-orbitron px-3.5 py-1.5 rounded-xl bg-cyan-500/15 text-cyan-300 border border-cyan-400/40 font-bold w-fit" id="teams-count-badge">
+          8 TIM TERDAFTAR
+        </span>
+      </div>
+
+      <div id="teams-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+    </section>
+
+    <!-- ==================== TAB 4: FMVP ==================== -->
+    <section id="view-fmvp" class="view-section hidden space-y-5">
+      <div class="mdc-panel rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-orbitron font-extrabold text-lg sm:text-xl tracking-wider neon-cyan-text">
+            👑 KLASEMEN RATING FMVP PER LANE
+          </h2>
+          <p class="text-xs text-slate-300 mt-1">
+            Setiap lane diurutkan otomatis dari <strong class="text-cyan-300">rating terbesar (No. 1)</strong> ke terkecil. Menampilkan maksimal 10 pemain teratas per lane.
+          </p>
+        </div>
+        <div class="text-xs font-rajdhani font-bold px-3.5 py-2 rounded-xl bg-[#030b12] border border-cyan-500/30 text-cyan-300 shrink-0">
+          Total Pemain FMVP: <span id="fmvp-global-total" class="text-white">40</span> Pemain
+        </div>
+      </div>
+
+      <div id="fmvp-lanes-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- ==================== TAB 5: ARSIP MULTI-SEASON ==================== -->
+    <section id="view-arsip" class="view-section hidden space-y-5">
+      <div class="mdc-panel rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <h2 class="font-orbitron font-extrabold text-lg sm:text-xl tracking-wider neon-cyan-text">
+            📚 ARSIP SEJARAH & HALL OF CHAMPIONS (MULTI-SEASON)
+          </h2>
+          <p class="text-xs text-slate-300 mt-1">
+            Rekam jejak juara, runner-up, peraih FMVP semua lane, dan rekap bagan dari tiap season.
+          </p>
+        </div>
+        <span class="text-xs font-orbitron px-3.5 py-1.5 rounded-xl bg-amber-500/15 text-amber-300 border border-amber-400/40 font-bold w-fit" id="archive-count-badge">
+          0 SEASON TERSIMPAN
+        </span>
+      </div>
+
+      <div id="archive-list-container" class="space-y-4"></div>
+    </section>
+
+    <!-- ==================== TAB 6: ADMIN PIN ==================== -->
+    <section id="view-admin" class="view-section hidden space-y-5">
+      <div id="admin-lock-box" class="mdc-panel rounded-2xl p-6 max-w-md mx-auto text-center space-y-4">
+        <div class="w-12 h-12 rounded-full bg-cyan-500/15 border border-cyan-400/50 flex items-center justify-center mx-auto text-xl">
+          🔐
+        </div>
+        <h2 class="font-orbitron font-bold text-lg text-white">ADMIN PANEL TERKUNCI</h2>
+        <p class="text-xs text-slate-400">Masukkan PIN Admin untuk mengedit rating FMVP, skor bracket, live broadcast, atau arsip season. <strong class="text-cyan-300"></strong>)</p>
+        <div class="flex gap-2">
+          <input type="password" id="admin-pin-input" placeholder="Masukkan PIN..." onkeydown="if(event.key==='Enter') unlockAdmin()"
+                 class="flex-1 bg-[#030b12] border border-cyan-500/40 rounded-xl px-4 py-2.5 text-center font-orbitron text-sm text-white focus:outline-none focus:border-cyan-300" />
+          <button onclick="unlockAdmin()" class="px-5 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-orbitron font-bold text-xs">
+            BUKA
+          </button>
+        </div>
+        <p id="admin-pin-error" class="text-xs text-rose-400 hidden">PIN salah! "Nice try, but you're not the owner.".</p>
+      </div>
+
+      <div id="admin-dashboard" class="hidden space-y-5">
+        <div class="mdc-panel rounded-2xl p-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="switchAdminSub('fmvp')" id="asub-fmvp" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-400 text-slate-950">
+              👑 Rating FMVP
+            </button>
+            <button onclick="switchAdminSub('bracket')" id="asub-bracket" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#030b12] text-slate-300 border border-cyan-500/20">
+              ⚔️ Skor, Vote & Fun Stats
+            </button>
+            <button onclick="switchAdminSub('broadcast')" id="asub-broadcast" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#030b12] text-slate-300 border border-cyan-500/20">
+              📺 Live & Draft
+            </button>
+            <button onclick="switchAdminSub('teams')" id="asub-teams" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#030b12] text-slate-300 border border-cyan-500/20">
+              🛡️ Edit Tim
+            </button>
+            <button onclick="switchAdminSub('general')" id="asub-general" class="asub-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#030b12] text-slate-300 border border-cyan-500/20">
+              🏆 Grand Final, Arsip & JSON
+            </button>
+          </div>
+          <button onclick="lockAdmin()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-800 text-slate-300 hover:text-white">
+            🔒 Kunci
+          </button>
+        </div>
+
+        <div id="admin-panel-fmvp" class="admin-sub-panel space-y-4">
+          <div class="mdc-panel rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-orbitron font-bold text-sm sm:text-base text-cyan-300">EDITOR PEMAIN & RATING FMVP (PER LANE)</h3>
+              <p class="text-xs text-slate-400">Ubah nama atau rating pemain—posisi otomatis terurut dari rating terbesar di No. 1.</p>
+            </div>
+            <button onclick="resetFmvpDefault()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-950/80 border border-rose-500/40 text-rose-300 hover:bg-rose-900 shrink-0">
+              ↺ Reset 40 Slot Awal
+            </button>
+          </div>
+          <div id="admin-fmvp-lanes-editor" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
+        </div>
+
+        <div id="admin-panel-bracket" class="admin-sub-panel hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="mdc-panel rounded-2xl p-4 sm:p-5 space-y-3">
+              <h3 class="font-orbitron font-bold text-sm text-cyan-300">⏱️ ATUR COUNTDOWN & VOTING MATCH</h3>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1">Match Terdekat (Otomatis pindah saat selesai)</label>
+                  <select id="cfg-next-match" onchange="updateNextMatchConfig('matchKey', this.value)" class="w-full bg-[#030b12] border border-cyan-500/30 rounded-xl px-3 py-2 text-xs text-white"></select>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400 mb-1">Override Target Countdown (Opsional)</label>
+                  <input type="datetime-local" id="cfg-next-time" onchange="updateNextMatchConfig('targetTime', this.value)" class="w-full bg-[#030b12] border border-cyan-500/30 rounded-xl px-3 py-2 text-xs text-white" />
+                </div>
+              </div>
+              <div class="grid grid-cols-2 gap-3 pt-2 border-t border-cyan-500/20">
+                <div>
+                  <label class="block text-[11px] text-cyan-300 mb-1">Jumlah Suara Tim Atas/Kiri</label>
+                  <input type="number" min="0" id="cfg-vote-a" onchange="updateVoteCount('votesA', parseInt(this.value) || 0)" class="w-full bg-[#030b12] border border-cyan-500/30 rounded-xl px-3 py-2 text-xs font-orbitron text-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-rose-300 mb-1">Jumlah Suara Tim Bawah/Kanan</label>
+                  <input type="number" min="0" id="cfg-vote-b" onchange="updateVoteCount('votesB', parseInt(this.value) || 0)" class="w-full bg-[#030b12] border border-cyan-500/30 rounded-xl px-3 py-2 text-xs font-orbitron text-white" />
+                </div>
+              </div>
+            </div>
+
+            <div class="mdc-panel rounded-2xl p-4 sm:p-5 space-y-3">
+              <h3 class="font-orbitron font-bold text-sm text-amber-300">🔥 EDIT FUN STATS ASRAMA</h3>
+              <div id="admin-funstats-editor" class="space-y-2"></div>
+            </div>
+          </div>
+
+          <div class="mdc-panel rounded-2xl p-4 sm:p-5">
+            <h3 class="font-orbitron font-bold text-sm sm:text-base text-cyan-300 mb-4">EDIT SKOR & JADWAL PERTANDINGAN</h3>
+            <div id="admin-matches-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+          </div>
+        </div>
+
+        <div id="admin-panel-broadcast" class="admin-sub-panel hidden space-y-5">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="mdc-panel rounded-2xl p-5 space-y-3.5">
+              <h3 class="font-orbitron font-bold text-sm text-cyan-300">📺 TAMPILAN LIVE BERANDA & MINIMAP</h3>
+
+              <div class="flex items-center justify-between bg-cyan-950/40 border border-cyan-400/50 rounded-xl p-3">
+                <div>
+                  <div class="text-xs font-orbitron font-bold text-cyan-300">📡 TAMPILKAN BLOK LIVE DI BERANDA</div>
+                  <div class="text-[11px] text-slate-300">Jika dimatikan, blok Live & Draft tidak tampil di Beranda.</div>
+                </div>
+                <input type="checkbox" id="cfg-live-active" onchange="updateBroadcast('liveActive', this.checked)" class="w-5 h-5 accent-cyan-400 cursor-pointer" />
+              </div>
+
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Link / ID Video YouTube Live</label>
+                <input type="text" id="cfg-yt-url" placeholder="Contoh: https://www.youtube.com/watch?v=dQw4w9WgXcQ" onchange="updateBroadcast('youtubeUrl', this.value)"
+                       class="w-full bg-[#030b12] border border-cyan-500/30 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div class="flex items-center justify-between bg-[#030b12] border border-cyan-500/25 rounded-xl p-3">
+                <div>
+                  <div class="text-xs font-bold text-white">Aktifkan Penutup Minimap</div>
+                  <div class="text-[11px] text-slate-400">Menutup pojok kiri atas layar siaran</div>
+                </div>
+                <input type="checkbox" id="cfg-shield-on" onchange="updateBroadcast('shieldEnabled', this.checked)" class="w-5 h-5 accent-cyan-400 cursor-pointer" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-[11px] text-slate-400">Posisi Atas (%): <span id="lbl-shield-top" class="text-cyan-300">2</span>%</label>
+                  <input type="range" min="0" max="60" id="cfg-shield-top" oninput="updateBroadcast('shieldTop', parseInt(this.value))" class="w-full accent-cyan-400" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400">Posisi Kiri (%): <span id="lbl-shield-left" class="text-cyan-300">1</span>%</label>
+                  <input type="range" min="0" max="60" id="cfg-shield-left" oninput="updateBroadcast('shieldLeft', parseInt(this.value))" class="w-full accent-cyan-400" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400">Lebar Kotak (%): <span id="lbl-shield-w" class="text-cyan-300">22</span>%</label>
+                  <input type="range" min="10" max="45" id="cfg-shield-w" oninput="updateBroadcast('shieldWidth', parseInt(this.value))" class="w-full accent-cyan-400" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-slate-400">Tinggi Kotak (%): <span id="lbl-shield-h" class="text-cyan-300">34</span>%</label>
+                  <input type="range" min="15" max="60" id="cfg-shield-h" oninput="updateBroadcast('shieldHeight', parseInt(this.value))" class="w-full accent-cyan-400" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Running Text / Ticker Berita Live</label>
+                <input type="text" id="cfg-ticker" onchange="updateBroadcast('ticker', this.value)" class="w-full bg-[#030b12] border border-cyan-500/30 rounded-xl px-3 py-2 text-xs text-white" />
+              </div>
+              <div class="grid grid-cols-3 gap-2 pt-1">
+                <div>
+                  <label class="block text-[10px] text-slate-400 mb-1">HUD Tim Biru</label>
+                  <input type="text" id="cfg-hud-a" onchange="updateBroadcast('hudTeamA', this.value)" class="w-full bg-[#030b12] border border-cyan-500/30 rounded-lg px-2 py-1.5 text-xs font-orbitron text-white" />
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-400 mb-1">HUD Tim Merah</label>
+                  <input type="text" id="cfg-hud-b" onchange="updateBroadcast('hudTeamB', this.value)" class="w-full bg-[#030b12] border border-cyan-500/30 rounded-lg px-2 py-1.5 text-xs font-orbitron text-white" />
+                </div>
+                <div>
+                  <label class="block text-[10px] text-slate-400 mb-1">Info Babak / Game</label>
+                  <input type="text" id="cfg-hud-stage" onchange="updateBroadcast('hudStage', this.value)" class="w-full bg-[#030b12] border border-cyan-500/30 rounded-lg px-2 py-1.5 text-xs text-amber-300" />
+                </div>
+              </div>
+            </div>
+
+            <div class="mdc-panel rounded-2xl p-5 space-y-3.5">
+              <h3 class="font-orbitron font-bold text-sm text-amber-300">⚔️ EDITOR DRAFT PICK (ATAS - BAWAH)</h3>
+              <div class="space-y-2 bg-[#030b12] border border-cyan-500/30 rounded-xl p-3">
+                <div class="text-xs font-orbitron font-bold text-cyan-300">TIM BIRU (ATAS)</div>
+                <input type="text" id="cfg-draft-blue-name" placeholder="Nama Tim Biru" onchange="updateDraft('blueTeam', this.value)" class="w-full bg-[#061420] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+                <input type="text" id="cfg-draft-blue-bans" placeholder="5 Hero Ban (pisahkan koma)" onchange="updateDraftCsv('blueBans', this.value)" class="w-full bg-[#061420] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-rose-300" />
+                <input type="text" id="cfg-draft-blue-picks" placeholder="5 Hero Pick (pisahkan koma)" onchange="updateDraftCsv('bluePicks', this.value)" class="w-full bg-[#061420] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-cyan-200" />
+              </div>
+
+              <div class="space-y-2 bg-[#030b12] border border-rose-500/30 rounded-xl p-3">
+                <div class="text-xs font-orbitron font-bold text-rose-300">TIM MERAH (BAWAH)</div>
+                <input type="text" id="cfg-draft-red-name" placeholder="Nama Tim Merah" onchange="updateDraft('redTeam', this.value)" class="w-full bg-[#061420] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white" />
+                <input type="text" id="cfg-draft-red-bans" placeholder="5 Hero Ban (pisahkan koma)" onchange="updateDraftCsv('redBans', this.value)" class="w-full bg-[#061420] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-rose-300" />
+                <input type="text" id="cfg-draft-red-picks" placeholder="5 Hero Pick (pisahkan koma)" onchange="updateDraftCsv('redPicks', this.value)" class="w-full bg-[#061420] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-amber-200" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="admin-panel-teams" class="admin-sub-panel hidden">
+          <div class="mdc-panel rounded-2xl p-4 sm:p-5">
+            <h3 class="font-orbitron font-bold text-sm sm:text-base text-cyan-300 mb-4">EDIT NAMA TIM, KAPTEN & ROSTER</h3>
+            <div id="admin-teams-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+
+        <div id="admin-panel-general" class="admin-sub-panel hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+            <div class="mdc-panel rounded-2xl p-5 space-y-3.5">
+              <h3 class="font-orbitron font-bold text-sm sm:text-base text-cyan-300">STATUS GRAND FINAL & INFO BANNER</h3>
+
+              <div class="flex items-center justify-between bg-emerald-950/35 border border-emerald-400/50 rounded-xl p-3">
+                <div>
+                  <div class="text-xs font-orbitron font-bold text-emerald-300">🏁 GRAND FINAL SUDAH SELESAI</div>
+                  <div class="text-[11px] text-slate-300">Jika aktif, FMVP semua lane (Jungler, EXP, Mid, Gold, Roamer) ditampilkan penuh di Beranda.</div>
+                </div>
+                <input type="checkbox" id="cfg-season-finished" onchange="toggleSeasonFinished(this.checked)" class="w-5 h-5 accent-emerald-400 cursor-pointer" />
+              </div>
+
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Judul Season</label>
+                <input type="text" id="cfg-season" onchange="updateBanner('season', this.value)" class="w-full bg-[#030b12] border border-cyan-500/30 rounded-xl px-3 py-2 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Subtitle</label>
+                <input type="text" id="cfg-sub" onchange="updateBanner('sub', this.value)" class="w-full bg-[#030b12] border border-cyan-500/30 rounded-xl px-3 py-2 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Status Live</label>
+                <input type="text" id="cfg-status" onchange="updateBanner('status', this.value)" class="w-full bg-[#030b12] border border-cyan-500/30 rounded-xl px-3 py-2 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Teks Hadiah</label>
+                <input type="text" id="cfg-prize" onchange="updateBanner('prize', this.value)" class="w-full bg-[#030b12] border border-cyan-500/30 rounded-xl px-3 py-2 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Link Tonton Live</label>
+                <input type="text" id="cfg-liveUrl" onchange="updateBanner('liveUrl', this.value)" class="w-full bg-[#030b12] border border-cyan-500/30 rounded-xl px-3 py-2 text-sm text-white" />
+              </div>
+              <div class="pt-2 border-t border-cyan-500/20 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div>
+                  <label class="block text-[11px] text-amber-300 mb-1">Override Juara 1</label>
+                  <input type="text" id="cfg-champ1" placeholder="Otomatis dari M9" onchange="updateHallOfFame('champ1', this.value)" class="w-full bg-[#030b12] border border-amber-400/30 rounded-xl px-3 py-2 text-xs text-white" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-cyan-300 mb-1">Override Juara 2</label>
+                  <input type="text" id="cfg-champ2" placeholder="Otomatis dari M9" onchange="updateHallOfFame('champ2', this.value)" class="w-full bg-[#030b12] border border-cyan-400/30 rounded-xl px-3 py-2 text-xs text-white" />
+                </div>
+              </div>
+            </div>
+
+            <div class="mdc-panel rounded-2xl p-5 space-y-4">
+              <h3 class="font-orbitron font-bold text-sm sm:text-base text-cyan-300">ARSIP MULTI-SEASON, JSON & PIN</h3>
+
+              <div class="bg-[#030b12] border border-amber-400/40 rounded-xl p-3.5 space-y-2.5">
+                <div class="text-xs font-orbitron font-bold text-amber-300">📚 SIMPAN KE ARSIP SEASON</div>
+                <p class="text-[11px] text-slate-300">Simpan kondisi Juara, FMVP semua lane, dan seluruh skor bracket season saat ini ke halaman <strong>Arsip Season</strong>.</p>
+                <button onclick="archiveCurrentSeason()" class="px-4 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-orbitron font-bold text-xs">
+                  💾 ARSIPKAN SEASON INI SEKARANG
+                </button>
+              </div>
+
+              <div class="space-y-2">
+                <p class="text-xs text-slate-300">Backup seluruh data turnamen & arsip ke file <code class="text-cyan-300">MDC_Tournament_Data.json</code>:</p>
+                <div class="flex flex-wrap gap-2.5">
+                  <button onclick="exportJson()" class="px-4 py-2.5 rounded-xl bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-orbitron font-bold text-xs">
+                    ⬇ EXPORT JSON
+                  </button>
+                  <label class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-400/40 font-orbitron font-bold text-xs cursor-pointer">
+                    ⬆ IMPORT JSON
+                    <input type="file" accept=".json" onchange="importJson(event)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="pt-4 border-t border-cyan-500/20 space-y-2">
+                <label class="block text-xs text-slate-400">Ganti PIN Admin (Saat ini: <span id="current-pin-display" class="text-cyan-300 font-bold">012570</span>)</label>
+                <div class="flex gap-2">
+                  <input type="text" id="new-pin-input" placeholder="PIN baru..." class="bg-[#030b12] border border-cyan-500/30 rounded-xl px-3 py-2 text-xs text-white" />
+                  <button onclick="changeAdminPin()" class="px-4 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Simpan PIN</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="fixed bottom-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-cyan-400 text-slate-950 font-orbitron font-bold text-xs shadow-[0_0_20px_rgba(0,240,255,0.6)]">
+    Tersimpan!
+  </div>
+
+  <script>
+    const LANE_CONFIG = [
+      { key: "Jungler", label: "JUNGLER", icon: "⚔️" },
+      { key: "EXP Laner", label: "EXP LANER", icon: "🛡️" },
+      { key: "Mid Laner", label: "MID LANER", icon: "🔮" },
+      { key: "Gold Laner", label: "GOLD LANER", icon: "🏹" },
+      { key: "Roamer", label: "ROAMER", icon: "💠" }
+    ];
+
+    const MATCH_SEQUENCE = [
+      'M1', 'M2', 'M3', 'M4',
+      'LB1', 'LB2', 'LB3',
+      'M5', 'M6',
+      'LB4', 'LB5',
+      'M7', 'LB6',
+      'M9'
+    ];
+
+    const DEFAULT_DATA = {
+      "adminPin": "1234",
+      "seasonFinished": false,
+      "hallOfFame": { "champ1": "", "champ2": "" },
+      "banner": {
+        "season": "MDC SEASON 1",
+        "sub": "Mobile Legends Dormitory Champions",
+        "status": "● Masih Lama Pulang Bray..!! ",
+        "prize": "1ˢᵗ =ᴿᵖ100.000 2ⁿᵈ=50.000 FMVP=Minas/orang",
+        "liveUrl": "https://www.tiktok.com/@teamsnexty.id?_r=1&_t=ZS-9BPyJaaWbez"
+      },
+      "nextMatch": {
+        "matchKey": "M1",
+        "targetTime": "",
+        "votesA": 64,
+        "votesB": 36
+      },
+      "funStats": [
+        { "icon": "🔥", "title": "WIN STREAK TERPANJANG", "value": "ONIC (4 Match)", "desc": "Belum terkalahkan sejak Upper Quarter" },
+        { "icon": "⚡", "title": "GAME TERCEPAT", "value": "11 Menit 42 Detik", "desc": "Dominasi early game tanpa ampun" },
+        { "icon": "👑", "title": "RAJA RATING SEMENTARA", "value": "Kairi (9.80)", "desc": "Jungler paling konsisten di asrama" },
+        { "icon": "🛡️", "title": "COMEBACK PALING EPIK", "value": "TNEX vs SRG", "desc": "Defend base 1 hit berujung wipe out" }
+      ],
+      "broadcast": {
+        "liveActive": false,
+        "youtubeUrl": "",
+        "shieldEnabled": true,
+        "shieldTop": 2,
+        "shieldLeft": 1,
+        "shieldWidth": 22,
+        "shieldHeight": 34,
+        "hudTeamA": "AE",
+        "hudTeamB": "ONIC",
+        "hudStage": "UPPER QUARTER • GAME 1",
+        "ticker": "Selamat datang di MDC Season 1 — Mobile Legends Dormitory Champions!",
+        "draft": {
+          "blueTeam": "ALTER EGO",
+          "blueBans": ["Fanny", "Ling", "Zhuxin", "Hayabusa", "Chip"],
+          "bluePicks": ["Terizla", "Suyou", "Valentina", "Harith", "Tigreal"],
+          "redTeam": "ONIC ESPORTS",
+          "redBans": ["Joy", "Mathilda", "Aurora", "Nolan", "Arlott"],
+          "redPicks": ["Phoveus", "Alpha", "Yve", "Claude", "Chou"]
+        }
+      },
+      "archives": [],
+      "teams": [
+        { "id": "T1", "tag": "AE", "name": "Alter Ego", "logo": "https://via.placeholder.com/40/00f0ff/ffffff?text=AE", "captain": "Pai", "players": ["Celiboy", "Pai", "Udil", "Nino", "LeoMurphy"] },
+        { "id": "T2", "tag": "ONIC", "name": "ONIC Esports", "logo": "https://via.placeholder.com/40/00f0ff/ffffff?text=ONIC", "captain": "Kairi", "players": ["Kairi", "Butsss", "Sanz", "CW", "Kiboy"] },
+        { "id": "T3", "tag": "TL", "name": "Team Liquid", "logo": "https://via.placeholder.com/40/00f0ff/ffffff?text=TL", "captain": "Faviannn", "players": ["Jeytm", "Kabuki", "Yehezkiel", "AeronnShikii", "Wawi"] },
+        { "id": "T4", "tag": "RORA", "name": "Aurora Gaming", "logo": "https://via.placeholder.com/40/00f0ff/ffffff?text=RORA", "captain": "Renejay", "players": ["Demonkite", "Edward", "B2K", "Domeng", "Light"] },
+        { "id": "T5", "tag": "SRG", "name": "Selangor Red Giants", "logo": "https://via.placeholder.com/40/00f0ff/ffffff?text=SRG", "captain": "Yoppu", "players": ["Sekys", "Yoppu", "Stormie", "Innocent", "YUMS"] },
+        { "id": "T6", "tag": "TNEX", "name": "Team Snexty", "logo": "https://via.placeholder.com/40/00f0ff/ffffff?text=TNEX", "captain": "NevTryz", "players": ["NevTryz", "Blaze", "Shadow", "Paradox", "Viper"] },
+        { "id": "T7", "tag": "AUR", "name": "Aura Fire", "logo": "https://via.placeholder.com/40/00f0ff/ffffff?text=AUR", "captain": "High", "players": ["High", "Fluffy", "Facehugger", "Kabuki", "God1va"] },
+        { "id": "T8", "tag": "YG", "name": "Yangon Galacticos", "logo": "https://via.placeholder.com/40/00f0ff/ffffff?text=YG", "captain": "Puma", "players": ["Puma", "Silent", "Zenith", "Kual", "Slayer"] }
+      ],
+      "matches": {
+        "M1": { "name": "Upper Round 1 - Match 1", "teamA": "T1", "teamB": "T2", "scoreA": 0, "scoreB": 0, "date": "18 DES 2026 - 15:00" },
+        "M2": { "name": "Upper Round 1 - Match 2", "teamA": "T3", "teamB": "T4", "scoreA": 0, "scoreB": 0, "date": "18 DES 2026 - 18:00" },
+        "M3": { "name": "Upper Round 1 - Match 3", "teamA": "T5", "teamB": "T6", "scoreA": 0, "scoreB": 0, "date": "18 DES 2026 - 20:00" },
+        "M4": { "name": "Upper Round 1 - Match 4", "teamA": "T7", "teamB": "T8", "scoreA": 0, "scoreB": 0, "date": "19 DES 2026 - 14:00" },
+        "M5": { "name": "Upper Semi Final - Match 1", "teamA": "M1_WINNER", "teamB": "M2_WINNER", "scoreA": 0, "scoreB": 0, "date": "21 DES 2026 - 16:00" },
+        "M6": { "name": "Upper Semi Final - Match 2", "teamA": "M3_WINNER", "teamB": "M4_WINNER", "scoreA": 0, "scoreB": 0, "date": "21 DES 2026 - 18:00" },
+        "M7": { "name": "Upper Final", "teamA": "M5_WINNER", "teamB": "M6_WINNER", "scoreA": 0, "scoreB": 0, "date": "24 DES 2026 - 19:00" },
+        "M9": { "name": "Grand Final", "teamA": "M7_WINNER", "teamB": "LB6_WINNER", "scoreA": 0, "scoreB": 0, "date": "25 DES 2026 - 19:00" },
+        "LB1": { "name": "Lower Round 1 - Match 1", "teamA": "M1_LOSER", "teamB": "M2_LOSER", "scoreA": 0, "scoreB": 0, "date": "22 DES 2026 - 14:00" },
+        "LB2": { "name": "Lower Round 2 - Match 2", "teamA": "M3_LOSER", "teamB": "M4_LOSER", "scoreA": 0, "scoreB": 0, "date": "22 DES 2026 - 16:00" },
+        "LB3": { "name": "Lower Round 1 - Match 3", "teamA": "M5_LOSER", "teamB": "M6_LOSER", "scoreA": 0, "scoreB": 0, "date": "22 DES 2026 - 18:00" },
+        "LB4": { "name": "Lower Round 2 - Match 1", "teamA": "LB1_WINNER", "teamB": "LB2_WINNER", "scoreA": 0, "scoreB": 0, "date": "23 DES 2026 - 16:00" },
+        "LB5": { "name": "Lower Round 2 - Match 2", "teamA": "LB3_WINNER", "teamB": "M7_LOSER", "scoreA": 0, "scoreB": 0, "date": "23 DES 2026 - 19:00" },
+        "LB6": { "name": "Lower Final", "teamA": "LB4_WINNER", "teamB": "LB5_WINNER", "scoreA": 0, "scoreB": 0, "date": "24 DES 2026 - 16:00" }
+      },
+      "fmvpPlayers": [
+        { "id": "J1", "name": "Kairi", "teamTag": "ONIC", "lane": "Jungler", "rating": 9.8 },
+        { "id": "J2", "name": "NevTryz", "teamTag": "TNEX", "lane": "Jungler", "rating": 9.6 },
+        { "id": "J3", "name": "Sekys", "teamTag": "SRG", "lane": "Jungler", "rating": 9.3 },
+        { "id": "J4", "name": "Celiboy", "teamTag": "AE", "lane": "Jungler", "rating": 9.1 },
+        { "id": "J5", "name": "Demonkite", "teamTag": "RORA", "lane": "Jungler", "rating": 8.8 },
+        { "id": "J6", "name": "Jeytm", "teamTag": "TL", "lane": "Jungler", "rating": 8.5 },
+        { "id": "J7", "name": "High", "teamTag": "AUR", "lane": "Jungler", "rating": 8.2 },
+        { "id": "J8", "name": "Puma", "teamTag": "YG", "lane": "Jungler", "rating": 7.9 },
+
+        { "id": "E1", "name": "Butsss", "teamTag": "ONIC", "lane": "EXP Laner", "rating": 9.4 },
+        { "id": "E2", "name": "Pai", "teamTag": "AE", "lane": "EXP Laner", "rating": 9.1 },
+        { "id": "E3", "name": "Edward", "teamTag": "RORA", "lane": "EXP Laner", "rating": 8.9 },
+        { "id": "E4", "name": "Yoppu", "teamTag": "SRG", "lane": "EXP Laner", "rating": 8.6 },
+        { "id": "E5", "name": "Kabuki", "teamTag": "TL", "lane": "EXP Laner", "rating": 8.4 },
+        { "id": "E6", "name": "Blaze", "teamTag": "TNEX", "lane": "EXP Laner", "rating": 8.2 },
+        { "id": "E7", "name": "Fluffy", "teamTag": "AUR", "lane": "EXP Laner", "rating": 7.9 },
+        { "id": "E8", "name": "Silent", "teamTag": "YG", "lane": "EXP Laner", "rating": 7.6 },
+
+        { "id": "M1_P", "name": "Sanz", "teamTag": "ONIC", "lane": "Mid Laner", "rating": 9.7 },
+        { "id": "M2_P", "name": "Udil", "teamTag": "AE", "lane": "Mid Laner", "rating": 9.3 },
+        { "id": "M3_P", "name": "Yehezkiel", "teamTag": "TL", "lane": "Mid Laner", "rating": 9.0 },
+        { "id": "M4_P", "name": "Stormie", "teamTag": "SRG", "lane": "Mid Laner", "rating": 8.8 },
+        { "id": "M5_P", "name": "Shadow", "teamTag": "TNEX", "lane": "Mid Laner", "rating": 8.5 },
+        { "id": "M6_P", "name": "B2K", "teamTag": "RORA", "lane": "Mid Laner", "rating": 8.2 },
+        { "id": "M7_P", "name": "Facehugger", "teamTag": "AUR", "lane": "Mid Laner", "rating": 8.0 },
+        { "id": "M8_P", "name": "Zenith", "teamTag": "YG", "lane": "Mid Laner", "rating": 7.8 },
+
+        { "id": "G1", "name": "CW", "teamTag": "ONIC", "lane": "Gold Laner", "rating": 9.5 },
+        { "id": "G2", "name": "Nino", "teamTag": "AE", "lane": "Gold Laner", "rating": 9.2 },
+        { "id": "G3", "name": "AeronnShikii", "teamTag": "TL", "lane": "Gold Laner", "rating": 9.0 },
+        { "id": "G4", "name": "Innocent", "teamTag": "SRG", "lane": "Gold Laner", "rating": 8.7 },
+        { "id": "G5", "name": "Paradox", "teamTag": "TNEX", "lane": "Gold Laner", "rating": 8.6 },
+        { "id": "G6", "name": "Domeng", "teamTag": "RORA", "lane": "Gold Laner", "rating": 8.3 },
+        { "id": "G7", "name": "Kabuki (AUR)", "teamTag": "AUR", "lane": "Gold Laner", "rating": 8.0 },
+        { "id": "G8", "name": "Kual", "teamTag": "YG", "lane": "Gold Laner", "rating": 7.7 },
+
+        { "id": "R1", "name": "Kiboy", "teamTag": "ONIC", "lane": "Roamer", "rating": 9.6 },
+        { "id": "R2", "name": "LeoMurphy", "teamTag": "AE", "lane": "Roamer", "rating": 9.2 },
+        { "id": "R3", "name": "YUMS", "teamTag": "SRG", "lane": "Roamer", "rating": 8.9 },
+        { "id": "R4", "name": "Light", "teamTag": "RORA", "lane": "Roamer", "rating": 8.7 },
+        { "id": "R5", "name": "Wawi", "teamTag": "TL", "lane": "Roamer", "rating": 8.4 },
+        { "id": "R6", "name": "Viper", "teamTag": "TNEX", "lane": "Roamer", "rating": 8.3 },
+        { "id": "R7", "name": "God1va", "teamTag": "AUR", "lane": "Roamer", "rating": 8.1 },
+        { "id": "R8", "name": "Slayer", "teamTag": "YG", "lane": "Roamer", "rating": 7.7 }
+      ]
+    };
+
+    let state = loadState();
+    let bracketZoom = 1.0;
+    let laneExpandedState = {};
+    let adminUnlocked = false;
+    let currentTab = 'beranda';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem('mdc_s1_full_state');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!parsed.fmvpPlayers) parsed.fmvpPlayers = DEFAULT_DATA.fmvpPlayers;
+          if (!parsed.hallOfFame) parsed.hallOfFame = { champ1: "", champ2: "" };
+          if (!parsed.adminPin) parsed.adminPin = "1234";
+          if (typeof parsed.seasonFinished === 'undefined') parsed.seasonFinished = false;
+          if (!parsed.nextMatch) parsed.nextMatch = JSON.parse(JSON.stringify(DEFAULT_DATA.nextMatch));
+          if (!parsed.funStats) parsed.funStats = JSON.parse(JSON.stringify(DEFAULT_DATA.funStats));
+          if (!parsed.broadcast) parsed.broadcast = JSON.parse(JSON.stringify(DEFAULT_DATA.broadcast));
+          if (typeof parsed.broadcast.liveActive === 'undefined') parsed.broadcast.liveActive = false;
+          if (!parsed.archives) parsed.archives = [];
+          return parsed;
+        }
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_DATA));
+    }
+
+    function saveState(notify = true) {
+      localStorage.setItem('mdc_s1_full_state', JSON.stringify(state));
+      if (notify) showToast('Tersimpan!');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.remove('hidden');
+      clearTimeout(window._t);
+      window._t = setTimeout(() => t.classList.add('hidden'), 1800);
+    }
+
+    function switchTab(tab) {
+      currentTab = tab;
+      document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+      document.getElementById('view-' + tab).classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.remove('nav-tab-active');
+        btn.classList.add('nav-tab-idle');
+      });
+      const active = document.getElementById('nav-' + tab);
+      active.classList.remove('nav-tab-idle');
+      active.classList.add('nav-tab-active');
+
+      const canvas = document.getElementById('bg-particles-canvas');
+      if (tab === 'admin') {
+        document.body.classList.add('admin-clean-mode');
+        if (canvas) canvas.classList.add('hidden');
+      } else {
+        document.body.classList.remove('admin-clean-mode');
+        if (canvas) canvas.classList.remove('hidden');
+      }
+
+      if (tab === 'beranda') renderBeranda();
+      if (tab === 'bracket') {
+        renderBracket();
+        renderBracketWidgets();
+        requestAnimationFrame(() => setTimeout(drawBracketLines, 40));
+      }
+      if (tab === 'teams') renderTeams();
+      if (tab === 'fmvp') renderFmvpTab();
+      if (tab === 'arsip') renderArchives();
+      if (tab === 'admin' && adminUnlocked) renderAdminAll();
+    }
+
+    (function initParticles() {
+      const canvas = document.getElementById('bg-particles-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w, h, particles = [];
+
+      function resize() {
+        w = canvas.width = window.innerWidth;
+        h = canvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resize);
+      resize();
+
+      for (let i = 0; i < 38; i++) {
+        particles.push({
+          x: Math.random() * w,
+          y: Math.random() * h,
+          r: Math.random() * 1.8 + 0.6,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: -Math.random() * 0.45 - 0.15,
+          alpha: Math.random() * 0.5 + 0.15
+        });
+      }
+
+      function animate() {
+        if (currentTab !== 'admin') {
+          ctx.clearRect(0, 0, w, h);
+          for (let p of particles) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (p.y < -10) { p.y = h + 10; p.x = Math.random() * w; }
+            if (p.x < -10) { p.x = w + 10; }
+            if (p.x > w + 10) { p.x = -10; }
+
+            ctx.beginPath();
+            ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(0, 240, 255, ${p.alpha})`;
+            ctx.shadowBlur = 8;
+            ctx.shadowColor = '#00f0ff';
+            ctx.fill();
+          }
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    })();
+
+    function changeBracketZoom(delta) {
+      bracketZoom = Math.min(1.4, Math.max(0.6, Number((bracketZoom + delta).toFixed(2))));
+      applyBracketZoom();
+    }
+    function resetBracketZoom() {
+      bracketZoom = 1.0;
+      applyBracketZoom();
+    }
+    function applyBracketZoom() {
+      const wrapper = document.getElementById('bracket-zoom-wrapper');
+      wrapper.style.transform = `scale(${bracketZoom})`;
+      document.getElementById('zoom-label').textContent = Math.round(bracketZoom * 100) + '%';
+    }
+
+    function resolveSlot(code) {
+      if (!code) return { tag: '-', name: '-', logo: '' };
+      if (code.endsWith('_WINNER') || code.endsWith('_LOSER')) {
+        const [mKey, type] = code.split('_');
+        const m = state.matches[mKey];
+        if (m && (m.scoreA > 0 || m.scoreB > 0) && m.scoreA !== m.scoreB) {
+          const aWin = m.scoreA > m.scoreB;
+          const nextCode = type === 'WINNER' ? (aWin ? m.teamA : m.teamB) : (aWin ? m.teamB : m.teamA);
+          return resolveSlot(nextCode);
+        }
+        return { tag: '-', name: `${type === 'WINNER' ? 'Winner' : 'Loser'} ${mKey}`, logo: '' };
+      }
+      const t = state.teams.find(item => item.id === code);
+      return t || { tag: code, name: code, logo: '' };
+    }
+
+    function isMatchFinished(m) {
+      if (!m) return false;
+      const a = Number(m.scoreA) || 0;
+      const b = Number(m.scoreB) || 0;
+      return (a !== b) && (a >= 2 || b >= 2);
+    }
+
+    function getActiveMatchKey() {
+      const manualKey = state.nextMatch?.matchKey;
+      if (manualKey && state.matches[manualKey] && !isMatchFinished(state.matches[manualKey])) {
+        return manualKey;
+      }
+      for (const key of MATCH_SEQUENCE) {
+        if (state.matches[key] && !isMatchFinished(state.matches[key])) {
+          return key;
+        }
+      }
+      return 'M9';
+    }
+
+    function parseMatchDateToTimestamp(dateStr) {
+      if (!dateStr) return null;
+
+      const clean = dateStr.trim().toUpperCase();
+
+      const monthMap = {
+        JAN: 0, JANUARI: 0, JANUARY: 0,
+        FEB: 1, FEBRUARI: 1, FEBRUARY: 1,
+        MAR: 2, MARET: 2, MARCH: 2,
+        APR: 3, APRIL: 3,
+        MEI: 4, MAY: 4,
+        JUN: 5, JUNI: 5, JUNE: 5,
+        JUL: 6, JULI: 6, JULY: 6,
+        AGU: 7, AGT: 7, AGUSTUS: 7, AUG: 7, AUGUST: 7,
+        SEP: 8, SEPT: 8, SEPTEMBER: 8,
+        OKT: 9, OKTOBER: 9, OCT: 9, OCTOBER: 9,
+        NOV: 10, NOVEMBER: 10,
+        DES: 11, DESEMBER: 11, DEC: 11, DECEMBER: 11
+      };
+
+      const match = clean.match(/(\d{1,2})\s+([A-Z]+)(?:\s+(\d{4}))?\s*-\s*(\d{1,2}):(\d{2})/);
+      if (!match) {
+        const isoTest = Date.parse(dateStr);
+        return Number.isNaN(isoTest) ? null : isoTest;
+      }
+
+      const day = parseInt(match[1], 10);
+      const month = monthMap[match[2]];
+      const year = match[3] ? parseInt(match[3], 10) : new Date().getFullYear();
+      const hour = parseInt(match[4], 10);
+      const minute = parseInt(match[5], 10);
+
+      if (month === undefined) return null;
+
+      const now = new Date();
+      let target = new Date(year, month, day, hour, minute, 0, 0);
+
+      if (!match[3] && target.getTime() < now.getTime()) {
+        target = new Date(year + 1, month, day, hour, minute, 0, 0);
+      }
+
+      return target.getTime();
+    }
+
+    function isGrandFinalFinished() {
+      if (state.seasonFinished) return true;
+      const gf = state.matches?.M9;
+      return !!(gf && (gf.scoreA > 0 || gf.scoreB > 0) && gf.scoreA !== gf.scoreB);
+    }
+
+    function renderMatchBox(mKey, isGrandFinal = false) {
+      const m = state.matches[mKey];
+      if (!m) return '';
+      const tA = resolveSlot(m.teamA);
+      const tB = resolveSlot(m.teamB);
+      const aWin = m.scoreA > m.scoreB;
+      const bWin = m.scoreB > m.scoreA;
+
+      return `
+        <div id="card-${mKey}" class="${isGrandFinal ? 'gf-card' : 'match-card'} rounded-2xl overflow-hidden">
+          <div class="${isGrandFinal ? 'bg-amber-500/20 border-b border-amber-400/40' : 'bg-[#081d2c] border-b border-cyan-500/25'} px-3 py-1.5 text-center">
+            <span class="font-orbitron font-bold text-[11px] tracking-wider ${isGrandFinal ? 'text-amber-300' : 'text-cyan-300'}">${m.date}</span>
+          </div>
+          <div class="p-2.5 space-y-2">
+            <div class="match-row rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                ${tA.logo
+                  ? `<img src="${tA.logo}" class="w-6 h-6 rounded-full object-cover border border-cyan-400/50 bg-cyan-500/20 shrink-0" onerror="this.outerHTML='<span class=\\'w-6 h-6 rounded-full bg-cyan-400 shrink-0 inline-block\\'></span>'">`
+                  : `<span class="w-6 h-6 rounded-full ${tA.tag === '-' ? 'bg-slate-800 border border-slate-600' : 'bg-cyan-400 shadow-[0_0_8px_#00f0ff]'} shrink-0 inline-block"></span>`
+                }
+                <span class="font-orbitron font-bold text-xs sm:text-sm truncate ${aWin ? 'text-cyan-300' : 'text-white'}">${tA.tag}</span>
+              </div>
+              <span class="w-6 h-6 rounded flex items-center justify-center font-orbitron font-bold text-xs ${aWin ? 'score-box-win' : 'score-box'}">
+                ${m.scoreA}
+              </span>
+            </div>
+
+            <div class="match-row rounded-xl px-3 py-2 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                ${tB.logo
+                  ? `<img src="${tB.logo}" class="w-6 h-6 rounded-full object-cover border border-cyan-400/50 bg-cyan-500/20 shrink-0" onerror="this.outerHTML='<span class=\\'w-6 h-6 rounded-full bg-cyan-400 shrink-0 inline-block\\'></span>'">`
+                  : `<span class="w-6 h-6 rounded-full ${tB.tag === '-' ? 'bg-slate-800 border border-slate-600' : 'bg-cyan-400 shadow-[0_0_8px_#00f0ff]'} shrink-0 inline-block"></span>`
+                }
+                <span class="font-orbitron font-bold text-xs sm:text-sm truncate ${bWin ? 'text-cyan-300' : 'text-white'}">${tB.tag}</span>
+              </div>
+              <span class="w-6 h-6 rounded flex items-center justify-center font-orbitron font-bold text-xs ${bWin ? 'score-box-win' : 'score-box'}">
+                ${m.scoreB}
+              </span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBracket() {
+      ['M1','M2','M3','M4','M5','M6','M7','LB1','LB2','LB3','LB4','LB5','LB6'].forEach(k => {
+        const el = document.getElementById('match-slot-' + k);
+        if (el) el.innerHTML = renderMatchBox(k, false);
+      });
+      const gfEl = document.getElementById('match-slot-M9');
+      if (gfEl) gfEl.innerHTML = renderMatchBox('M9', true);
+
+      requestAnimationFrame(() => setTimeout(drawBracketLines, 40));
+    }
+
+    function drawBracketLines() {
+      const stage = document.getElementById('bracket-stage');
+      const svg = document.getElementById('bracket-lines-svg');
+      if (!stage || !svg || stage.offsetParent === null) return;
+
+      const stageRect = stage.getBoundingClientRect();
+      const scale = bracketZoom || 1;
+      const w = stage.offsetWidth;
+      const h = stage.offsetHeight;
+
+      svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      svg.innerHTML = '';
+
+      const getPorts = (key) => {
+        const el = document.getElementById('card-' + key);
+        if (!el) return null;
+        const r = el.getBoundingClientRect();
+        const left = (r.left - stageRect.left) / scale;
+        const right = (r.right - stageRect.left) / scale;
+        const top = (r.top - stageRect.top) / scale;
+        const height = r.height / scale;
+        return {
+          left,
+          right,
+          midY: top + height * 0.56,
+          topRowY: top + height * 0.42,
+          botRowY: top + height * 0.76
+        };
+      };
+
+      const addPath = (d) => {
+        const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('class', 'neon-connector-path');
+        svg.appendChild(path);
+      };
+
+      const connectPair = (topKey, botKey, targetKey) => {
+        const a = getPorts(topKey);
+        const b = getPorts(botKey);
+        const t = getPorts(targetKey);
+        if (!a || !b || !t) return;
+
+        const midX = a.right + (t.left - a.right) * 0.5;
+        addPath(`M ${a.right} ${a.midY} L ${midX} ${a.midY} L ${midX} ${b.midY} L ${b.right} ${b.midY}`);
+        addPath(`M ${midX} ${t.midY} L ${t.left} ${t.midY}`);
+      };
+
+      const connectSingle = (srcKey, targetKey, targetPort = 'midY') => {
+        const s = getPorts(srcKey);
+        const t = getPorts(targetKey);
+        if (!s || !t) return;
+        const ty = t[targetPort] || t.midY;
+        const midX = s.right + (t.left - s.right) * 0.5;
+        addPath(`M ${s.right} ${s.midY} L ${midX} ${s.midY} L ${midX} ${ty} L ${t.left} ${ty}`);
+      };
+
+      connectPair('M1', 'M2', 'M5');
+      connectPair('M3', 'M4', 'M6');
+      connectPair('M5', 'M6', 'M7');
+
+      connectPair('LB1', 'LB2', 'LB4');
+      connectSingle('LB3', 'LB5', 'botRowY');
+      connectPair('LB4', 'LB5', 'LB6');
+
+      connectPair('M7', 'LB6', 'M9');
+    }
+
+    window.addEventListener('resize', () => {
+      if (!document.getElementById('view-bracket').classList.contains('hidden')) {
+        drawBracketLines();
+      }
+    });
+
+    function syncActiveMatchAndCountdown() {
+      const activeKey = getActiveMatchKey();
+      const m = state.matches[activeKey] || state.matches.M1;
+      const tA = resolveSlot(m.teamA);
+      const tB = resolveSlot(m.teamB);
+
+      document.getElementById('cd-match-badge').textContent = `${activeKey} • ${m.name.toUpperCase()}`;
+      document.getElementById('cd-team-a').textContent = tA.tag;
+      document.getElementById('cd-team-b').textContent = tB.tag;
+      document.getElementById('cd-schedule-text').textContent = m.date;
+
+      document.getElementById('vote-label-a').textContent = tA.tag;
+      document.getElementById('vote-label-b').textContent = tB.tag;
+      document.getElementById('vote-btn-a').textContent = `👍 VOTE ${tA.tag}`;
+      document.getElementById('vote-btn-b').textContent = `👍 VOTE ${tB.tag}`;
+
+      const customTarget = state.nextMatch?.targetTime ? Date.parse(state.nextMatch.targetTime) : NaN;
+      const targetTs = !Number.isNaN(customTarget) ? customTarget : parseMatchDateToTimestamp(m.date);
+
+      if (!targetTs) {
+        ['cd-days', 'cd-hours', 'cd-mins', 'cd-secs'].forEach(id => {
+          document.getElementById(id).textContent = '00';
+        });
+        return;
+      }
+
+      const diff = Math.max(0, targetTs - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const min = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById('cd-days').textContent = String(d).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('cd-mins').textContent = String(min).padStart(2, '0');
+      document.getElementById('cd-secs').textContent = String(s).padStart(2, '0');
+    }
+
+    function renderBracketWidgets() {
+      const nm = state.nextMatch || DEFAULT_DATA.nextMatch;
+      const vA = Math.max(0, Number(nm.votesA) || 0);
+      const vB = Math.max(0, Number(nm.votesB) || 0);
+      const total = vA + vB;
+      const pctA = total === 0 ? 50 : Math.round((vA / total) * 100);
+      const pctB = total === 0 ? 50 : 100 - pctA;
+
+      document.getElementById('vote-total-badge').textContent = `${total} SUARA`;
+      document.getElementById('vote-pct-a').textContent = pctA + '%';
+      document.getElementById('vote-pct-b').textContent = pctB + '%';
+      document.getElementById('vote-bar-a').style.width = pctA + '%';
+      document.getElementById('vote-bar-b').style.width = pctB + '%';
+
+      syncActiveMatchAndCountdown();
+
+      const stats = state.funStats || DEFAULT_DATA.funStats;
+      document.getElementById('fun-stats-grid').innerHTML = stats.map(st => `
+        <div class="bg-[#030b12] border border-cyan-500/25 rounded-2xl p-4 space-y-1.5 hover:border-cyan-400/60 transition">
+          <div class="flex items-center gap-2 text-cyan-300 font-orbitron font-bold text-[10px] tracking-wider uppercase">
+            <span>${st.icon}</span>
+            <span>${st.title}</span>
+          </div>
+          <div class="font-orbitron font-black text-sm sm:text-base text-white">${st.value}</div>
+          <div class="text-[11px] text-slate-400 leading-snug">${st.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    function castVote(side) {
+      const activeKey = getActiveMatchKey();
+      const key = 'mdc_voted_' + activeKey;
+      if (localStorage.getItem(key)) {
+        showToast('Kamu sudah voting di match ini!');
+        return;
+      }
+      if (side === 'A') state.nextMatch.votesA = (state.nextMatch.votesA || 0) + 1;
+      else state.nextMatch.votesB = (state.nextMatch.votesB || 0) + 1;
+      localStorage.setItem(key, side);
+      saveState(false);
+      renderBracketWidgets();
+      showToast('Vote persenan tercatat!');
+    }
+
+    setInterval(syncActiveMatchAndCountdown, 1000);
+
+    function extractYouTubeId(url) {
+      if (!url) return '';
+      const trimmed = url.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      const m = trimmed.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|live\/|shorts\/))([a-zA-Z0-9_-]{11})/);
+      return m ? m[1] : '';
+    }
+
+    function renderBroadcastArena() {
+      const b = state.broadcast || DEFAULT_DATA.broadcast;
+      const section = document.getElementById('live-broadcast-section');
+      const iframe = document.getElementById('yt-live-iframe');
+
+      if (!b.liveActive) {
+        section.classList.add('hidden');
+        if (iframe) iframe.src = '';
+        return;
+      }
+
+      section.classList.remove('hidden');
+      document.getElementById('hud-teamA-name').textContent = b.hudTeamA || 'AE';
+      document.getElementById('hud-teamB-name').textContent = b.hudTeamB || 'ONIC';
+      document.getElementById('hud-stage-label').textContent = b.hudStage || 'UPPER QUARTER • GAME 1';
+      document.getElementById('broadcast-ticker-display').textContent = b.ticker || '';
+
+      const m = state.matches[getActiveMatchKey()];
+      if (m) {
+        document.getElementById('hud-scoreA').textContent = m.scoreA;
+        document.getElementById('hud-scoreB').textContent = m.scoreB;
+      }
+
+      const vidId = extractYouTubeId(b.youtubeUrl);
+      const placeholder = document.getElementById('yt-empty-placeholder');
+      if (vidId) {
+        const targetSrc = `https://www.youtube.com/embed/${vidId}?autoplay=0&rel=0`;
+        if (iframe.src !== targetSrc) iframe.src = targetSrc;
+        placeholder.classList.add('hidden');
+      } else {
+        iframe.src = '';
+        placeholder.classList.remove('hidden');
+      }
+
+      const shield = document.getElementById('minimap-shield-box');
+      if (b.shieldEnabled) {
+        shield.classList.remove('hidden');
+        shield.style.top = (b.shieldTop ?? 2) + '%';
+        shield.style.left = (b.shieldLeft ?? 1) + '%';
+        shield.style.width = (b.shieldWidth ?? 22) + '%';
+        shield.style.height = (b.shieldHeight ?? 34) + '%';
+      } else {
+        shield.classList.add('hidden');
+      }
+
+      const d = b.draft || DEFAULT_DATA.broadcast.draft;
+      document.getElementById('draft-blue-team').textContent = d.blueTeam || 'BLUE SIDE';
+      document.getElementById('draft-red-team').textContent = d.redTeam || 'RED SIDE';
+
+      document.getElementById('draft-blue-bans').innerHTML = (d.blueBans || []).slice(0, 5).map(hero => `
+        <span class="px-2 py-0.5 rounded bg-slate-900 border border-rose-500/40 text-[10px] font-bold text-rose-300 line-through">${hero}</span>
+      `).join('');
+
+      document.getElementById('draft-red-bans').innerHTML = (d.redBans || []).slice(0, 5).map(hero => `
+        <span class="px-2 py-0.5 rounded bg-slate-900 border border-rose-500/40 text-[10px] font-bold text-rose-300 line-through">${hero}</span>
+      `).join('');
+
+      document.getElementById('draft-blue-picks').innerHTML = (d.bluePicks || []).slice(0, 5).map((hero, idx) => `
+        <div class="bg-[#030b12] border border-cyan-400/50 rounded-xl p-2 text-center">
+          <div class="text-[9px] font-orbitron text-cyan-400">PICK ${idx + 1}</div>
+          <div class="font-orbitron font-extrabold text-[11px] sm:text-xs text-white truncate mt-0.5">${hero}</div>
+        </div>
+      `).join('');
+
+      document.getElementById('draft-red-picks').innerHTML = (d.redPicks || []).slice(0, 5).map((hero, idx) => `
+        <div class="bg-[#030b12] border border-rose-400/50 rounded-xl p-2 text-center">
+          <div class="text-[9px] font-orbitron text-rose-400">PICK ${idx + 1}</div>
+          <div class="font-orbitron font-extrabold text-[11px] sm:text-xs text-white truncate mt-0.5">${hero}</div>
+        </div>
+      `).join('');
+    }
+
+    function setBroadcastMode(mode) {
+      ['stream', 'draft', 'pause'].forEach(m => {
+        document.getElementById('broadcast-view-' + m).classList.add('hidden');
+        const btn = document.getElementById('bmode-' + m);
+        btn.className = 'px-3 py-1.5 rounded-lg font-orbitron font-bold text-[11px] bg-[#030b12] text-cyan-300 border border-cyan-400/40';
+      });
+      document.getElementById('broadcast-view-' + mode).classList.remove('hidden');
+      document.getElementById('bmode-' + mode).className = 'px-3 py-1.5 rounded-lg font-orbitron font-bold text-[11px] bg-cyan-400 text-slate-950';
+    }
+
+    function triggerBroadcastEvent(type) {
+      const overlay = document.getElementById('broadcast-event-overlay');
+      const box = document.getElementById('broadcast-event-box');
+      const b = state.broadcast || DEFAULT_DATA.broadcast;
+
+      if (type === 'VS') {
+        box.innerHTML = `
+          <div class="animate-broadcast-event space-y-2">
+            <div class="text-xs font-orbitron tracking-widest text-amber-300">ENTERING LAND OF DAWN</div>
+            <div class="font-orbitron font-black text-2xl sm:text-5xl text-white drop-shadow-[0_0_20px_rgba(0,240,255,0.8)]">
+              <span class="text-cyan-300">${b.draft?.blueTeam || 'BLUE'}</span>
+              <span class="mx-3 text-amber-400">VS</span>
+              <span class="text-rose-400">${b.draft?.redTeam || 'RED'}</span>
+            </div>
+          </div>
+        `;
+        setBroadcastMode('stream');
+      } else {
+        box.innerHTML = `
+          <div class="animate-broadcast-event">
+            <div class="font-orbitron font-black text-3xl sm:text-6xl text-amber-300 drop-shadow-[0_0_25px_rgba(251,191,36,0.9)]">
+              ${type}
+            </div>
+            <div class="font-rajdhani font-bold text-sm sm:text-lg text-cyan-200 tracking-widest mt-1">MDC TOURNAMENT HIGHLIGHT</div>
+          </div>
+        `;
+      }
+
+      overlay.classList.remove('hidden');
+      clearTimeout(window._evTimer);
+      window._evTimer = setTimeout(() => overlay.classList.add('hidden'), 3200);
+    }
+
+    function renderBeranda() {
+      document.getElementById('home-status').textContent = state.banner.status;
+      document.getElementById('home-season').textContent = state.banner.season;
+      document.getElementById('home-sub').textContent = state.banner.sub;
+      document.getElementById('home-prize').textContent = state.banner.prize;
+      document.getElementById('home-live-btn').href = state.banner.liveUrl || '#';
+
+      document.getElementById('stat-teams').textContent = state.teams.length;
+      document.getElementById('stat-players').textContent = state.fmvpPlayers.length;
+
+      let champ1Text = state.hallOfFame?.champ1?.trim();
+      let champ2Text = state.hallOfFame?.champ2?.trim();
+      const gf = state.matches.M9;
+      if (!champ1Text && gf && (gf.scoreA > 0 || gf.scoreB > 0) && gf.scoreA !== gf.scoreB) {
+        const winSlot = gf.scoreA > gf.scoreB ? resolveSlot(gf.teamA) : resolveSlot(gf.teamB);
+        champ1Text = `${winSlot.name} (${winSlot.tag})`;
+      }
+      if (!champ2Text && gf && (gf.scoreA > 0 || gf.scoreB > 0) && gf.scoreA !== gf.scoreB) {
+        const loseSlot = gf.scoreA > gf.scoreB ? resolveSlot(gf.teamB) : resolveSlot(gf.teamA);
+        champ2Text = `${loseSlot.name} (${loseSlot.tag})`;
+      }
+
+      document.getElementById('hof-champ1').textContent = champ1Text || 'Menunggu Grand Final';
+      document.getElementById('hof-champ2').textContent = champ2Text || 'Menunggu Grand Final';
+
+      const gfDone = isGrandFinalFinished();
+      const finishedBadge = document.getElementById('home-season-badge');
+      const statusPill = document.getElementById('hof-fmvp-status-pill');
+
+      if (gfDone) {
+        finishedBadge.classList.remove('hidden');
+        statusPill.textContent = 'RESMI DIUMUMKAN • SEMUA LANE';
+        statusPill.className = 'text-[10px] font-orbitron px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 w-fit';
+      } else {
+        finishedBadge.classList.add('hidden');
+        statusPill.textContent = 'MENUNGGU GRAND FINAL SELESAI';
+        statusPill.className = 'text-[10px] font-orbitron px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/40 w-fit';
+      }
+
+      const leadersHtml = LANE_CONFIG.map(lane => {
+        const list = state.fmvpPlayers
+          .filter(p => p.lane === lane.key)
+          .sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0));
+        const best = list[0];
+
+        if (!gfDone) {
+          return `
+            <div class="bg-[#061420]/80 border border-cyan-500/20 rounded-xl p-3.5 flex flex-col justify-between">
+              <div class="text-[10px] font-orbitron text-cyan-400 uppercase font-bold">${lane.icon} ${lane.label}</div>
+              <div class="font-orbitron font-bold text-xs text-amber-200/90 mt-2">Menunggu Grand Final</div>
+              <div class="text-[10px] text-slate-400 mt-1">FMVP lane diumumkan setelah Grand Final usai</div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="bg-gradient-to-b from-[#082032] to-[#030b12] border border-amber-400/45 rounded-xl p-3.5 shadow-[0_0_16px_rgba(251,191,36,0.1)]">
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-[10px] font-orbitron text-cyan-300 uppercase font-bold">${lane.icon} ${lane.label}</span>
+              <span class="text-[9px] font-orbitron px-1.5 py-0.2 rounded bg-amber-400/20 text-amber-300 border border-amber-400/40 font-bold">FMVP</span>
+            </div>
+            <div class="font-orbitron font-extrabold text-sm text-white truncate mt-1.5">${best ? best.name : '-'}</div>
+            <div class="flex items-center justify-between text-[11px] mt-1.5 pt-1.5 border-t border-cyan-500/15">
+              <span class="text-cyan-300 font-orbitron font-bold text-[10px]">${best ? best.teamTag : '-'}</span>
+              <span class="font-orbitron font-bold text-emerald-300">${best ? Number(best.rating).toFixed(2) : '0.00'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('hof-lane-leaders').innerHTML = leadersHtml;
+
+      renderBroadcastArena();
+    }
+
+    function renderTeams() {
+      const defaultLaneOrder = ['JUNGLER', 'EXP LANER', 'MID LANER', 'GOLD LANER', 'ROAMER'];
+
+      document.getElementById('teams-count-badge').textContent = `${state.teams.length} TIM TERDAFTAR`;
+      document.getElementById('teams-container').innerHTML = state.teams.map((t, tIdx) => `
+        <div class="team-cyber-card rounded-2xl flex flex-col justify-between">
+          <div class="team-watermark">${t.tag}</div>
+
+          <div class="bg-gradient-to-r from-[#0b273d] via-[#071b2b] to-[#05121d] p-4 border-b border-cyan-400/30 relative z-10">
+            <div class="flex items-center justify-between mb-2.5">
+              <span class="text-[10px] font-orbitron font-bold px-2.5 py-0.5 rounded-full bg-cyan-400/15 text-cyan-300 border border-cyan-400/40">
+                SEED #0${tIdx + 1}
+              </span>
+              <span class="text-[10px] font-orbitron text-slate-400 tracking-widest uppercase">
+                ${t.players.length} PLAYERS
+              </span>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <div class="w-12 h-12 rounded-xl p-0.5 bg-gradient-to-br from-cyan-300 to-cyan-600 shadow-[0_0_15px_rgba(0,240,255,0.45)] shrink-0">
+                <img src="${t.logo}" alt="${t.tag}" class="w-full h-full rounded-[10px] object-cover bg-[#030b12]"
+                     onerror="this.src='https://via.placeholder.com/48/030b12/00f0ff?text=${t.tag}'" />
+              </div>
+              <div class="min-w-0">
+                <div class="font-orbitron font-black text-sm text-cyan-300 tracking-wider">${t.tag}</div>
+                <div class="font-rajdhani font-bold text-base text-white truncate">${t.name}</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-3.5 space-y-2 relative z-10">
+            <div class="text-[10px] font-orbitron tracking-widest text-slate-400 uppercase px-1">ACTIVE ROSTER</div>
+            <ul class="space-y-1.5">
+              ${t.players.map((p, idx) => {
+                const isCap = p.toLowerCase() === (t.captain || '').toLowerCase();
+                const laneLabel = (Array.isArray(t.lanes) && t.lanes[idx])
+                  ? String(t.lanes[idx]).toUpperCase()
+                  : (defaultLaneOrder[idx] || `FLEX ${idx + 1}`);
+
+                return `
+                  <li class="${isCap ? 'bg-gradient-to-r from-amber-500/15 to-[#030b12] border-amber-400/50' : 'bg-[#030b12]/90 border-cyan-500/20'} border rounded-xl px-3 py-2 flex items-center justify-between gap-2 transition hover:border-cyan-400/60">
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <span class="w-5 h-5 rounded-md ${isCap ? 'bg-amber-400 text-slate-950' : 'bg-cyan-500/15 text-cyan-300 border border-cyan-500/30'} font-orbitron font-bold text-[10px] flex items-center justify-center shrink-0">
+                        ${idx + 1}
+                      </span>
+                      <span class="text-xs sm:text-sm font-semibold truncate ${isCap ? 'text-amber-200' : 'text-slate-100'}">${p}</span>
+                    </div>
+                    ${isCap
+                      ? `<span class="text-[9px] font-orbitron px-2 py-0.5 rounded bg-amber-400/20 text-amber-300 border border-amber-400/40 font-extrabold shrink-0">👑 CPT • ${laneLabel}</span>`
+                      : `<span class="text-[9px] font-orbitron px-1.5 py-0.5 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/25 shrink-0">${laneLabel}</span>`
+                    }
+                  </li>
+                `;
+              }).join('')}
+            </ul>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleLaneExpand(laneKey) {
+      laneExpandedState[laneKey] = !laneExpandedState[laneKey];
+      renderFmvpTab();
+    }
+
+    function renderFmvpTab() {
+      document.getElementById('fmvp-global-total').textContent = state.fmvpPlayers.length;
+
+      const html = LANE_CONFIG.map(lane => {
+        const playersInLane = state.fmvpPlayers
+          .filter(p => p.lane === lane.key)
+          .sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0));
+
+        const isExpanded = !!laneExpandedState[lane.key];
+        const limit = isExpanded ? playersInLane.length : Math.min(10, playersInLane.length);
+        const shown = playersInLane.slice(0, limit);
+
+        return `
+          <div class="mdc-panel rounded-2xl overflow-hidden flex flex-col justify-between">
+            <div>
+              <div class="bg-[#081d2c] px-4 py-3 border-b border-cyan-500/30 flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                  <span class="text-base">${lane.icon}</span>
+                  <h3 class="font-orbitron font-extrabold text-sm tracking-wider text-white">${lane.label}</h3>
+                </div>
+                <span class="text-[11px] font-orbitron px-2.5 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">
+                  ${playersInLane.length} Pemain
+                </span>
+              </div>
+
+              <div class="grid grid-cols-12 px-4 py-2 bg-[#030b12] border-b border-cyan-500/15 text-[10px] font-orbitron uppercase tracking-wider text-slate-400">
+                <div class="col-span-2 text-center">No</div>
+                <div class="col-span-7">Nama Pemain</div>
+                <div class="col-span-3 text-right">Rating</div>
+              </div>
+
+              <div class="divide-y divide-cyan-500/10">
+                ${shown.length === 0 ? `<div class="p-6 text-center text-xs text-slate-500">Belum ada pemain di lane ini.</div>` : ''}
+                ${shown.map((p, idx) => {
+                  const no = idx + 1;
+                  const isTop1 = no === 1;
+                  return `
+                    <div class="grid grid-cols-12 items-center px-4 py-2.5 ${isTop1 ? 'bg-cyan-500/12' : 'hover:bg-cyan-500/5'} transition">
+                      <div class="col-span-2 text-center">
+                        ${isTop1
+                          ? `<span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-amber-400 text-slate-950 font-orbitron font-black text-xs shadow">1</span>`
+                          : `<span class="font-orbitron font-bold text-xs text-slate-400">${no}</span>`
+                        }
+                      </div>
+                      <div class="col-span-7 min-w-0 pr-2">
+                        <div class="font-bold text-xs sm:text-sm text-white truncate flex items-center gap-1.5">
+                          <span>${p.name}</span>
+                          ${p.teamTag ? `<span class="text-[10px] font-orbitron px-1.5 py-0.2 rounded bg-slate-800 text-cyan-300 border border-cyan-500/20">${p.teamTag}</span>` : ''}
+                        </div>
+                      </div>
+                      <div class="col-span-3 text-right">
+                        <span class="font-orbitron font-extrabold text-xs sm:text-sm ${isTop1 ? 'text-amber-300' : 'text-cyan-300'}">
+                          ${Number(p.rating).toFixed(2)}
+                        </span>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            ${playersInLane.length > 10 ? `
+              <div class="p-3 bg-[#030b12] border-t border-cyan-500/20 text-center">
+                <button onclick="toggleLaneExpand('${lane.key}')"
+                        class="w-full py-2 rounded-xl text-xs font-orbitron font-bold tracking-wider bg-cyan-500/15 hover:bg-cyan-500/25 text-cyan-300 border border-cyan-400/40 transition">
+                  ${isExpanded ? 'Tampilkan Top 10 Saja ▲' : `Lihat Selengkapnya (${playersInLane.length} Pemain) ▼`}
+                </button>
+              </div>
+            ` : ''}
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('fmvp-lanes-grid').innerHTML = html;
+    }
+
+    function archiveCurrentSeason() {
+      const gf = state.matches.M9;
+      let c1 = state.hallOfFame?.champ1?.trim();
+      let c2 = state.hallOfFame?.champ2?.trim();
+      if (!c1 && gf && gf.scoreA !== gf.scoreB) {
+        const w = gf.scoreA > gf.scoreB ? resolveSlot(gf.teamA) : resolveSlot(gf.teamB);
+        c1 = `${w.name} (${w.tag})`;
+      }
+      if (!c2 && gf && gf.scoreA !== gf.scoreB) {
+        const l = gf.scoreA > gf.scoreB ? resolveSlot(gf.teamB) : resolveSlot(gf.teamA);
+        c2 = `${l.name} (${l.tag})`;
+      }
+
+      const laneFmvps = LANE_CONFIG.map(lane => {
+        const best = state.fmvpPlayers
+          .filter(p => p.lane === lane.key)
+          .sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0))[0];
+        return {
+          lane: lane.label,
+          name: best ? `${best.name} (${best.teamTag})` : '-',
+          rating: best ? Number(best.rating).toFixed(2) : '0.00'
+        };
+      });
+
+      const snapshotMatches = Object.entries(state.matches).map(([k, m]) => ({
+        key: k,
+        name: m.name,
+        teamA: resolveSlot(m.teamA).tag,
+        teamB: resolveSlot(m.teamB).tag,
+        scoreA: m.scoreA,
+        scoreB: m.scoreB,
+        date: m.date
+      }));
+
+      state.archives = state.archives || [];
+      state.archives.unshift({
+        id: 'ARC_' + Date.now(),
+        seasonTitle: state.banner.season,
+        subTitle: state.banner.sub,
+        champ1: c1 || 'Belum Ditentukan',
+        champ2: c2 || 'Belum Ditentukan',
+        laneFmvps,
+        savedAt: new Date().toLocaleDateString('id-ID'),
+        matches: snapshotMatches
+      });
+
+      saveState(false);
+      renderArchives();
+      showToast(`${state.banner.season} masuk ke Arsip!`);
+    }
+
+    function deleteArchive(id) {
+      if (!confirm('Hapus arsip season ini?')) return;
+      state.archives = (state.archives || []).filter(a => a.id !== id);
+      saveState();
+      renderArchives();
+    }
+
+    function renderArchives() {
+      const list = state.archives || [];
+      document.getElementById('archive-count-badge').textContent = `${list.length} SEASON TERSIMPAN`;
+      const container = document.getElementById('archive-list-container');
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="mdc-panel rounded-2xl p-8 text-center space-y-2">
+            <div class="text-2xl">📂</div>
+            <div class="font-orbitron font-bold text-sm text-white">BELUM ADA SEASON YANG DIARSIPKAN</div>
+            <p class="text-xs text-slate-400">Saat turnamen Season 1 selesai, klik tombol <strong>Arsipkan Season Ini</strong> di tab Admin PIN untuk menyimpan riwayat juara, FMVP semua lane, & skor bracket di sini.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map(arc => `
+        <div class="mdc-panel rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cyan-500/20 pb-3">
+            <div>
+              <h3 class="font-orbitron font-black text-base sm:text-lg text-cyan-300">${arc.seasonTitle}</h3>
+              <p class="text-xs text-slate-400">${arc.subTitle} • Diarsipkan ${arc.savedAt}</p>
+            </div>
+            ${adminUnlocked ? `<button onclick="deleteArchive('${arc.id}')" class="px-3 py-1 rounded-lg bg-rose-950 text-rose-300 border border-rose-500/40 text-xs font-bold">Hapus Arsip</button>` : ''}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="bg-[#030b12] border border-amber-400/40 rounded-xl p-3.5">
+              <div class="text-[10px] font-orbitron text-amber-300">🥇 JUARA 1</div>
+              <div class="font-orbitron font-bold text-sm text-white mt-1">${arc.champ1}</div>
+            </div>
+            <div class="bg-[#030b12] border border-cyan-400/40 rounded-xl p-3.5">
+              <div class="text-[10px] font-orbitron text-cyan-300">🥈 JUARA 2</div>
+              <div class="font-orbitron font-bold text-sm text-white mt-1">${arc.champ2}</div>
+            </div>
+          </div>
+
+          ${Array.isArray(arc.laneFmvps) && arc.laneFmvps.length > 0 ? `
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+              ${arc.laneFmvps.map(lf => `
+                <div class="bg-[#030b12] border border-emerald-400/35 rounded-xl p-3">
+                  <div class="text-[10px] font-orbitron text-emerald-300">👑 ${lf.lane}</div>
+                  <div class="font-orbitron font-bold text-xs text-white truncate mt-1">${lf.name}</div>
+                  <div class="text-[10px] text-amber-300 font-orbitron mt-0.5">Rating ${lf.rating}</div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <details class="bg-[#030b12] border border-cyan-500/20 rounded-xl p-3">
+            <summary class="cursor-pointer font-orbitron font-bold text-xs text-cyan-300">📋 Lihat Rekap Skor Seluruh Bracket (${arc.matches.length} Match)</summary>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2 mt-3">
+              ${arc.matches.map(m => `
+                <div class="px-3 py-2 rounded-lg bg-[#061420] border border-cyan-500/15 flex items-center justify-between text-xs">
+                  <span class="text-slate-400 font-orbitron text-[10px]">${m.key}</span>
+                  <span class="font-bold text-white">${m.teamA} <span class="text-cyan-300">${m.scoreA} - ${m.scoreB}</span> ${m.teamB}</span>
+                </div>
+              `).join('')}
+            </div>
+          </details>
+        </div>
+      `).join('');
+    }
+
+    function unlockAdmin() {
+      const val = document.getElementById('admin-pin-input').value.trim();
+      if (val === (state.adminPin || '1234')) {
+        adminUnlocked = true;
+        document.getElementById('admin-lock-box').classList.add('hidden');
+        document.getElementById('admin-dashboard').classList.remove('hidden');
+        document.getElementById('admin-pin-error').classList.add('hidden');
+        renderAdminAll();
+      } else {
+        document.getElementById('admin-pin-error').classList.remove('hidden');
+      }
+    }
+
+    function lockAdmin() {
+      adminUnlocked = false;
+      document.getElementById('admin-pin-input').value = '';
+      document.getElementById('admin-lock-box').classList.remove('hidden');
+      document.getElementById('admin-dashboard').classList.add('hidden');
+    }
+
+    function switchAdminSub(sub) {
+      document.querySelectorAll('.admin-sub-panel').forEach(el => el.classList.add('hidden'));
+      document.getElementById('admin-panel-' + sub).classList.remove('hidden');
+
+      document.querySelectorAll('.asub-btn').forEach(btn => {
+        btn.className = 'asub-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-[#030b12] text-slate-300 border border-cyan-500/20';
+      });
+      document.getElementById('asub-' + sub).className = 'asub-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-cyan-400 text-slate-950';
+    }
+
+    function renderAdminAll() {
+      renderAdminFmvpEditor();
+      renderAdminMatches();
+      renderAdminBroadcast();
+      renderAdminTeams();
+      renderAdminGeneral();
+    }
+
+    function renderAdminFmvpEditor() {
+      const html = LANE_CONFIG.map(lane => {
+        const players = state.fmvpPlayers
+          .filter(p => p.lane === lane.key)
+          .sort((a, b) => (parseFloat(b.rating) || 0) - (parseFloat(a.rating) || 0));
+
+        return `
+          <div class="mdc-panel rounded-2xl overflow-hidden">
+            <div class="bg-[#081d2c] px-4 py-3 border-b border-cyan-500/30 flex items-center justify-between gap-2">
+              <div class="font-orbitron font-bold text-xs sm:text-sm text-white">
+                ${lane.icon} ${lane.label} <span class="text-cyan-300">(${players.length} Slot)</span>
+              </div>
+              <button onclick="addSlotToLane('${lane.key}')"
+                      class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-orbitron font-bold text-[11px] transition">
+                + Tambah Slot
+              </button>
+            </div>
+
+            <div class="p-3 space-y-2 max-h-[430px] overflow-y-auto">
+              ${players.map((p, idx) => `
+                <div class="bg-[#030b12] border border-cyan-500/20 rounded-xl p-2 flex items-center gap-2">
+                  <span class="w-6 text-center font-orbitron font-bold text-xs ${idx === 0 ? 'text-amber-300' : 'text-slate-400'}">
+                    #${idx + 1}
+                  </span>
+                  <input type="text" value="${p.name}" onchange="editFmvpPlayer('${p.id}', 'name', this.value)"
+                         placeholder="Nama Pemain"
+                         class="flex-1 min-w-0 bg-[#061420] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white focus:border-cyan-400 focus:outline-none" />
+                  <input type="text" value="${p.teamTag || ''}" onchange="editFmvpPlayer('${p.id}', 'teamTag', this.value.toUpperCase())"
+                         placeholder="Tim"
+                         class="w-14 bg-[#061420] border border-slate-700 rounded-lg px-2 py-1.5 text-center font-orbitron text-[11px] text-cyan-300 uppercase focus:border-cyan-400 focus:outline-none" />
+                  <div class="flex items-center gap-1 shrink-0">
+                    <button onclick="stepFmvpRating('${p.id}', -0.1)" class="w-6 h-6 rounded bg-slate-800 hover:bg-rose-600 text-white font-bold text-xs">-</button>
+                    <input type="number" step="0.01" value="${p.rating}" onchange="editFmvpPlayer('${p.id}', 'rating', parseFloat(this.value) || 0)"
+                           class="w-16 text-center bg-[#061420] border border-cyan-400/40 rounded-lg py-1 font-orbitron font-bold text-xs text-amber-300 focus:outline-none" />
+                    <button onclick="stepFmvpRating('${p.id}', 0.1)" class="w-6 h-6 rounded bg-slate-800 hover:bg-emerald-600 text-white font-bold text-xs">+</button>
+                  </div>
+                  <button onclick="removeFmvpPlayer('${p.id}')" title="Hapus slot" class="px-2 py-1 rounded bg-rose-950/80 text-rose-300 hover:bg-rose-600 hover:text-white text-xs">✕</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('admin-fmvp-lanes-editor').innerHTML = html;
+    }
+
+    function addSlotToLane(laneKey) {
+      state.fmvpPlayers.push({
+        id: 'PL_' + Date.now() + '_' + Math.floor(Math.random() * 999),
+        name: 'Player Baru',
+        teamTag: 'MDC',
+        lane: laneKey,
+        rating: 7.00
+      });
+      saveState();
+      renderAdminFmvpEditor();
+      renderFmvpTab();
+      renderBeranda();
+    }
+
+    function editFmvpPlayer(id, field, value) {
+      const p = state.fmvpPlayers.find(item => item.id === id);
+      if (!p) return;
+      p[field] = value;
+      saveState();
+      renderAdminFmvpEditor();
+      renderFmvpTab();
+      renderBeranda();
+    }
+
+    function stepFmvpRating(id, delta) {
+      const p = state.fmvpPlayers.find(item => item.id === id);
+      if (!p) return;
+      p.rating = Number(Math.max(0, (parseFloat(p.rating) || 0) + delta).toFixed(2));
+      saveState();
+      renderAdminFmvpEditor();
+      renderFmvpTab();
+      renderBeranda();
+    }
+
+    function removeFmvpPlayer(id) {
+      state.fmvpPlayers = state.fmvpPlayers.filter(item => item.id !== id);
+      saveState();
+      renderAdminFmvpEditor();
+      renderFmvpTab();
+      renderBeranda();
+    }
+
+    function resetFmvpDefault() {
+      if (confirm('Kembalikan daftar FMVP ke 40 pemain awal (8 per lane)?')) {
+        state.fmvpPlayers = JSON.parse(JSON.stringify(DEFAULT_DATA.fmvpPlayers));
+        saveState();
+        renderAdminFmvpEditor();
+        renderFmvpTab();
+        renderBeranda();
+      }
+    }
+
+    function renderAdminMatches() {
+      const nm = state.nextMatch || DEFAULT_DATA.nextMatch;
+      const sel = document.getElementById('cfg-next-match');
+      sel.innerHTML = Object.entries(state.matches).map(([k, m]) =>
+        `<option value="${k}" ${nm.matchKey === k ? 'selected' : ''}>${k} — ${m.name}</option>`
+      ).join('');
+      document.getElementById('cfg-next-time').value = nm.targetTime || '';
+      document.getElementById('cfg-vote-a').value = nm.votesA ?? 64;
+      document.getElementById('cfg-vote-b').value = nm.votesB ?? 36;
+
+      const stats = state.funStats || DEFAULT_DATA.funStats;
+      document.getElementById('admin-funstats-editor').innerHTML = stats.map((st, idx) => `
+        <div class="grid grid-cols-12 gap-1.5 bg-[#030b12] border border-cyan-500/20 rounded-xl p-2">
+          <input type="text" value="${st.title}" onchange="editFunStat(${idx}, 'title', this.value)" class="col-span-4 bg-[#061420] border border-slate-700 rounded px-2 py-1 text-[11px] text-cyan-300 font-bold" />
+          <input type="text" value="${st.value}" onchange="editFunStat(${idx}, 'value', this.value)" class="col-span-4 bg-[#061420] border border-slate-700 rounded px-2 py-1 text-[11px] text-white font-bold" />
+          <input type="text" value="${st.desc}" onchange="editFunStat(${idx}, 'desc', this.value)" class="col-span-4 bg-[#061420] border border-slate-700 rounded px-2 py-1 text-[11px] text-slate-300" />
+        </div>
+      `).join('');
+
+      document.getElementById('admin-matches-grid').innerHTML = Object.entries(state.matches).map(([key, m]) => `
+        <div class="bg-[#030b12] border border-cyan-500/25 rounded-xl p-3.5 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-orbitron font-bold text-xs text-cyan-300">${key} — ${m.name}</span>
+            <input type="text" value="${m.date}" onchange="editMatch('${key}', 'date', this.value)"
+                   class="bg-[#061420] border border-slate-700 rounded px-2 py-0.5 text-[11px] text-slate-300 w-36 text-right" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">${resolveSlot(m.teamA).tag} (${resolveSlot(m.teamA).name})</label>
+              <input type="number" min="0" value="${m.scoreA}" onchange="editMatch('${key}', 'scoreA', parseInt(this.value) || 0)"
+                     class="w-full bg-[#061420] border border-cyan-500/30 rounded-lg px-2.5 py-1.5 font-orbitron font-bold text-sm text-cyan-300" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-slate-400 mb-1">${resolveSlot(m.teamB).tag} (${resolveSlot(m.teamB).name})</label>
+              <input type="number" min="0" value="${m.scoreB}" onchange="editMatch('${key}', 'scoreB', parseInt(this.value) || 0)"
+                     class="w-full bg-[#061420] border border-cyan-500/30 rounded-lg px-2.5 py-1.5 font-orbitron font-bold text-sm text-cyan-300" />
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateNextMatchConfig(field, val) {
+      state.nextMatch[field] = val;
+      saveState();
+      renderBracketWidgets();
+      syncActiveMatchAndCountdown();
+      renderBroadcastArena();
+    }
+
+    function updateVoteCount(field, val) {
+      state.nextMatch[field] = val;
+      saveState();
+      renderBracketWidgets();
+    }
+
+    function editFunStat(idx, field, val) {
+      state.funStats[idx][field] = val;
+      saveState();
+      renderBracketWidgets();
+    }
+
+    function editMatch(key, field, value) {
+      state.matches[key][field] = value;
+      saveState();
+      renderBracket();
+      renderBracketWidgets();
+      syncActiveMatchAndCountdown();
+      renderBeranda();
+    }
+
+    function renderAdminBroadcast() {
+      const b = state.broadcast || DEFAULT_DATA.broadcast;
+      document.getElementById('cfg-live-active').checked = !!b.liveActive;
+      document.getElementById('cfg-yt-url').value = b.youtubeUrl || '';
+      document.getElementById('cfg-shield-on').checked = !!b.shieldEnabled;
+      document.getElementById('cfg-shield-top').value = b.shieldTop ?? 2;
+      document.getElementById('cfg-shield-left').value = b.shieldLeft ?? 1;
+      document.getElementById('cfg-shield-w').value = b.shieldWidth ?? 22;
+      document.getElementById('cfg-shield-h').value = b.shieldHeight ?? 34;
+      document.getElementById('lbl-shield-top').textContent = b.shieldTop ?? 2;
+      document.getElementById('lbl-shield-left').textContent = b.shieldLeft ?? 1;
+      document.getElementById('lbl-shield-w').textContent = b.shieldWidth ?? 22;
+      document.getElementById('lbl-shield-h').textContent = b.shieldHeight ?? 34;
+      document.getElementById('cfg-ticker').value = b.ticker || '';
+      document.getElementById('cfg-hud-a').value = b.hudTeamA || 'AE';
+      document.getElementById('cfg-hud-b').value = b.hudTeamB || 'ONIC';
+      document.getElementById('cfg-hud-stage').value = b.hudStage || '';
+
+      const d = b.draft || DEFAULT_DATA.broadcast.draft;
+      document.getElementById('cfg-draft-blue-name').value = d.blueTeam || '';
+      document.getElementById('cfg-draft-blue-bans').value = (d.blueBans || []).join(', ');
+      document.getElementById('cfg-draft-blue-picks').value = (d.bluePicks || []).join(', ');
+      document.getElementById('cfg-draft-red-name').value = d.redTeam || '';
+      document.getElementById('cfg-draft-red-bans').value = (d.redBans || []).join(', ');
+      document.getElementById('cfg-draft-red-picks').value = (d.redPicks || []).join(', ');
+    }
+
+    function updateBroadcast(field, val) {
+      state.broadcast[field] = val;
+      if (field === 'shieldTop') document.getElementById('lbl-shield-top').textContent = val;
+      if (field === 'shieldLeft') document.getElementById('lbl-shield-left').textContent = val;
+      if (field === 'shieldWidth') document.getElementById('lbl-shield-w').textContent = val;
+      if (field === 'shieldHeight') document.getElementById('lbl-shield-h').textContent = val;
+      saveState(false);
+      renderBroadcastArena();
+    }
+
+    function updateDraft(field, val) {
+      state.broadcast.draft[field] = val;
+      saveState();
+      renderBroadcastArena();
+    }
+
+    function updateDraftCsv(field, csv) {
+      state.broadcast.draft[field] = csv.split(',').map(s => s.trim()).filter(Boolean);
+      saveState();
+      renderBroadcastArena();
+    }
+
+    function renderAdminTeams() {
+      document.getElementById('admin-teams-grid').innerHTML = state.teams.map((t, idx) => `
+        <div class="bg-[#030b12] border border-cyan-500/25 rounded-xl p-3.5 space-y-2">
+          <div class="grid grid-cols-3 gap-2">
+            <input type="text" value="${t.tag}" onchange="editTeam(${idx}, 'tag', this.value)" class="bg-[#061420] border border-slate-700 rounded-lg px-2.5 py-1.5 font-orbitron text-xs text-cyan-300" />
+            <input type="text" value="${t.name}" onchange="editTeam(${idx}, 'name', this.value)" class="col-span-2 bg-[#061420] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-1">Kapten Tim</label>
+            <input type="text" value="${t.captain || ''}" onchange="editTeam(${idx}, 'captain', this.value)" class="w-full bg-[#061420] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-amber-300" />
+          </div>
+          <div>
+            <label class="block text-[10px] text-slate-400 mb-1">Roster (urutan: Jungler, EXP, Mid, Gold, Roamer)</label>
+            <input type="text" value="${t.players.join(', ')}" onchange="editTeamPlayers(${idx}, this.value)" class="w-full bg-[#061420] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-200" />
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function editTeam(idx, field, val) {
+      state.teams[idx][field] = val;
+      saveState();
+      renderTeams();
+      renderBracket();
+    }
+
+    function editTeamPlayers(idx, csv) {
+      state.teams[idx].players = csv.split(',').map(s => s.trim()).filter(Boolean);
+      saveState();
+      renderTeams();
+    }
+
+    function renderAdminGeneral() {
+      document.getElementById('cfg-season-finished').checked = !!state.seasonFinished;
+      document.getElementById('cfg-season').value = state.banner.season;
+      document.getElementById('cfg-sub').value = state.banner.sub;
+      document.getElementById('cfg-status').value = state.banner.status;
+      document.getElementById('cfg-prize').value = state.banner.prize;
+      document.getElementById('cfg-liveUrl').value = state.banner.liveUrl;
+      document.getElementById('cfg-champ1').value = state.hallOfFame?.champ1 || '';
+      document.getElementById('cfg-champ2').value = state.hallOfFame?.champ2 || '';
+      document.getElementById('current-pin-display').textContent = state.adminPin || '1234';
+    }
+
+    function toggleSeasonFinished(checked) {
+      state.seasonFinished = checked;
+      saveState();
+      renderBeranda();
+    }
+
+    function updateBanner(field, val) {
+      state.banner[field] = val;
+      saveState();
+      renderBeranda();
+      renderBracket();
+    }
+
+    function updateHallOfFame(field, val) {
+      if (!state.hallOfFame) state.hallOfFame = {};
+      state.hallOfFame[field] = val;
+      saveState();
+      renderBeranda();
+    }
+
+    function changeAdminPin() {
+      const np = document.getElementById('new-pin-input').value.trim();
+      if (!np) return;
+      state.adminPin = np;
+      document.getElementById('new-pin-input').value = '';
+      document.getElementById('current-pin-display').textContent = np;
+      saveState();
+    }
+
+    function exportJson() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'MDC_Tournament_Data.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('JSON diunduh!');
+    }
+
+    function importJson(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const data = JSON.parse(ev.target.result);
+          if (!data.fmvpPlayers) data.fmvpPlayers = DEFAULT_DATA.fmvpPlayers;
+          if (!data.hallOfFame) data.hallOfFame = { champ1: "", champ2: "" };
+          if (!data.adminPin) data.adminPin = "1234";
+          if (!data.nextMatch) data.nextMatch = JSON.parse(JSON.stringify(DEFAULT_DATA.nextMatch));
+          if (!data.funStats) data.funStats = JSON.parse(JSON.stringify(DEFAULT_DATA.funStats));
+          if (!data.broadcast) data.broadcast = JSON.parse(JSON.stringify(DEFAULT_DATA.broadcast));
+          if (typeof data.broadcast.liveActive === 'undefined') data.broadcast.liveActive = false;
+          if (!data.archives) data.archives = [];
+          state = data;
+          saveState(false);
+          renderBeranda();
+          renderBracket();
+          renderBracketWidgets();
+          renderTeams();
+          renderFmvpTab();
+          renderArchives();
+          if (adminUnlocked) renderAdminAll();
+          showToast('JSON berhasil dimuat!');
+        } catch (err) {
+          alert('File JSON tidak valid.');
+        }
+      };
+      r.readAsText(f);
+    }
+
+    // Init
+    renderBeranda();
+    renderBracket();
+    renderBracketWidgets();
+    renderTeams();
+    renderFmvpTab();
+    renderArchives();
+  </script>
+</body>
+  </html>
