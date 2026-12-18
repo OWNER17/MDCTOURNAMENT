@@ -152,6 +152,17 @@
       box-shadow: 0 0 12px rgba(0, 240, 255, 0.75);
     }
 
+    @keyframes flamePulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px #ff7b00); }
+      50% { transform: scale(1.12); filter: drop-shadow(0 0 12px #ffae00); }
+    }
+    .winstreak-badge {
+      background: linear-gradient(135deg, #ff5100 0%, #ffb700 100%);
+      color: #020b12;
+      box-shadow: 0 0 10px rgba(255, 123, 0, 0.7);
+      animation: flamePulse 1.4s ease-in-out infinite;
+    }
+
     .neon-connector-path {
       fill: none;
       stroke: #00f0ff;
@@ -307,7 +318,7 @@
         </div>
       </div>
 
-      <!-- ==================== BLOK LIVE & DRAFT (MUNCUL JIKA DIAKTIFKAN DI ADMIN) ==================== -->
+      <!-- ==================== BLOK LIVE & DRAFT ==================== -->
       <div id="live-broadcast-section" class="hidden mdc-panel rounded-2xl p-4 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cyan-500/20 pb-3">
           <div class="flex items-center gap-2.5">
@@ -574,7 +585,6 @@
           </div>
         </div>
 
-        <!-- FMVP SEMUA LANE (MUNCUL LENGKAP SETELAH GRAND FINAL SELESAI) -->
         <div class="bg-[#030b12]/80 border border-cyan-500/25 rounded-2xl p-4 space-y-3">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div class="text-xs font-orbitron tracking-wider text-amber-300 uppercase font-bold">
@@ -592,7 +602,6 @@
     <!-- ==================== TAB 2: BRACKET ==================== -->
     <section id="view-bracket" class="view-section hidden space-y-5">
 
-      <!-- PANEL ATAS BRACKET: COUNTDOWN MATCH TERDEKAT & VOTING PERSENAN -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div class="mdc-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
           <div class="flex items-center justify-between gap-2">
@@ -657,7 +666,6 @@
         </div>
       </div>
 
-      <!-- Bar Kontrol Geser & Zoom -->
       <div class="mdc-panel rounded-2xl px-4 py-3 flex items-center justify-between gap-3">
         <div class="text-xs text-cyan-200 flex items-center gap-2 font-medium">
           <span>👉</span>
@@ -670,7 +678,6 @@
         </div>
       </div>
 
-      <!-- Bagan Bracket 4 Kolom -->
       <div class="swipe-x pb-4">
         <div id="bracket-zoom-wrapper" class="origin-top-left transition-transform duration-200 min-w-[1260px]">
           <div id="bracket-stage" class="mdc-panel rounded-2xl p-6 relative">
@@ -764,7 +771,6 @@
         </div>
       </div>
 
-      <!-- PANEL BAWAH BRACKET: FUN STATS ASRAMA -->
       <div class="mdc-panel rounded-2xl p-5 sm:p-6 space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-cyan-500/20 pb-3">
           <div>
@@ -846,7 +852,7 @@
           🔐
         </div>
         <h2 class="font-orbitron font-bold text-lg text-white">ADMIN PANEL TERKUNCI</h2>
-        <p class="text-xs text-slate-400">Masukkan PIN Admin untuk mengedit rating FMVP, skor bracket, live broadcast, atau arsip season. <strong class="text-cyan-300"></strong>)</p>
+        <p class="text-xs text-slate-400">Masukkan PIN Admin untuk mengedit rating FMVP, skor bracket, live broadcast, atau arsip season.</p>
         <div class="flex gap-2">
           <input type="password" id="admin-pin-input" placeholder="Masukkan PIN..." onkeydown="if(event.key==='Enter') unlockAdmin()"
                  class="flex-1 bg-[#030b12] border border-cyan-500/40 rounded-xl px-4 py-2.5 text-center font-orbitron text-sm text-white focus:outline-none focus:border-cyan-300" />
@@ -888,7 +894,7 @@
               <p class="text-xs text-slate-400">Ubah nama atau rating pemain—posisi otomatis terurut dari rating terbesar di No. 1.</p>
             </div>
             <button onclick="resetFmvpDefault()" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-950/80 border border-rose-500/40 text-rose-300 hover:bg-rose-900 shrink-0">
-              ↺ Reset 40 Slot Awal
+              ↺ Kosongkan Semua Slot
             </button>
           </div>
           <div id="admin-fmvp-lanes-editor" class="grid grid-cols-1 lg:grid-cols-2 gap-5"></div>
@@ -1016,7 +1022,7 @@
 
         <div id="admin-panel-teams" class="admin-sub-panel hidden">
           <div class="mdc-panel rounded-2xl p-4 sm:p-5">
-            <h3 class="font-orbitron font-bold text-sm sm:text-base text-cyan-300 mb-4">EDIT NAMA TIM, KAPTEN & ROSTER</h3>
+            <h3 class="font-orbitron font-bold text-sm sm:text-base text-cyan-300 mb-4">EDIT NAMA TIM, LOGO, KAPTEN & ROSTER</h3>
             <div id="admin-teams-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
           </div>
         </div>
@@ -1285,6 +1291,46 @@
       window._t = setTimeout(() => t.classList.add('hidden'), 1800);
     }
 
+    function isVideoUrl(url) {
+      if (!url) return false;
+      const u = String(url).trim().toLowerCase();
+      return u.startsWith('data:video/') || /\.(mp4|webm|ogg|mov)(\?.*)?$/.test(u);
+    }
+
+    function renderLogoMedia(url, tag, imgClass, fallbackDotClass) {
+      if (!url) {
+        return `<span class="w-6 h-6 rounded-full ${fallbackDotClass} shrink-0 inline-block"></span>`;
+      }
+      if (isVideoUrl(url)) {
+        return `<video src="${url}" autoplay loop muted playsinline class="${imgClass}"></video>`;
+      }
+      return `<img src="${url}" alt="${tag || ''}" class="${imgClass}" onerror="this.outerHTML='<span class=\\'w-6 h-6 rounded-full bg-cyan-400 shrink-0 inline-block\\'></span>'">`;
+    }
+
+    function renderTeamCardLogo(url, tag) {
+      if (isVideoUrl(url)) {
+        return `<video src="${url}" autoplay loop muted playsinline class="w-full h-full rounded-[10px] object-cover bg-[#030b12]"></video>`;
+      }
+      const safeSrc = url || `https://via.placeholder.com/48/030b12/00f0ff?text=${encodeURIComponent(tag || 'MDC')}`;
+      return `<img src="${safeSrc}" alt="${tag || ''}" class="w-full h-full rounded-[10px] object-cover bg-[#030b12]" onerror="this.src='https://via.placeholder.com/48/030b12/00f0ff?text=${encodeURIComponent(tag || 'MDC')}'" />`;
+    }
+
+    function getTeamWinStreaks() {
+      const streaks = {};
+      const order = ['M1','M2','M3','M4','M5','M6','M7','LB1','LB2','LB3','LB4','LB5','LB6','M9'];
+      order.forEach(k => {
+        const m = state.matches[k];
+        if (!m || m.scoreA === m.scoreB || (m.scoreA === 0 && m.scoreB === 0)) return;
+        const tA = resolveSlot(m.teamA);
+        const tB = resolveSlot(m.teamB);
+        const winnerId = m.scoreA > m.scoreB ? tA.id : tB.id;
+        const loserId  = m.scoreA > m.scoreB ? tB.id : tA.id;
+        if (winnerId && winnerId !== '-') streaks[winnerId] = (streaks[winnerId] || 0) + 1;
+        if (loserId && loserId !== '-') streaks[loserId] = 0;
+      });
+      return streaks;
+    }
+
     function switchTab(tab) {
       currentTab = tab;
       document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
@@ -1418,9 +1464,7 @@
 
     function parseMatchDateToTimestamp(dateStr) {
       if (!dateStr) return null;
-
       const clean = dateStr.trim().toUpperCase();
-
       const monthMap = {
         JAN: 0, JANUARI: 0, JANUARY: 0,
         FEB: 1, FEBRUARI: 1, FEBRUARY: 1,
@@ -1435,28 +1479,22 @@
         NOV: 10, NOVEMBER: 10,
         DES: 11, DESEMBER: 11, DEC: 11, DECEMBER: 11
       };
-
       const match = clean.match(/(\d{1,2})\s+([A-Z]+)(?:\s+(\d{4}))?\s*-\s*(\d{1,2}):(\d{2})/);
       if (!match) {
         const isoTest = Date.parse(dateStr);
         return Number.isNaN(isoTest) ? null : isoTest;
       }
-
       const day = parseInt(match[1], 10);
       const month = monthMap[match[2]];
       const year = match[3] ? parseInt(match[3], 10) : new Date().getFullYear();
       const hour = parseInt(match[4], 10);
       const minute = parseInt(match[5], 10);
-
       if (month === undefined) return null;
-
       const now = new Date();
       let target = new Date(year, month, day, hour, minute, 0, 0);
-
       if (!match[3] && target.getTime() < now.getTime()) {
         target = new Date(year + 1, month, day, hour, minute, 0, 0);
       }
-
       return target.getTime();
     }
 
@@ -1473,6 +1511,9 @@
       const tB = resolveSlot(m.teamB);
       const aWin = m.scoreA > m.scoreB;
       const bWin = m.scoreB > m.scoreA;
+      const streaks = getTeamWinStreaks();
+      const wsA = (tA.id && streaks[tA.id] >= 2) ? `<span class="winstreak-badge text-[9px] font-orbitron font-black px-1.5 py-0.5 rounded-full shrink-0" title="Win Streak ${streaks[tA.id]}">🔥${streaks[tA.id]}</span>` : '';
+      const wsB = (tB.id && streaks[tB.id] >= 2) ? `<span class="winstreak-badge text-[9px] font-orbitron font-black px-1.5 py-0.5 rounded-full shrink-0" title="Win Streak ${streaks[tB.id]}">🔥${streaks[tB.id]}</span>` : '';
 
       return `
         <div id="card-${mKey}" class="${isGrandFinal ? 'gf-card' : 'match-card'} rounded-2xl overflow-hidden">
@@ -1482,11 +1523,9 @@
           <div class="p-2.5 space-y-2">
             <div class="match-row rounded-xl px-3 py-2 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
-                ${tA.logo
-                  ? `<img src="${tA.logo}" class="w-6 h-6 rounded-full object-cover border border-cyan-400/50 bg-cyan-500/20 shrink-0" onerror="this.outerHTML='<span class=\\'w-6 h-6 rounded-full bg-cyan-400 shrink-0 inline-block\\'></span>'">`
-                  : `<span class="w-6 h-6 rounded-full ${tA.tag === '-' ? 'bg-slate-800 border border-slate-600' : 'bg-cyan-400 shadow-[0_0_8px_#00f0ff]'} shrink-0 inline-block"></span>`
-                }
+                ${renderLogoMedia(tA.logo, tA.tag, 'w-6 h-6 rounded-full object-cover border border-cyan-400/50 bg-cyan-500/20 shrink-0', tA.tag === '-' ? 'bg-slate-800 border border-slate-600' : 'bg-cyan-400 shadow-[0_0_8px_#00f0ff]')}
                 <span class="font-orbitron font-bold text-xs sm:text-sm truncate ${aWin ? 'text-cyan-300' : 'text-white'}">${tA.tag}</span>
+                ${wsA}
               </div>
               <span class="w-6 h-6 rounded flex items-center justify-center font-orbitron font-bold text-xs ${aWin ? 'score-box-win' : 'score-box'}">
                 ${m.scoreA}
@@ -1495,11 +1534,9 @@
 
             <div class="match-row rounded-xl px-3 py-2 flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5 min-w-0">
-                ${tB.logo
-                  ? `<img src="${tB.logo}" class="w-6 h-6 rounded-full object-cover border border-cyan-400/50 bg-cyan-500/20 shrink-0" onerror="this.outerHTML='<span class=\\'w-6 h-6 rounded-full bg-cyan-400 shrink-0 inline-block\\'></span>'">`
-                  : `<span class="w-6 h-6 rounded-full ${tB.tag === '-' ? 'bg-slate-800 border border-slate-600' : 'bg-cyan-400 shadow-[0_0_8px_#00f0ff]'} shrink-0 inline-block"></span>`
-                }
+                ${renderLogoMedia(tB.logo, tB.tag, 'w-6 h-6 rounded-full object-cover border border-cyan-400/50 bg-cyan-500/20 shrink-0', tB.tag === '-' ? 'bg-slate-800 border border-slate-600' : 'bg-cyan-400 shadow-[0_0_8px_#00f0ff]')}
                 <span class="font-orbitron font-bold text-xs sm:text-sm truncate ${bWin ? 'text-cyan-300' : 'text-white'}">${tB.tag}</span>
+                ${wsB}
               </div>
               <span class="w-6 h-6 rounded flex items-center justify-center font-orbitron font-bold text-xs ${bWin ? 'score-box-win' : 'score-box'}">
                 ${m.scoreB}
@@ -1863,9 +1900,9 @@
               <span class="text-[10px] font-orbitron text-cyan-300 uppercase font-bold">${lane.icon} ${lane.label}</span>
               <span class="text-[9px] font-orbitron px-1.5 py-0.2 rounded bg-amber-400/20 text-amber-300 border border-amber-400/40 font-bold">FMVP</span>
             </div>
-            <div class="font-orbitron font-extrabold text-sm text-white truncate mt-1.5">${best ? best.name : '-'}</div>
+            <div class="font-orbitron font-extrabold text-sm text-white truncate mt-1.5">${best && best.name ? best.name : '-'}</div>
             <div class="flex items-center justify-between text-[11px] mt-1.5 pt-1.5 border-t border-cyan-500/15">
-              <span class="text-cyan-300 font-orbitron font-bold text-[10px]">${best ? best.teamTag : '-'}</span>
+              <span class="text-cyan-300 font-orbitron font-bold text-[10px]">${best && best.teamTag ? best.teamTag : '-'}</span>
               <span class="font-orbitron font-bold text-emerald-300">${best ? Number(best.rating).toFixed(2) : '0.00'}</span>
             </div>
           </div>
@@ -1895,9 +1932,8 @@
             </div>
 
             <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-xl p-0.5 bg-gradient-to-br from-cyan-300 to-cyan-600 shadow-[0_0_15px_rgba(0,240,255,0.45)] shrink-0">
-                <img src="${t.logo}" alt="${t.tag}" class="w-full h-full rounded-[10px] object-cover bg-[#030b12]"
-                     onerror="this.src='https://via.placeholder.com/48/030b12/00f0ff?text=${t.tag}'" />
+              <div class="w-12 h-12 rounded-xl p-0.5 bg-gradient-to-br from-cyan-300 to-cyan-600 shadow-[0_0_15px_rgba(0,240,255,0.45)] shrink-0 overflow-hidden">
+                ${renderTeamCardLogo(t.logo, t.tag)}
               </div>
               <div class="min-w-0">
                 <div class="font-orbitron font-black text-sm text-cyan-300 tracking-wider">${t.tag}</div>
@@ -1987,7 +2023,7 @@
                       </div>
                       <div class="col-span-7 min-w-0 pr-2">
                         <div class="font-bold text-xs sm:text-sm text-white truncate flex items-center gap-1.5">
-                          <span>${p.name}</span>
+                          <span>${p.name || '-'}</span>
                           ${p.teamTag ? `<span class="text-[10px] font-orbitron px-1.5 py-0.2 rounded bg-slate-800 text-cyan-300 border border-cyan-500/20">${p.teamTag}</span>` : ''}
                         </div>
                       </div>
@@ -2267,13 +2303,24 @@
     }
 
     function resetFmvpDefault() {
-      if (confirm('Kembalikan daftar FMVP ke 40 pemain awal (8 per lane)?')) {
-        state.fmvpPlayers = JSON.parse(JSON.stringify(DEFAULT_DATA.fmvpPlayers));
-        saveState();
-        renderAdminFmvpEditor();
-        renderFmvpTab();
-        renderBeranda();
-      }
+      if (!confirm('Kosongkan semua nama & rating FMVP di semua lane agar siap diisi baru?')) return;
+      const cleared = [];
+      LANE_CONFIG.forEach((lane, lIdx) => {
+        for (let i = 1; i <= 8; i++) {
+          cleared.push({
+            id: `${lane.key.slice(0, 1).toUpperCase()}_${lIdx}_${i}`,
+            name: '',
+            teamTag: '',
+            lane: lane.key,
+            rating: 0
+          });
+        }
+      });
+      state.fmvpPlayers = cleared;
+      saveState();
+      renderAdminFmvpEditor();
+      renderFmvpTab();
+      renderBeranda();
     }
 
     function renderAdminMatches() {
@@ -2396,12 +2443,62 @@
       renderBroadcastArena();
     }
 
+    function handleTeamLogoUpload(idx, event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      if (file.size > 1.8 * 1024 * 1024) {
+        alert('Ukuran file maksimal ~1.8 MB agar penyimpanan browser tidak penuh. Gunakan gambar/video pendek atau tempel link URL.');
+        event.target.value = '';
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        state.teams[idx].logo = ev.target.result;
+        try {
+          saveState(false);
+          renderTeams();
+          renderBracket();
+          renderAdminTeams();
+          showToast('Logo tim berhasil dipasang!');
+        } catch (err) {
+          alert('Penyimpanan browser penuh. Gunakan file yang lebih kecil atau hapus logo lain.');
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearTeamLogo(idx) {
+      state.teams[idx].logo = '';
+      saveState();
+      renderTeams();
+      renderBracket();
+      renderAdminTeams();
+    }
+
     function renderAdminTeams() {
       document.getElementById('admin-teams-grid').innerHTML = state.teams.map((t, idx) => `
-        <div class="bg-[#030b12] border border-cyan-500/25 rounded-xl p-3.5 space-y-2">
-          <div class="grid grid-cols-3 gap-2">
-            <input type="text" value="${t.tag}" onchange="editTeam(${idx}, 'tag', this.value)" class="bg-[#061420] border border-slate-700 rounded-lg px-2.5 py-1.5 font-orbitron text-xs text-cyan-300" />
-            <input type="text" value="${t.name}" onchange="editTeam(${idx}, 'name', this.value)" class="col-span-2 bg-[#061420] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white" />
+        <div class="bg-[#030b12] border border-cyan-500/25 rounded-xl p-3.5 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl p-0.5 bg-gradient-to-br from-cyan-300 to-cyan-600 shrink-0 overflow-hidden">
+              ${renderTeamCardLogo(t.logo, t.tag)}
+            </div>
+            <div class="flex-1 grid grid-cols-3 gap-2">
+              <input type="text" value="${t.tag}" onchange="editTeam(${idx}, 'tag', this.value)" class="bg-[#061420] border border-slate-700 rounded-lg px-2.5 py-1.5 font-orbitron text-xs text-cyan-300" />
+              <input type="text" value="${t.name}" onchange="editTeam(${idx}, 'name', this.value)" class="col-span-2 bg-[#061420] border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs font-bold text-white" />
+            </div>
+          </div>
+          <div class="space-y-1.5">
+            <label class="block text-[10px] text-slate-400">Logo Tim (Upload Gambar/Video dari Galeri atau Link URL)</label>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="px-3 py-1.5 rounded-lg bg-cyan-500/20 hover:bg-cyan-500/35 border border-cyan-400/50 text-cyan-300 font-orbitron font-bold text-[10px] cursor-pointer">
+                📁 Pilih dari Galeri
+                <input type="file" accept="image/*,video/*" onchange="handleTeamLogoUpload(${idx}, event)" class="hidden" />
+              </label>
+              <button type="button" onclick="clearTeamLogo(${idx})" class="px-2.5 py-1.5 rounded-lg bg-rose-950/80 hover:bg-rose-900 border border-rose-500/40 text-rose-300 font-bold text-[10px]">
+                Hapus Logo
+              </button>
+              <input type="text" value="${(t.logo || '').startsWith('data:') ? '' : (t.logo || '')}" placeholder="Atau tempel URL gambar/video..." onchange="editTeam(${idx}, 'logo', this.value.trim())" class="flex-1 min-w-[140px] bg-[#061420] border border-slate-700 rounded-lg px-2.5 py-1.5 text-[11px] text-slate-200" />
+            </div>
           </div>
           <div>
             <label class="block text-[10px] text-slate-400 mb-1">Kapten Tim</label>
@@ -2420,6 +2517,7 @@
       saveState();
       renderTeams();
       renderBracket();
+      if (field === 'logo' || field === 'tag') renderAdminTeams();
     }
 
     function editTeamPlayers(idx, csv) {
