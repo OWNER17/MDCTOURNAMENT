@@ -1257,6 +1257,9 @@
     let laneExpandedState = {};
     let adminUnlocked = false;
     let currentTab = 'beranda';
+const FIREBASE_DB_URL = "https://mdctournament-2cc18-default-rtdb.asia-southeast1.firebasedatabase.app";
+const DB_ENDPOINT = `${FIREBASE_DB_URL}/mdc_s1_state.json`;
+
 
     function loadState() {
       try {
@@ -1278,10 +1281,39 @@
       return JSON.parse(JSON.stringify(DEFAULT_DATA));
     }
 
-    function saveState(notify = true) {
+  function saveState(notify = true) {
+  localStorage.setItem('mdc_s1_full_state', JSON.stringify(state));
+  if (FIREBASE_DB_URL) {
+    fetch(DB_ENDPOINT, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(state)
+    }).catch(() => {});
+  }
+  if (notify) showToast('Tersimpan!');
+}
+
+async function syncFromFirebase() {
+  if (!FIREBASE_DB_URL) return;
+  try {
+    const res = await fetch(DB_ENDPOINT);
+    const cloudData = await res.json();
+    if (cloudData && cloudData.teams && cloudData.matches) {
+      state = cloudData;
       localStorage.setItem('mdc_s1_full_state', JSON.stringify(state));
-      if (notify) showToast('Tersimpan!');
+      renderBeranda();
+      renderBracket();
+      renderBracketWidgets();
+      renderTeams();
+      renderFmvpTab();
+      renderArchives();
+      if (adminUnlocked) renderAdminAll();
+    } else if (cloudData === null) {
+      saveState(false);
     }
+  } catch (e) {}
+}
+
 
     function showToast(msg) {
       const t = document.getElementById('toast');
@@ -2617,6 +2649,9 @@
     renderTeams();
     renderFmvpTab();
     renderArchives();
+    syncFromFirebase();
+setInterval(syncFromFirebase, 15000);
+
   </script>
 </body>
 </html>
