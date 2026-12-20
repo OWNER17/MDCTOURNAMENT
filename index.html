@@ -2649,8 +2649,95 @@ async function syncFromFirebase() {
     renderTeams();
     renderFmvpTab();
     renderArchives();
-    syncFromFirebase();
-setInterval(syncFromFirebase, 15000);
+    const firebaseConfig = {
+  apiKey: "GANTI_API_KEY_KAMU",
+  authDomain: "GANTI_PROJECT_ID.firebaseapp.com",
+  databaseURL: "https://GANTI_PROJECT_ID-default-rtdb.firebaseio.com",
+  projectId: "GANTI_PROJECT_ID",
+  storageBucket: "GANTI_PROJECT_ID.appspot.com",
+  messagingSenderId: "GANTI_SENDER_ID",
+  appId: "GANTI_APP_ID"
+};
+
+if (typeof firebase !== "undefined" && firebase.apps && !firebase.apps.length) {
+  firebase.initializeApp(firebaseConfig);
+}
+
+const rtdb = typeof firebase !== "undefined" ? firebase.database() : null;
+const cloudStateRef = rtdb ? rtdb.ref("mdctournament/state") : null;
+
+let isApplyingCloudState = false;
+let cloudSaveTimer = null;
+
+function isUserTypingInForm() {
+  const active = document.activeElement;
+  if (!active) return false;
+  const tag = active.tagName;
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || active.isContentEditable;
+}
+
+function renderPublicViewsOnly() {
+  if (typeof renderBeranda === "function") renderBeranda();
+  if (typeof renderBracket === "function") renderBracket();
+  if (typeof renderBracketWidgets === "function") renderBracketWidgets();
+  if (typeof renderTeams === "function") renderTeams();
+  if (typeof renderFmvpTab === "function") renderFmvpTab();
+  if (typeof renderArchives === "function") renderArchives();
+}
+
+const _baseSaveState = typeof saveState === "function" ? saveState : null;
+if (_baseSaveState) {
+  saveState = function(notify = true) {
+    _baseSaveState(notify);
+    if (!isApplyingCloudState && cloudStateRef && typeof state !== "undefined") {
+      clearTimeout(cloudSaveTimer);
+      cloudSaveTimer = setTimeout(() => {
+        try {
+          cloudStateRef.set(JSON.parse(JSON.stringify(state))).catch((err) => {
+            console.error("Gagal simpan ke Firebase:", err);
+          });
+        } catch (err) {
+          console.error("Data state tidak bisa di-serialize:", err);
+        }
+      }, 250);
+    }
+  };
+}
+
+function syncFromFirebase() {
+  if (!cloudStateRef) return;
+  cloudStateRef.on("value", (snapshot) => {
+    const cloudData = snapshot.val();
+    if (!cloudData || typeof cloudData !== "object") return;
+
+    isApplyingCloudState = true;
+    state = cloudData;
+    if (!state.fmvpPlayers) state.fmvpPlayers = [];
+    if (!state.hallOfFame) state.hallOfFame = { champ1: "", champ2: "" };
+    if (!state.archives) state.archives = [];
+    if (_baseSaveState) _baseSaveState(false);
+
+    renderPublicViewsOnly();
+
+    // Hanya render ulang panel admin jika admin terbuka dan user tidak sedang mengetik di input
+    if (
+      !isUserTypingInForm() &&
+      typeof adminUnlocked !== "undefined" &&
+      adminUnlocked &&
+      typeof renderAdminAll === "function"
+    ) {
+      renderAdminAll();
+    }
+
+    isApplyingCloudState = false;
+  }, (error) => {
+    console.error("Error listener Firebase:", error);
+  });
+}
+
+// Jalankan listener real-time sekali saja (tidak perlu setInterval tiap 15 detik)
+syncFromFirebase();
+
 
   </script>
 </body>
