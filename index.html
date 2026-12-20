@@ -289,6 +289,19 @@
                       class="px-5 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-white border border-cyan-500/35 font-orbitron font-bold text-xs sm:text-sm tracking-wider transition">
                 👑 KLASEMEN FMVP
               </button>
+              <div class="mt-2">
+  <label class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#061420] border border-cyan-500/40 text-cyan-200 hover:border-cyan-400 cursor-pointer text-xs sm:text-sm font-orbitron font-semibold tracking-wider transition">
+    <span>IMPORT JSON</span>
+    <input
+      type="file"
+      id="public-import-json-input"
+      accept=".json,application/json"
+      class="hidden"
+      onchange="importJson(event)"
+    />
+  </label>
+</div>
+
             </div>
           </div>
 
